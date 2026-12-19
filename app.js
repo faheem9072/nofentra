@@ -138,7 +138,7 @@ function renderCatalog() {
         <h3 class="product-title"><a href="product.html?id=${encodeURIComponent(item.id)}">${item.title}</a></h3>
         <p class="product-desc">${item.desc}</p>
         <div class="product-meta">
-          <span class="product-spec">$${item.price} • ${item.spec}</span>
+          <span class="product-spec">₹${Number(item.price || 0).toLocaleString('en-IN')} • ${item.spec}</span>
           <div class="product-actions">
             <a class="icon-btn" href="product.html?id=${encodeURIComponent(item.id)}">View</a>
             <button class="icon-btn ${inTray ? 'is-added' : ''}" type="button" data-toggle-tray="${item.id}">

@@ -33,7 +33,7 @@
 
   // Title & Price
   pdpTitle.textContent = product.shortTitle || product.title;
-  pdpPrice.textContent = `$${Number(product.price || 0).toLocaleString('en-US')}`;
+  pdpPrice.textContent = `₹${Number(product.price || 0).toLocaleString('en-IN')}`;
 
   // Config texts under CTA
   document.getElementById('deliveryNote').textContent = cfg.deliveryNote || '';
@@ -244,7 +244,7 @@
 
     if (!items.length) {
       cartList.innerHTML = '<p style="font-size:13px;color:var(--muted);padding:24px 0;">Your cart is empty.</p>';
-      cartSubtotal.textContent = '$0';
+      cartSubtotal.textContent = '₹0';
       checkoutWaBtn.href = 'https://wa.me/910000000000';
       return;
     }
@@ -260,7 +260,7 @@
           <div class="cart-row-info">
             <strong>${item.title}</strong>
             <span>${meta}</span>
-            <span>$${((item.price || 0) * (item.qty || 1)).toLocaleString('en-US')}</span>
+            <span>₹${((item.price || 0) * (item.qty || 1)).toLocaleString('en-IN')}</span>
           </div>
           <button class="cart-row-rm" type="button" data-rm="${item.key}">Remove</button>
         </div>`;
@@ -274,12 +274,12 @@
       });
     });
 
-    cartSubtotal.textContent = `$${subtotal.toLocaleString('en-US')}`;
+    cartSubtotal.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
     const summary = items
       .map((i, idx) => `${idx + 1}. ${i.title} (${[i.variant, i.size].filter(Boolean).join(', ')}) x${i.qty}`)
       .join('\n');
     checkoutWaBtn.href = `https://wa.me/910000000000?text=${encodeURIComponent(
-      `Hello Nofentra Team, I would like to order:\n${summary}\nSubtotal: $${subtotal}`
+      `Hello Nofentra Team, I would like to order:\n${summary}\nSubtotal: ₹${subtotal.toLocaleString('en-IN')}`
     )}`;
   }
 

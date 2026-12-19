@@ -25,7 +25,7 @@ window.PRODUCTS = [
     series: 'Century Forged Series',
     shortTitle: 'Century Chef Block',
     title: 'Century 8" Chef Knife & Block Set',
-    price: 340,
+    price: 14990,
     variantLabel: 'Handle',
     variants: [
       { label: 'Obsidian Polycarbonate', color: '#1b1c20', image: 'assets/images/knife-extra-set.webp' },
@@ -58,7 +58,7 @@ window.PRODUCTS = [
     series: 'Century Forged Series',
     shortTitle: 'Century Five-Blade Suite',
     title: 'Century Chef, Cleaver & Slicer Suite',
-    price: 490,
+    price: 19990,
     variantLabel: 'Finish',
     variants: [
       { label: 'Forged Satin Steel', color: '#a8aeb7', image: 'assets/images/knives-range.webp' }
@@ -90,7 +90,7 @@ window.PRODUCTS = [
     series: 'Chef Blades Collection',
     shortTitle: 'Artisan Chef Collection',
     title: 'Chef & Utility Multi-Handle Collection',
-    price: 260,
+    price: 9990,
     variantLabel: 'Handle',
     variants: [
       { label: 'Multi-Handle Assortment', color: '#6b3e2e', image: 'assets/images/knife-plenus-1.webp' },
@@ -126,7 +126,7 @@ window.PRODUCTS = [
     series: 'Tradicional Hardwood',
     shortTitle: 'Tradicional Walnut Set',
     title: 'Tradicional 6-Piece Natural Walnut Set',
-    price: 175,
+    price: 6490,
     variantLabel: 'Wood',
     variants: [
       { label: 'Natural Walnut', color: '#7a5436', image: 'assets/images/knife-ultracorte.webp' },
@@ -159,7 +159,7 @@ window.PRODUCTS = [
     series: 'Polywood Treated Wood',
     shortTitle: 'Polywood Crimson Set',
     title: 'Polywood Crimson 6-Piece Kitchen Set',
-    price: 210,
+    price: 7990,
     variantLabel: 'Wood',
     variants: [
       { label: 'Crimson Polywood', color: '#8b2f29', image: 'assets/images/knife-tradicional.webp' },
@@ -191,7 +191,7 @@ window.PRODUCTS = [
     series: 'Dynamic Wood Line',
     shortTitle: 'Dynamic Light Wood Quartet',
     title: 'Dynamic 4-Piece Light Wood Kitchen Quartet',
-    price: 128,
+    price: 3690,
     variantLabel: 'Wood',
     variants: [
       { label: 'Natural Beechwood', color: '#b48a62', image: 'assets/images/knife-pro-22399-068.webp' }
@@ -222,7 +222,7 @@ window.PRODUCTS = [
     series: 'Dynamic Wood Line',
     shortTitle: 'Dynamic Chef Knife',
     title: '8" Dynamic Wood Chef Knife',
-    price: 72,
+    price: 1990,
     variantLabel: 'Handle',
     variants: [
       { label: 'Natural Beechwood', color: '#a57952', image: 'assets/images/knife-pro-dynamic-1.webp' },
@@ -254,7 +254,7 @@ window.PRODUCTS = [
     series: 'Dynamic Wood Line',
     shortTitle: 'Dynamic Kitchen Slicer',
     title: '8" Classic Wood Slicing Knife',
-    price: 68,
+    price: 1890,
     variantLabel: 'Handle',
     variants: [
       { label: 'Natural Beechwood', color: '#a57952', image: 'assets/images/knife-pro-22902.webp' }
@@ -285,7 +285,7 @@ window.PRODUCTS = [
     series: 'Dynamic Wood Line',
     shortTitle: 'Dynamic Slate Prep Set',
     title: '4-Piece Dynamic Wood Prep Knives',
-    price: 125,
+    price: 3490,
     variantLabel: 'Wood',
     variants: [
       { label: 'Beechwood', color: '#b0865d', image: 'assets/images/knife-pro-8631.webp' },
@@ -319,7 +319,7 @@ window.PRODUCTS = [
     series: 'Plenus Everyday Series',
     shortTitle: 'Plenus Seven-Piece',
     title: 'Plenus 7-Piece Cleaver & Prep Collection',
-    price: 145,
+    price: 4990,
     variantLabel: 'Grip',
     variants: [
       { label: 'Matte Onyx Polymer', color: '#1f2126', image: 'assets/images/knives-polywood.webp' }
@@ -350,7 +350,7 @@ window.PRODUCTS = [
     series: 'Plenus Everyday Series',
     shortTitle: 'Plenus Fruit Trio',
     title: 'Plenus 3-Piece Fruit & Tomato Trio',
-    price: 58,
+    price: 1490,
     variantLabel: 'Grip',
     variants: [
       { label: 'Matte Onyx', color: '#22242a', image: 'assets/images/knife-plenus-2.webp' }
@@ -381,7 +381,7 @@ window.PRODUCTS = [
     series: 'Dynamic Multipurpose',
     shortTitle: 'Dynamic Steak Blade',
     title: 'Dynamic 5" Serrated Steak & Utility Knife',
-    price: 28,
+    price: 790,
     variantLabel: 'Handle',
     variants: [
       { label: 'Natural Hardwood', color: '#a87d54', image: 'assets/images/knife-ecom-set.webp' }
@@ -414,7 +414,7 @@ window.PRODUCTS = [
     series: 'Churrasco & Carving',
     shortTitle: 'Churrasco Carving Set',
     title: 'Hardwood Carving, Bread & Steak Set',
-    price: 160,
+    price: 5890,
     variantLabel: 'Wood',
     variants: [
       { label: 'Aged Teak', color: '#9c6e49', image: 'assets/images/knives-century.webp' },
@@ -447,7 +447,7 @@ window.PRODUCTS = [
     series: 'Naturholz Selection',
     shortTitle: 'Naturholz Carving Suite',
     title: 'Naturholz 4-Piece Roast & Carving Set',
-    price: 155,
+    price: 5490,
     variantLabel: 'Wood',
     variants: [
       { label: 'Natural Ash Wood', color: '#c4a47c', image: 'assets/images/knife-pro-naturholz.webp' }
@@ -478,7 +478,7 @@ window.PRODUCTS = [
     series: 'Churrasco Carving',
     shortTitle: 'Acacia Carving Suite',
     title: '4-Piece Roast Carving & Steak Suite',
-    price: 138,
+    price: 4290,
     variantLabel: 'Handle',
     variants: [
       { label: 'Natural Beechwood', color: '#a5764c', image: 'assets/images/knife-pro-22901.webp' }
@@ -509,7 +509,7 @@ window.PRODUCTS = [
     series: 'Churrasco Carving',
     shortTitle: 'Stainless Carving Fork',
     title: 'Two-Prong Hardwood Carving Fork',
-    price: 48,
+    price: 1290,
     variantLabel: 'Handle',
     variants: [
       { label: 'Natural Hardwood', color: '#a5764c', image: 'assets/images/knife-pro-22399-003.webp' }
@@ -540,7 +540,7 @@ window.PRODUCTS = [
     series: 'Tableware Cutlery',
     shortTitle: 'Serrated Table Steak Knife',
     title: 'Artisanal Wood-Handle Steak Knife',
-    price: 38,
+    price: 990,
     variantLabel: 'Handle',
     variants: [
       { label: 'Natural Hardwood', color: '#b48a62', image: 'assets/images/knife-pro-22330.webp' }
@@ -571,7 +571,7 @@ window.PRODUCTS = [
     series: 'Tableware Cutlery',
     shortTitle: 'Wood Table Cutlery Set',
     title: '4-Piece Wood-Handle Dining Cutlery',
-    price: 84,
+    price: 2490,
     variantLabel: 'Handle',
     variants: [
       { label: 'Natural Beechwood', color: '#b48a62', image: 'assets/images/knife-pro-22399-018.webp' }
@@ -603,7 +603,7 @@ window.PRODUCTS = [
     series: 'Tableware Cutlery',
     shortTitle: 'Tableware Linen Setting',
     title: 'Linen Service Knife & Cutlery Suite',
-    price: 88,
+    price: 2690,
     variantLabel: 'Finish',
     variants: [
       { label: 'Natural Hardwood', color: '#b48a62', image: 'assets/images/knife-pro-7100.webp' }
@@ -634,7 +634,7 @@ window.PRODUCTS = [
     series: 'Tableware Cutlery',
     shortTitle: 'Botanical Steak Setting',
     title: 'Botanical Dining & Steak Set',
-    price: 96,
+    price: 2890,
     variantLabel: 'Finish',
     variants: [
       { label: 'Wood & Mirror Steel', color: '#b48a62', image: 'assets/images/knife-pro-montagem.webp' }
@@ -662,18 +662,21 @@ window.PRODUCTS = [
 
 // Shared Cart / Quote Store across index.html and product.html
 window.NofentraCart = {
-  KEY: 'nofentra_cart_v3',
+  KEY: 'nofentra_cart_v4',
   get() {
     try {
-      const validIds = new Set(window.PRODUCTS.map((p) => p.id));
+      const byId = new Map(window.PRODUCTS.map((p) => [p.id, p]));
       const raw = localStorage.getItem(this.KEY);
       if (raw) {
-        return JSON.parse(raw).filter((item) => validIds.has(item.id));
+        return JSON.parse(raw)
+          .filter((item) => byId.has(item.id))
+          .map((item) => ({ ...item, price: byId.get(item.id).price || 0 }));
       }
-      // Migrate valid knife items only if v2 cart exists
-      const legacy = JSON.parse(localStorage.getItem('nofentra_cart_v2') || '[]');
+      const legacy = JSON.parse(localStorage.getItem('nofentra_cart_v3') || '[]');
       if (Array.isArray(legacy) && legacy.length) {
-        const migrated = legacy.filter((item) => validIds.has(item.id));
+        const migrated = legacy
+          .filter((item) => byId.has(item.id))
+          .map((item) => ({ ...item, price: byId.get(item.id).price || 0 }));
         this.save(migrated);
         return migrated;
       }
