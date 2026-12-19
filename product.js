@@ -61,7 +61,7 @@
       .map(
         (src, i) => `
       <div class="gallery-slide ${product.studio ? 'is-studio' : ''}">
-        <img src="${src}" alt="${product.shortTitle || product.title} — view ${i + 1}" ${i === 0 ? '' : 'loading="lazy"'}>
+        <img src="${src}" alt="${product.shortTitle || product.title} — view ${i + 1}" decoding="async">
       </div>`
       )
       .join('');

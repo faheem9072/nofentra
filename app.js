@@ -102,7 +102,7 @@ function renderKnivesGallery() {
 
     tile.innerHTML = `
       <div class="knife-tile-img ${item.studio ? 'is-contain' : ''}">
-        <img src="${item.image}" alt="${item.title}" loading="lazy">
+        <img src="${item.image}" alt="${item.title}" decoding="async">
       </div>
       <div class="knife-tile-meta">
         <span class="knife-tile-series">${item.series}</span>
@@ -168,7 +168,7 @@ function renderCatalog() {
     card.innerHTML = `
       <a class="product-media ${item.studio ? 'product-media--studio' : 'product-media--cover'}" href="product.html?id=${encodeURIComponent(item.id)}">
         <span class="product-badge">${item.badge}</span>
-        <img src="${item.image}" alt="${item.title}" loading="lazy">
+        <img src="${item.image}" alt="${item.title}" decoding="async">
       </a>
       <div class="product-body">
         <span class="product-series">${item.series}</span>

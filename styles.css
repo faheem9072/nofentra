@@ -30,6 +30,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
+  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -39,6 +41,7 @@ body {
   font-family: 'Manrope', system-ui, -apple-system, sans-serif;
   line-height: 1.55;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -374,20 +377,31 @@ button {
 .hero-watermark {
   position: absolute;
   left: 50%;
-  top: 47%;
+  top: 52%;
   transform: translate(-50%, -50%);
-  font-size: clamp(110px, 24vw, 390px);
+  font-size: clamp(68px, 16.5vw, 240px);
   font-weight: 800;
-  letter-spacing: -0.075em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.19);
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.055);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.16) 85%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.16) 85%, transparent 100%);
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
 }
 
 .hero[data-finish="matte"] .hero-watermark {
-  -webkit-text-stroke-color: rgba(7, 11, 24, 0.1);
+  color: rgba(7, 11, 24, 0.045);
+}
+
+.hero-grid > *,
+.knives-hero-grid > *,
+.craft-grid > *,
+.editorial-grid > *,
+.world-grid > *,
+.catalog-controls > * {
+  min-width: 0;
 }
 
 .hero-grid {
@@ -677,6 +691,8 @@ button {
 }
 
 .knives-feature-card {
+  display: block;
+  width: 100%;
   position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -750,12 +766,16 @@ button {
 }
 
 .knife-tile-img {
+  position: relative;
+  width: 100%;
   aspect-ratio: 4/3;
   overflow: hidden;
   background: #0d1324;
 }
 
 .knife-tile-img img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -768,10 +788,10 @@ button {
 
 .knife-tile-img.is-contain {
   background: #ffffff;
-  padding: 12px;
 }
 
 .knife-tile-img.is-contain img {
+  padding: 14px;
   object-fit: contain;
 }
 
@@ -1116,26 +1136,30 @@ section {
 
 .product-media {
   position: relative;
+  width: 100%;
   aspect-ratio: 4/3;
   background: #f1f3f7;
   overflow: hidden;
-  display: grid;
-  place-items: center;
+  display: block;
 }
 
 .product-media--studio {
   background: #ffffff;
-  padding: 20px;
 }
 
 .product-media--studio img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  padding: 20px;
   object-fit: contain;
   transition: transform 0.55s var(--ease);
 }
 
 .product-media--cover img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1680,31 +1704,51 @@ section {
   }
 
   section {
-    padding: 64px 0;
+    padding: 60px 0;
   }
 
   .hero {
-    padding-top: 88px;
+    padding-top: 84px;
     gap: 16px;
   }
 
+  .hero-watermark {
+    top: 57%;
+    font-size: clamp(56px, 16vw, 96px);
+  }
+
+  .hero-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 11vw, 52px);
+  }
+
   .hero-stage {
-    height: clamp(230px, 34vh, 330px);
+    height: clamp(230px, 34vh, 320px);
+  }
+
+  .stage-plinth {
+    width: min(90%, 420px);
   }
 
   .hero-photo {
-    margin-bottom: 46px;
+    margin-bottom: 44px;
+    max-width: 84vw;
   }
 
   .stage-shadow {
-    bottom: 34px;
-    height: 26px;
+    bottom: 32px;
+    height: 24px;
   }
 
   .hero-tag-strip {
     font-size: 9px;
-    gap: 10px;
-    letter-spacing: 0.14em;
+    gap: 8px;
+    letter-spacing: 0.12em;
     bottom: 10px;
   }
 
@@ -1718,10 +1762,14 @@ section {
     padding: 8px 12px;
   }
 
+  .finish-switcher {
+    max-width: 100%;
+  }
+
   .finish-switcher button {
     min-height: 40px;
-    padding: 8px 13px;
-    font-size: 12.5px;
+    padding: 8px 12px;
+    font-size: 12px;
   }
 
   .knife-series-pills,
@@ -1748,6 +1796,20 @@ section {
     padding: 8px 14px;
   }
 
+  .knives-hero-grid {
+    gap: 28px;
+  }
+
+  .knives-feature-caption {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .knives-feature-caption strong {
+    font-size: 15px;
+  }
+
   .catalog-controls {
     flex-direction: column;
     align-items: stretch;
@@ -1763,22 +1825,57 @@ section {
   }
 
   .knives-gallery {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 28px;
   }
 
   .knife-tile-meta {
-    padding: 10px 12px 12px;
+    padding: 10px 10px 12px;
   }
 
   .knife-tile-title {
-    font-size: 13.5px;
+    font-size: 13px;
   }
 
   .catalog-grid,
-  .knife-specs-bar,
-  .world-stats {
+  .knife-specs-bar {
     grid-template-columns: 1fr;
+  }
+
+  .product-meta {
+    flex-wrap: wrap;
+  }
+
+  .spec-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 14px 0;
+  }
+
+  .spec-row dd {
+    font-size: 15.5px;
+    text-align: left;
+  }
+
+  .world-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat-box {
+    padding: 14px 10px;
+  }
+
+  .stat-box strong {
+    font-size: 20px;
+  }
+
+  .stat-box span {
+    font-size: 11px;
+    line-height: 1.25;
+    display: block;
   }
 
   .icon-btn {
