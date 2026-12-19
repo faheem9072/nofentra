@@ -1,115 +1,29 @@
-const FINISHES = {
-  century: {
-    image: 'assets/images/knives-range.webp?v=7',
-    alt: 'Nofentra Century Forged 5-Blade Chef, Cleaver and Slicer Suite',
-    copy: 'Sub-zero tempered high-carbon stainless steel blades with full-tang forged bolsters and triple-riveted ergonomic handles.'
-  },
-  wood: {
-    image: 'assets/images/knife-tradicional.webp?v=7',
-    alt: 'Nofentra Polywood Crimson and Natural Hardwood Kitchen Knife Set',
-    copy: 'Cured crimson Polywood and sustainably sourced walnut & beechwood handles engineered for warmth, balance, and moisture resistance.'
-  },
-  plenus: {
-    image: 'assets/images/knife-plenus-2.webp?v=7',
-    alt: 'Nofentra Plenus Everyday Prep and Paring Knife Trio',
-    copy: 'Precision-ground stainless steel with lightweight matte-onyx handles built for effortless daily chopping, peeling, and prep.'
-  }
-};
-
 const PRODUCTS = window.PRODUCTS || [];
 
-// DOM references
-const header = document.getElementById('siteHeader');
-const hero = document.getElementById('hero');
-const heroPhoto = document.getElementById('heroPhoto');
-const heroCopy = document.getElementById('heroCopy');
-const knifePillBtns = [...document.querySelectorAll('#knifeSeriesPills button')];
 const catalogGrid = document.getElementById('catalogGrid');
+const catalogCount = document.getElementById('catalogCount');
 const catalogSearch = document.getElementById('catalogSearch');
-const filterBtns = [...document.querySelectorAll('.filter-tabs button')];
-const finishBtns = [...document.querySelectorAll('.finish-switcher button')];
-const trayCountEl = document.getElementById('trayCount');
-const drawer = document.getElementById('trayDrawer');
-const drawerItems = document.getElementById('drawerItems');
-const sendWaBtn = document.getElementById('sendWhatsappQuote');
+const catalogSort = document.getElementById('catalogSort');
+const filterBtns = [...document.querySelectorAll('.filter-bar button')];
+const bagCountEl = document.getElementById('bagCount');
+const bagDrawer = document.getElementById('bagDrawer');
+const bagItemsEl = document.getElementById('bagItems');
+const bagSubtotalEl = document.getElementById('bagSubtotal');
+const checkoutBtn = document.getElementById('checkoutBtn');
 
 let activeFilter = 'all';
 let searchQuery = '';
+let sortMode = 'featured';
 
-function openProductPage(id) {
-  window.location.href = `product.html?id=${encodeURIComponent(id)}`;
+function formatInr(amount) {
+  return `₹${Number(amount || 0).toLocaleString('en-IN')}`;
 }
 
-// Subtle hero spotlight cursor tracking
-hero.addEventListener('pointermove', (e) => {
-  const rect = hero.getBoundingClientRect();
-  const x = ((e.clientX - rect.left) / rect.width) * 100;
-  const y = ((e.clientY - rect.top) / rect.height) * 100;
-  hero.style.setProperty('--mx', `${x.toFixed(1)}%`);
-  hero.style.setProperty('--my', `${y.toFixed(1)}%`);
-});
-
-// Header scroll shadow
-function syncHeader() {
-  header.classList.toggle('is-scrolled', window.scrollY > 24);
-}
-window.addEventListener('scroll', syncHeader, { passive: true });
-syncHeader();
-
-// Hero 3-Series Switcher (100% Knives)
-finishBtns.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const key = btn.dataset.finish;
-    const cfg = FINISHES[key];
-    if (!cfg || hero.dataset.finish === key) return;
-
-    hero.dataset.finish = key;
-    finishBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    heroCopy.textContent = cfg.copy;
-
-    heroPhoto.classList.add('is-switching');
-    setTimeout(() => {
-      heroPhoto.src = cfg.image;
-      heroPhoto.alt = cfg.alt;
-      heroPhoto.classList.remove('is-switching');
-    }, 180);
-  });
-});
-
-// Spotlight pills filter & smooth jump to catalog
-knifePillBtns.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const cat = btn.dataset.kseries;
-    knifePillBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    setFilter(cat);
-    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
-  });
-});
-
-// Expanding collection panels
-const panels = [...document.querySelectorAll('.col-panel')];
-panels.forEach((panel) => {
-  const activate = () => panels.forEach((p) => p.classList.toggle('is-active', p === panel));
-  panel.addEventListener('mouseenter', activate);
-  panel.addEventListener('focus', activate);
-  panel.addEventListener('click', activate);
-});
-
-// Jump from collection panel to catalog filter
-document.querySelectorAll('[data-filter-jump]').forEach((link) => {
-  link.addEventListener('click', () => {
-    setFilter(link.dataset.filterJump);
-  });
-});
-
-// Render Knife Catalog Cards
 function renderCatalog() {
-  catalogGrid.innerHTML = '';
   const q = searchQuery.trim().toLowerCase();
   const cartIds = new Set(window.NofentraCart.get().map((i) => i.id));
-  let visibleCount = 0;
 
-  PRODUCTS.forEach((item) => {
+  let list = PRODUCTS.filter((item) => {
     const matchesCat = activeFilter === 'all' || item.category === activeFilter;
     const matchesQuery =
       !q ||
@@ -118,53 +32,55 @@ function renderCatalog() {
       item.series.toLowerCase().includes(q) ||
       item.desc.toLowerCase().includes(q) ||
       item.spec.toLowerCase().includes(q);
+    return matchesCat && matchesQuery;
+  });
 
+  if (sortMode === 'price-asc') {
+    list = [...list].sort((a, b) => a.price - b.price);
+  } else if (sortMode === 'price-desc') {
+    list = [...list].sort((a, b) => b.price - a.price);
+  }
+
+  catalogCount.textContent = `(${list.length})`;
+  catalogGrid.innerHTML = '';
+
+  if (list.length === 0) {
+    const empty = document.createElement('div');
+    empty.style.cssText = 'grid-column:1/-1;padding:48px 24px;text-align:center;color:var(--sub);border:1px solid var(--line);border-radius:16px;';
+    empty.innerHTML = '<strong>No matching knives found.</strong><br>Try clearing your search or selecting All Knives.';
+    catalogGrid.appendChild(empty);
+    return;
+  }
+
+  list.forEach((item) => {
+    const inBag = cartIds.has(item.id);
     const card = document.createElement('article');
     card.className = 'product-card';
-    if (!(matchesCat && matchesQuery)) {
-      card.hidden = true;
-    } else {
-      visibleCount += 1;
-    }
-
-    const inTray = cartIds.has(item.id);
     card.innerHTML = `
-      <a class="product-media ${item.studio ? 'product-media--studio' : 'product-media--cover'}" href="product.html?id=${encodeURIComponent(item.id)}">
-        <span class="product-badge">${item.badge}</span>
-        <img src="${item.image}" alt="${item.title}" decoding="async">
+      <a class="product-media ${item.studio ? 'product-media--studio' : ''}" href="product.html?id=${encodeURIComponent(item.id)}">
+        <img src="${item.image}" alt="${item.shortTitle || item.title}" decoding="async">
       </a>
       <div class="product-body">
         <span class="product-series">${item.series}</span>
-        <h3 class="product-title"><a href="product.html?id=${encodeURIComponent(item.id)}">${item.title}</a></h3>
-        <p class="product-desc">${item.desc}</p>
-        <div class="product-meta">
-          <span class="product-spec">₹${Number(item.price || 0).toLocaleString('en-IN')} • ${item.spec}</span>
-          <div class="product-actions">
-            <a class="icon-btn" href="product.html?id=${encodeURIComponent(item.id)}">View</a>
-            <button class="icon-btn ${inTray ? 'is-added' : ''}" type="button" data-toggle-tray="${item.id}">
-              ${inTray ? 'Added ✓' : '+ Quote'}
-            </button>
-          </div>
+        <h3 class="product-title"><a href="product.html?id=${encodeURIComponent(item.id)}">${item.shortTitle || item.title}</a></h3>
+        <p class="product-spec">${item.spec}</p>
+        <div class="product-bottom">
+          <span class="product-price">${formatInr(item.price)}</span>
+          <button class="add-bag-btn ${inBag ? 'is-in-bag' : ''}" type="button" data-add-bag="${item.id}">
+            ${inBag ? 'Added ✓' : 'Add to Bag'}
+          </button>
         </div>
       </div>
     `;
 
-    card.querySelector('[data-toggle-tray]').addEventListener('click', () => toggleTray(item.id));
+    card.querySelector('[data-add-bag]').addEventListener('click', () => addToBag(item.id));
     catalogGrid.appendChild(card);
   });
-
-  if (visibleCount === 0) {
-    const empty = document.createElement('div');
-    empty.style.cssText = 'grid-column:1/-1;padding:48px 24px;text-align:center;color:var(--sub);background:#fff;border-radius:18px;border:1px solid var(--line);';
-    empty.innerHTML = '<strong>No matching knives found.</strong><br>Try clearing your search or switching to All Knives.';
-    catalogGrid.appendChild(empty);
-  }
 }
 
 function setFilter(cat) {
   activeFilter = cat;
   filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
-  knifePillBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kseries === cat)));
   renderCatalog();
 }
 
@@ -172,101 +88,127 @@ filterBtns.forEach((btn) => {
   btn.addEventListener('click', () => setFilter(btn.dataset.filter));
 });
 
+document.querySelectorAll('[data-nav-filter]').forEach((link) => {
+  link.addEventListener('click', () => {
+    setFilter(link.dataset.navFilter);
+    closeMobileNav();
+  });
+});
+
 catalogSearch.addEventListener('input', (e) => {
   searchQuery = e.target.value;
   renderCatalog();
 });
 
-// Shared Cart / Quote Drawer
-function syncTray() {
+catalogSort.addEventListener('change', (e) => {
+  sortMode = e.target.value;
+  renderCatalog();
+});
+
+document.getElementById('searchJumpBtn').addEventListener('click', () => {
+  document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => catalogSearch.focus(), 350);
+});
+
+// Shopping Bag Drawer
+function syncBag() {
   const items = window.NofentraCart.get();
   const count = items.reduce((sum, i) => sum + (i.qty || 1), 0);
-  trayCountEl.textContent = String(count);
+  bagCountEl.textContent = String(count);
 
   if (items.length === 0) {
-    drawerItems.innerHTML = `
-      <div style="padding:36px 16px;text-align:center;color:var(--sub);border:1px dashed var(--line);border-radius:14px;">
-        Your Quote List is empty.<br>Tap <b>+ Quote</b> or open any knife to add to cart.
+    bagItemsEl.innerHTML = `
+      <div style="padding:40px 16px;text-align:center;color:var(--sub);border:1px dashed var(--line);border-radius:14px;">
+        Your shopping bag is empty.<br>Tap <b>Add to Bag</b> on any knife to start.
       </div>
     `;
-    sendWaBtn.href = 'https://wa.me/910000000000?text=' + encodeURIComponent('Hello Nofentra Team, I would like to enquire about your knife and cutlery catalog.');
+    bagSubtotalEl.textContent = '₹0';
+    checkoutBtn.href = 'https://wa.me/910000000000?text=' + encodeURIComponent('Hello Nofentra Team, I would like to place a knife order.');
     return;
   }
 
-  drawerItems.innerHTML = items
-    .map(
-      (item) => `
-      <div class="drawer-item">
+  let subtotal = 0;
+  bagItemsEl.innerHTML = items
+    .map((item) => {
+      const lineTotal = (item.price || 0) * (item.qty || 1);
+      subtotal += lineTotal;
+      const meta = [item.variant, item.size].filter(Boolean).join(' • ');
+      return `
+      <div class="bag-item">
         <img src="${item.image}" alt="${item.title}">
-        <div class="drawer-item-info">
+        <div class="bag-item-info">
           <strong>${item.title}</strong>
-          <span>${[item.variant, item.size, `Qty ${item.qty}`].filter(Boolean).join(' • ')}</span>
+          <span class="bag-item-meta">${meta}</span>
+          <div class="bag-item-controls">
+            <div class="qty-stepper">
+              <button type="button" data-qty="${item.key}" data-delta="-1" aria-label="Decrease quantity">−</button>
+              <span>${item.qty || 1}</span>
+              <button type="button" data-qty="${item.key}" data-delta="1" aria-label="Increase quantity">+</button>
+            </div>
+            <span class="bag-item-price">${formatInr(lineTotal)}</span>
+            <button class="bag-remove" type="button" data-remove="${item.key}">Remove</button>
+          </div>
         </div>
-        <button class="drawer-remove" type="button" data-remove="${item.key}" aria-label="Remove ${item.title}">×</button>
-      </div>
-    `
-    )
+      </div>`;
+    })
     .join('');
 
-  drawerItems.querySelectorAll('[data-remove]').forEach((btn) => {
+  bagItemsEl.querySelectorAll('[data-qty]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      window.NofentraCart.remove(btn.dataset.remove);
-      syncTray();
+      window.NofentraCart.updateQty(btn.dataset.qty, Number(btn.dataset.delta));
+      syncBag();
       renderCatalog();
     });
   });
 
+  bagItemsEl.querySelectorAll('[data-remove]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.NofentraCart.remove(btn.dataset.remove);
+      syncBag();
+      renderCatalog();
+    });
+  });
+
+  bagSubtotalEl.textContent = formatInr(subtotal);
   const summary = items.map((p, i) => `${i + 1}. ${p.title} (${[p.variant, p.size].filter(Boolean).join(', ')}) x${p.qty}`).join('\n');
-  const waMsg = encodeURIComponent(`Hello Nofentra Worldwide Team,\nPlease share pricing & availability for these knife collections:\n${summary}`);
-  sendWaBtn.href = `https://wa.me/910000000000?text=${waMsg}`;
+  checkoutBtn.href = `https://wa.me/910000000000?text=${encodeURIComponent(
+    `Hello Nofentra Team, I would like to order:\n${summary}\nSubtotal: ${formatInr(subtotal)}`
+  )}`;
 }
 
-function toggleTray(id) {
+function addToBag(id) {
   const product = PRODUCTS.find((p) => p.id === id);
   if (!product) return;
-  const items = window.NofentraCart.get();
-  const existing = items.find((i) => i.id === id);
-  if (existing) {
-    items.filter((i) => i.id === id).forEach((i) => window.NofentraCart.remove(i.key));
-  } else {
-    window.NofentraCart.add({
-      product,
-      variant: product.variants?.[0]?.label || '',
-      size: product.sizes?.[0] || ''
-    });
-  }
-  syncTray();
+  window.NofentraCart.add({
+    product,
+    variant: product.variants?.[0]?.label || '',
+    size: product.sizes?.[0] || ''
+  });
+  syncBag();
   renderCatalog();
+  openBag();
 }
 
-function openDrawer() {
-  syncTray();
-  drawer.classList.add('is-open');
-  drawer.setAttribute('aria-hidden', 'false');
+function openBag() {
+  syncBag();
+  bagDrawer.classList.add('is-open');
+  bagDrawer.setAttribute('aria-hidden', 'false');
 }
 
-function closeDrawer() {
-  drawer.classList.remove('is-open');
-  drawer.setAttribute('aria-hidden', 'true');
+function closeBag() {
+  bagDrawer.classList.remove('is-open');
+  bagDrawer.setAttribute('aria-hidden', 'true');
 }
 
-document.getElementById('openTrayBtn').addEventListener('click', openDrawer);
-document.getElementById('openTrayCta').addEventListener('click', openDrawer);
-document.getElementById('closeTrayBtn').addEventListener('click', closeDrawer);
-drawer.addEventListener('click', (e) => {
-  if (e.target === drawer) closeDrawer();
+document.getElementById('openBagBtn').addEventListener('click', openBag);
+document.getElementById('closeBagBtn').addEventListener('click', closeBag);
+bagDrawer.addEventListener('click', (e) => {
+  if (e.target === bagDrawer) closeBag();
 });
-document.getElementById('clearTrayBtn').addEventListener('click', () => {
+document.getElementById('clearBagBtn').addEventListener('click', () => {
   window.NofentraCart.clear();
-  syncTray();
+  syncBag();
   renderCatalog();
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeDrawer();
-    closeMobileNav();
-  }
 });
 
 // Mobile Navigation Drawer
@@ -294,10 +236,14 @@ if (mobileNavDrawer) {
   mobileNavDrawer.addEventListener('click', (e) => {
     if (e.target === mobileNavDrawer) closeMobileNav();
   });
-  mobileNavDrawer.querySelectorAll('a').forEach((a) => {
-    a.addEventListener('click', closeMobileNav);
-  });
 }
 
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeBag();
+    closeMobileNav();
+  }
+});
+
 renderCatalog();
-syncTray();
+syncBag();

@@ -253,7 +253,7 @@
     cartList.innerHTML = items
       .map((item) => {
         subtotal += (item.price || 0) * (item.qty || 1);
-        const meta = [item.variant, item.size, `Qty ${item.qty}`].filter(Boolean).join(' • ');
+        const meta = [item.variant, item.size].filter(Boolean).join(' • ');
         return `
         <div class="cart-row">
           <img src="${item.image}" alt="${item.title}">
@@ -261,11 +261,23 @@
             <strong>${item.title}</strong>
             <span>${meta}</span>
             <span>₹${((item.price || 0) * (item.qty || 1)).toLocaleString('en-IN')}</span>
+            <div class="cart-qty">
+              <button type="button" data-pqty="${item.key}" data-delta="-1" aria-label="Decrease quantity">−</button>
+              <span>${item.qty || 1}</span>
+              <button type="button" data-pqty="${item.key}" data-delta="1" aria-label="Increase quantity">+</button>
+            </div>
           </div>
           <button class="cart-row-rm" type="button" data-rm="${item.key}">Remove</button>
         </div>`;
       })
       .join('');
+
+    cartList.querySelectorAll('[data-pqty]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.NofentraCart.updateQty(btn.dataset.pqty, Number(btn.dataset.delta));
+        renderCart();
+      });
+    });
 
     cartList.querySelectorAll('[data-rm]').forEach((btn) => {
       btn.addEventListener('click', () => {

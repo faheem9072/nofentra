@@ -717,6 +717,13 @@ window.NofentraCart = {
     this.save(items);
     return items;
   },
+  updateQty(key, delta) {
+    const items = this.get()
+      .map((i) => (i.key === key ? { ...i, qty: (i.qty || 1) + delta } : i))
+      .filter((i) => (i.qty || 0) > 0);
+    this.save(items);
+    return items;
+  },
   clear() {
     this.save([]);
     return [];

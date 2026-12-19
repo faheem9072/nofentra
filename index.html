@@ -3,352 +3,209 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Nofentra — Precision Chef Knives &amp; Cutlery Worldwide</title>
-  <meta name="description" content="Nofentra delivers precision forged chef knives, Century full-tang blades, Polywood hardwood knife sets, Plenus everyday prep blades, and carving cutlery worldwide.">
-  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=7">
+  <title>Nofentra — Precision Chef Knives &amp; Cutlery Store</title>
+  <meta name="description" content="Shop Nofentra high-carbon stainless steel chef knives, Polywood cutlery sets, everyday prep blades, and carving sets.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=9">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <header class="site-header" id="siteHeader">
     <div class="wrap nav">
       <div class="nav-left">
-        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
         </button>
         <a class="brand-logo" href="#top" aria-label="Nofentra Home">
-          <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=7" alt="nofentra — Premium Kitchenware">
+          <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=9" alt="nofentra — Premium Kitchenware">
         </a>
       </div>
 
-      <ul class="nav-links">
-        <li><a href="#knives">Knife Series</a></li>
-        <li><a href="#collections">Collections</a></li>
-        <li><a href="#catalog">All Knives</a></li>
-        <li><a href="#craft">Blade Craft</a></li>
-        <li><a href="#global">Global Trade</a></li>
-      </ul>
+      <nav class="nav-links" aria-label="Shop categories">
+        <a href="#catalog" data-nav-filter="all">Shop All</a>
+        <a href="#catalog" data-nav-filter="century">Chef &amp; Forged</a>
+        <a href="#catalog" data-nav-filter="wood">Polywood &amp; Wood</a>
+        <a href="#catalog" data-nav-filter="daily">Daily Prep</a>
+        <a href="#catalog" data-nav-filter="table">Carving &amp; Table</a>
+      </nav>
 
       <div class="nav-actions">
-        <button class="tray-pill" id="openTrayBtn" type="button" aria-label="Open quote list">
-          <svg class="tray-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-          <span class="tray-label">Quote List</span>
-          <span class="tray-count" id="trayCount">0</span>
+        <button class="icon-action" id="searchJumpBtn" type="button" aria-label="Search knives">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         </button>
-        <a class="btn btn--sm nav-enquire" href="#contact">Enquire</a>
+        <button class="bag-btn" id="openBagBtn" type="button" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="bag-label">Bag</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav-backdrop" id="mobileNavDrawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mobile-nav-backdrop" id="mobileNavDrawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Store menu">
     <div class="mobile-nav-panel">
       <div class="mobile-nav-head">
         <a class="brand-logo" href="#top" aria-label="Nofentra Home">
-          <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=7" alt="nofentra — Premium Kitchenware">
+          <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=9" alt="nofentra — Premium Kitchenware">
         </a>
-        <button class="modal-close" style="position:static;" id="closeMobileNavBtn" type="button" aria-label="Close navigation menu">×</button>
+        <button class="close-btn" id="closeMobileNavBtn" type="button" aria-label="Close menu">×</button>
       </div>
       <nav class="mobile-nav-links">
-        <a href="#knives">Knife Series</a>
-        <a href="#collections">Collections</a>
-        <a href="#catalog">All Knives</a>
-        <a href="#craft">Blade Craft</a>
-        <a href="#table">Carving &amp; Table</a>
-        <a href="#global">Global Trade</a>
-        <a href="#contact">Enquire</a>
+        <a href="#catalog" data-nav-filter="all">Shop All Knives</a>
+        <a href="#catalog" data-nav-filter="century">Chef &amp; Forged</a>
+        <a href="#catalog" data-nav-filter="wood">Polywood &amp; Wood</a>
+        <a href="#catalog" data-nav-filter="daily">Daily Prep Blades</a>
+        <a href="#catalog" data-nav-filter="table">Carving &amp; Table</a>
+        <a href="#craft">Blade Craft &amp; Care</a>
       </nav>
     </div>
   </div>
 
   <main id="top">
-    <!-- White Studio Hero Stage -->
-    <section class="hero" id="hero" data-finish="century">
-      <div class="hero-spotlight" aria-hidden="true"></div>
-      <div class="hero-watermark" aria-hidden="true">nofentra</div>
-
-      <div class="wrap hero-grid">
-        <div>
-          <p class="hero-kicker">Precision Cutlery &amp; Chef Knives • Worldwide</p>
-          <h1>Precision blades,<br><b>forged to last.</b></h1>
-        </div>
-        <div class="hero-aside">
-          <p class="hero-copy" id="heroCopy">Sub-zero tempered high-carbon stainless steel blades with full-tang forged bolsters and triple-riveted ergonomic handles.</p>
-          <div class="finish-switcher" role="group" aria-label="Select knife series">
-            <button type="button" aria-pressed="true" data-finish="century">Century Forged</button>
-            <button type="button" aria-pressed="false" data-finish="wood">Polywood &amp; Wood</button>
-            <button type="button" aria-pressed="false" data-finish="plenus">Plenus Daily</button>
+    <!-- Luxury Split E-Commerce Hero -->
+    <section class="store-hero">
+      <div class="wrap hero-split">
+        <div class="hero-content">
+          <p class="eyebrow">Signature Knife Collection</p>
+          <h1>Precision blades,<br><em>forged for the modern kitchen.</em></h1>
+          <p class="hero-sub">Sub-zero tempered high-carbon stainless steel chef knives, cured Polywood sets, and balanced tableside carving cutlery.</p>
+          <div class="hero-cta-row">
+            <a class="btn-solid" href="#catalog">Shop Knives</a>
+            <a class="btn-outline" href="product.html?id=knife-century-block">View Century Block</a>
+          </div>
+          <div class="hero-highlights">
+            <span>High-Carbon DIN Steel</span>
+            <span>•</span>
+            <span>Up to 25-Year Warranty</span>
+            <span>•</span>
+            <span>Insured Delivery</span>
           </div>
         </div>
-      </div>
 
-      <div class="hero-stage">
-        <div class="stage-plinth"></div>
-        <div class="stage-shadow" aria-hidden="true"></div>
-        <img class="hero-photo is-framed" id="heroPhoto" src="assets/images/knives-range.webp?v=7" alt="Nofentra Century Forged 5-Blade Chef, Cleaver and Slicer Suite">
-        <div class="hero-tag-strip" aria-hidden="true">
-          <span>Sub-Zero Tempered</span>
-          <span>•</span>
-          <span>Full-Tang Forged</span>
-          <span>•</span>
-          <span>Razor Edge</span>
+        <div class="hero-visual">
+          <img src="assets/images/knife-plenus-1.webp" alt="Nofentra Precision Chef and Kitchen Knife Collection">
         </div>
       </div>
     </section>
 
-    <!-- Continuous Knife Series Strip -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Century Forged Chef Knives</span>
-        <span>Polywood Treated Hardwood</span>
-        <span>Tradicional Natural Walnut</span>
-        <span>Dynamic Beechwood Blades</span>
-        <span>Plenus Everyday Prep</span>
-        <span>Churrasco Carving Suites</span>
-        <span>Steakhouse Table Cutlery</span>
-        <span>Worldwide Distribution</span>
-        <span>Century Forged Chef Knives</span>
-        <span>Polywood Treated Hardwood</span>
-        <span>Tradicional Natural Walnut</span>
-        <span>Dynamic Beechwood Blades</span>
-        <span>Plenus Everyday Prep</span>
-        <span>Churrasco Carving Suites</span>
-        <span>Steakhouse Table Cutlery</span>
-        <span>Worldwide Distribution</span>
-      </div>
-    </div>
-
-    <!-- Signature Knife Spotlight -->
-    <section class="knives-spotlight" id="knives">
+    <!-- Shop by Collection -->
+    <section class="collections-band" aria-label="Shop by collection">
       <div class="wrap">
-        <div class="knives-hero-grid">
-          <div class="knives-copy">
-            <p class="section-kicker">Signature Cutlery Focus</p>
-            <h2 class="section-title">One blade.<br><b>Every culinary cut.</b></h2>
-            <p class="knives-lead">Every Nofentra mark carries a blade inside the leaf — reflecting our obsession with culinary cutlery. Explore high-carbon stainless steel chef knives, heavy cleavers, serrated bread blades, carving forks, and treated hardwood steak sets.</p>
+        <div class="band-head">
+          <h2>Shop by Collection</h2>
+          <a class="text-link" href="#catalog" data-nav-filter="all">View all 20 knives →</a>
+        </div>
 
-            <div class="knife-series-pills" id="knifeSeriesPills" role="tablist" aria-label="Jump to knife series in catalog">
-              <button type="button" role="tab" aria-pressed="true" data-kseries="all">All Knives (20)</button>
-              <button type="button" role="tab" aria-pressed="false" data-kseries="century">Century &amp; Chef</button>
-              <button type="button" role="tab" aria-pressed="false" data-kseries="wood">Polywood &amp; Wood</button>
-              <button type="button" role="tab" aria-pressed="false" data-kseries="daily">Plenus &amp; Daily</button>
-              <button type="button" role="tab" aria-pressed="false" data-kseries="table">Carving &amp; Table</button>
+        <div class="category-grid">
+          <a class="category-card" href="#catalog" data-nav-filter="century">
+            <div class="category-thumb">
+              <img src="assets/images/knife-extra-set.webp" alt="Century Forged Chef Knives and Blocks">
             </div>
-
-            <div class="knife-specs-bar">
-              <div><strong>High-Carbon Steel</strong><span>Sub-zero tempered edge retention</span></div>
-              <div><strong>Full-Tang &amp; Riveted</strong><span>Balanced chef grip &amp; control</span></div>
-              <div><strong>Global Retail &amp; HORECA</strong><span>Sets, blocks &amp; bulk supply</span></div>
+            <div class="category-meta">
+              <strong>Chef &amp; Forged</strong>
+              <span>From ₹9,990</span>
             </div>
-          </div>
+          </a>
 
-          <a class="knives-feature-card" href="product.html?id=knife-century-block">
-            <img src="assets/images/knife-extra-set.webp" alt="Century Chef Knife and Block Set in Kitchen">
-            <div class="knives-feature-caption">
-              <span>CENTURY BLOCK &amp; CHEF SERIES</span>
-              <strong>Forged Monoblock Bolster • 8" Chef &amp; Countertop Block</strong>
+          <a class="category-card" href="#catalog" data-nav-filter="wood">
+            <div class="category-thumb">
+              <img src="assets/images/knife-tradicional.webp" alt="Polywood and Natural Wood Knife Sets">
+            </div>
+            <div class="category-meta">
+              <strong>Polywood &amp; Wood</strong>
+              <span>From ₹1,890</span>
+            </div>
+          </a>
+
+          <a class="category-card" href="#catalog" data-nav-filter="daily">
+            <div class="category-thumb">
+              <img src="assets/images/knife-plenus-2.webp" alt="Plenus Everyday Prep and Paring Knives">
+            </div>
+            <div class="category-meta">
+              <strong>Everyday Prep</strong>
+              <span>From ₹790</span>
+            </div>
+          </a>
+
+          <a class="category-card" href="#catalog" data-nav-filter="table">
+            <div class="category-thumb">
+              <img src="assets/images/knife-pro-22901.webp" alt="Carving Forks and Steak Tableware Sets">
+            </div>
+            <div class="category-meta">
+              <strong>Carving &amp; Table</strong>
+              <span>From ₹990</span>
             </div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Expanding Knife Collections -->
-    <section id="collections" class="collections-sec">
+    <!-- Shop All Knives Catalog -->
+    <section class="shop-section" id="catalog">
       <div class="wrap">
-        <div class="section-head">
+        <div class="shop-header">
           <div>
-            <p class="section-kicker">Knife Collections</p>
-            <h2 class="section-title">Four lines.<br><b>Built for mastery.</b></h2>
+            <p class="eyebrow">Online Store</p>
+            <h2>All Knives &amp; Sets <span class="count-tag" id="catalogCount">(20)</span></h2>
           </div>
-          <p class="section-lead">From forged full-tang chef knives and cured crimson Polywood sets to daily prep trios and tableside carving suites — explore every blade line.</p>
+
+          <div class="shop-tools">
+            <label class="search-wrap" aria-label="Search knives">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="catalogSearch" placeholder="Search chef knife, cleaver, steak...">
+            </label>
+
+            <label class="sort-wrap" aria-label="Sort products">
+              <select id="catalogSort">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </label>
+          </div>
         </div>
 
-        <div class="collections-acc" id="collectionsAcc">
-          <article class="col-panel is-active" tabindex="0">
-            <img src="assets/images/knives-range.webp" alt="Century Forged Chef, Cleaver and Slicer Knives">
-            <div class="col-panel-body">
-              <span class="col-chip">Century Forged</span>
-              <h3>Chef &amp; Cleaver Suites</h3>
-              <div class="col-panel-extra">
-                <p>Sub-zero tempered DIN high-carbon steel with forged finger bolsters and fiberglass polycarbonate handles.</p>
-                <a class="col-link" href="#catalog" data-filter-jump="century">Explore Century Series →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="col-panel" tabindex="0">
-            <img src="assets/images/knife-tradicional.webp" alt="Polywood and Natural Hardwood Kitchen Knife Sets">
-            <div class="col-panel-body">
-              <span class="col-chip">Polywood &amp; Wood</span>
-              <h3>Cured &amp; Natural Hardwood</h3>
-              <div class="col-panel-extra">
-                <p>Dishwasher-rated crimson Polywood and warm Tradicional walnut &amp; beechwood scales with solid rivets.</p>
-                <a class="col-link" href="#catalog" data-filter-jump="wood">Explore Wood Series →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="col-panel" tabindex="0">
-            <img src="assets/images/knife-plenus-2.webp" alt="Plenus Everyday Prep and Paring Knives">
-            <div class="col-panel-body">
-              <span class="col-chip">Plenus Daily</span>
-              <h3>Everyday Prep Blades</h3>
-              <div class="col-panel-extra">
-                <p>Lightweight ergonomic matte-onyx handles engineered for crisp vegetable, fruit, bread, and tomato prep.</p>
-                <a class="col-link" href="#catalog" data-filter-jump="daily">Explore Daily Blades →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="col-panel" tabindex="0">
-            <img src="assets/images/knife-pro-22901.webp" alt="Churrasco Carving Fork and Steak Cutlery">
-            <div class="col-panel-body">
-              <span class="col-chip">Carving &amp; Table</span>
-              <h3>Carving &amp; Steak Sets</h3>
-              <div class="col-panel-extra">
-                <p>Heavy two-prong carving forks, roast slicers, and serrated steak knives crafted for table presentation.</p>
-                <a class="col-link" href="#catalog" data-filter-jump="table">Explore Carving &amp; Table →</a>
-              </div>
-            </div>
-          </article>
+        <div class="filter-bar" role="tablist" aria-label="Filter knife categories">
+          <button type="button" role="tab" aria-pressed="true" data-filter="all">All Knives</button>
+          <button type="button" role="tab" aria-pressed="false" data-filter="century">Chef &amp; Forged</button>
+          <button type="button" role="tab" aria-pressed="false" data-filter="wood">Polywood &amp; Wood</button>
+          <button type="button" role="tab" aria-pressed="false" data-filter="daily">Everyday Prep</button>
+          <button type="button" role="tab" aria-pressed="false" data-filter="table">Carving &amp; Table</button>
         </div>
+
+        <div class="product-grid" id="catalogGrid"></div>
       </div>
     </section>
 
-    <!-- Complete HD Knife & Cutlery Catalog -->
-    <section id="catalog" class="catalog-sec">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Complete Knife Catalog</p>
-            <h2 class="section-title">Every blade.<br><b>Full HD showcase.</b></h2>
-          </div>
-          <p class="section-lead">Browse all chef knives, cleavers, wood-handle sets, everyday prep blades, and carving cutlery. Click any card for specifications or add to your Quote List.</p>
+    <!-- Concise Quality & Craft Strip -->
+    <section class="craft-band" id="craft">
+      <div class="wrap craft-split">
+        <div class="craft-media">
+          <img src="assets/images/knife-pro-dynamic-1.webp" alt="Forged and Balanced Stainless Steel Chef Knife on Wood Board">
         </div>
 
-        <div class="catalog-controls">
-          <div class="filter-tabs" role="tablist" aria-label="Filter knife categories">
-            <button type="button" role="tab" aria-pressed="true" data-filter="all">All Knives</button>
-            <button type="button" role="tab" aria-pressed="false" data-filter="century">Century &amp; Chef</button>
-            <button type="button" role="tab" aria-pressed="false" data-filter="wood">Polywood &amp; Wood</button>
-            <button type="button" role="tab" aria-pressed="false" data-filter="daily">Plenus &amp; Daily</button>
-            <button type="button" role="tab" aria-pressed="false" data-filter="table">Carving &amp; Table</button>
-          </div>
+        <div class="craft-copy">
+          <p class="eyebrow">Craftsmanship &amp; Guarantee</p>
+          <h2>Built to hold<br><em>a razor edge.</em></h2>
+          <p class="craft-desc">Every Nofentra blade pairs heat-treated high-carbon stainless steel with balanced riveted handles built for clean daily prep.</p>
 
-          <label class="search-box" aria-label="Search knives">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input type="search" id="catalogSearch" placeholder="Search chef, cleaver, polywood, carving...">
-          </label>
-        </div>
-
-        <div class="catalog-grid" id="catalogGrid"></div>
-      </div>
-    </section>
-
-    <!-- Blade Craft & Metallurgy -->
-    <section class="craft" id="craft">
-      <div class="wrap craft-grid">
-        <div class="craft-sticky">
-          <p class="section-kicker">Blade Engineering</p>
-          <h2 class="section-title">Edge control you<br><b>feel every cut.</b></h2>
-          <div class="craft-photo-frame">
-            <img src="assets/images/knife-pro-dynamic-1.webp" alt="8-inch Dynamic Wood Chef Knife on cutting board with fresh vegetables">
-          </div>
-        </div>
-
-        <div class="craft-pillars">
-          <div class="pillar">
-            <div class="pillar-num">01 / SUB-ZERO TEMPERING</div>
-            <h3>High-Carbon Steel Edge Retention</h3>
-            <p>Each blade is thermally treated and sub-zero tempered to align steel grain structure, delivering sustained edge sharpness and clean, effortless slicing through dense produce and proteins.</p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-num">02 / FULL-TANG BALANCE</div>
-            <h3>Ergonomic Bolster &amp; Grip Geometry</h3>
-            <p>Forged monoblock bolsters and triple-riveted full-tang spines distribute weight evenly between handle and heel, reducing hand fatigue during long prep shifts.</p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-num">03 / CURED &amp; POLYWOOD HANDLES</div>
-            <h3>Built for Kitchen Moisture &amp; Heat</h3>
-            <p>From autoclave-cured crimson Polywood to sustainably sourced walnut, beechwood, and hygienic textured polymer, every handle is sealed for daily durability.</p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-num">04 / WORLDWIDE STANDARD</div>
-            <h3>Certified for Home &amp; HORECA</h3>
-            <p>Engineered to meet commercial kitchen and international retail expectations across gift blocks, hang-card packs, and bulk hospitality supply.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Light Editorial Carving & Table Feature -->
-    <section class="editorial-light" id="table">
-      <div class="wrap editorial-grid">
-        <div class="editorial-photo">
-          <img src="assets/images/knife-pro-naturholz.webp" alt="Hardwood carving, bread, chef, and steak knives on butcher board">
-        </div>
-
-        <div>
-          <p class="section-kicker">Carving &amp; Steak Service</p>
-          <h2 class="section-title">Clean slices.<br><b>Effortless table.</b></h2>
-          <p style="margin-top:18px;color:var(--sub);font-size:15px;">From tableside roast carving and artisan crust slicing to steakhouse place settings, Nofentra carving and dining blades pair razor geometry with warm tactile grips.</p>
-
-          <dl class="spec-list">
-            <div class="spec-row"><dt>Blade Alloy</dt><dd>High-Carbon DIN Stainless Steel</dd></div>
-            <div class="spec-row"><dt>Handle Lines</dt><dd>Century Black • Crimson Polywood • Walnut • Beech</dd></div>
-            <div class="spec-row"><dt>Blade Types</dt><dd>Chef • Cleaver • Slicer • Bread • Steak • Paring</dd></div>
-            <div class="spec-row"><dt>Supply Format</dt><dd>Single Cards, 3–7 Pc Sets &amp; Counter Blocks</dd></div>
+          <dl class="craft-list">
+            <div>
+              <dt>Blade Steel</dt>
+              <dd>Sub-zero tempered high-carbon stainless steel for lasting sharpness</dd>
+            </div>
+            <div>
+              <dt>Handle Options</dt>
+              <dd>Forged Century polycarbonate, cured crimson Polywood, walnut &amp; matte polymer</dd>
+            </div>
+            <div>
+              <dt>Shipping &amp; Returns</dt>
+              <dd>Dispatched in 2 business days with insured delivery and 30-day returns</dd>
+            </div>
           </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- Worldwide Distribution & HORECA -->
-    <section class="world-section" id="global">
-      <div class="wrap world-grid">
-        <div>
-          <p class="section-kicker">Worldwide Team</p>
-          <h2 class="section-title">From home prep<br><b>to global hospitality.</b></h2>
-          <p style="margin-top:18px;color:var(--sub);font-size:15px;max-width:500px;">Nofentra curates and distributes export-grade forged chef knives, hardwood cutlery suites, and HORECA table knives across international retail and hospitality channels.</p>
-
-          <div class="world-stats">
-            <div class="stat-box">
-              <strong>20+</strong>
-              <span>Knife Editions</span>
-            </div>
-            <div class="stat-box">
-              <strong>5</strong>
-              <span>Handle Series</span>
-            </div>
-            <div class="stat-box">
-              <strong>Global</strong>
-              <span>Retail &amp; HORECA Supply</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="world-gallery">
-          <img src="assets/images/knife-plenus-1.webp" alt="Five-handle Chef and Utility Knife Collection">
-          <img src="assets/images/knife-ultracorte.webp" alt="Tradicional Natural Hardwood 6-Piece Knife Set">
-          <img src="assets/images/knife-pro-7100.webp" alt="Tableware Hardwood Cutlery Setting">
-        </div>
-      </div>
-    </section>
-
-    <!-- Final Call to Action (White Studio Band) -->
-    <section class="cta-band" id="contact">
-      <div class="wrap">
-        <div class="cta-card">
-          <p class="section-kicker">Partner With Us</p>
-          <h2 class="section-title">Equip your kitchen<br>with <b>nofentra blades.</b></h2>
-          <p>Ask our global team about knife blocks, chef suites, gift sets, retail hang-card packs, or HORECA wholesale supply.</p>
-          <div class="cta-actions">
-            <button class="btn" id="openTrayCta" type="button">Review Quote List &amp; Send</button>
-            <a class="btn btn--outline" href="https://wa.me/910000000000?text=Hello%20Nofentra%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20knife%20and%20cutlery%20collections." target="_blank" rel="noopener">Chat on WhatsApp</a>
-          </div>
         </div>
       </div>
     </section>
@@ -357,40 +214,44 @@
   <footer class="site-footer">
     <div class="wrap footer-row">
       <a class="brand-logo" href="#top" aria-label="Nofentra Home">
-        <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=7" alt="nofentra — Premium Kitchenware">
+        <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=9" alt="nofentra — Premium Kitchenware">
       </a>
       <div class="footer-links">
-        <a href="#knives">Knife Series</a>
-        <a href="#collections">Collections</a>
-        <a href="#catalog">All Knives</a>
-        <a href="#craft">Blade Craft</a>
-        <a href="#global">Global Trade</a>
+        <a href="#catalog" data-nav-filter="all">Shop All</a>
+        <a href="#catalog" data-nav-filter="century">Chef &amp; Forged</a>
+        <a href="#catalog" data-nav-filter="wood">Polywood &amp; Wood</a>
+        <a href="#catalog" data-nav-filter="table">Carving &amp; Table</a>
+        <a href="https://wa.me/910000000000?text=Hello%20Nofentra%20Support%2C%20I%20have%20a%20question%20about%20ordering%20knives." target="_blank" rel="noopener">Support</a>
       </div>
-      <span>© 2026 Nofentra — Precision Cutlery Worldwide</span>
+      <span class="footer-copy">© 2026 Nofentra</span>
     </div>
   </footer>
 
-  <!-- Quote List Slide-Over Drawer -->
-  <div class="drawer-backdrop" id="trayDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="bagDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
     <div class="drawer-panel">
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <h3 id="drawerTitle" style="font-size:22px;font-weight:800;letter-spacing:-0.03em;">Inquiry Quote List</h3>
-          <button class="modal-close" style="position:static;" id="closeTrayBtn" type="button" aria-label="Close quote list">×</button>
+      <div class="drawer-head">
+        <div>
+          <h3 id="bagTitle">Shopping Bag</h3>
+          <p class="drawer-sub">Complimentary insured shipping on all knife orders.</p>
         </div>
-        <p style="font-size:13px;color:var(--sub);margin-top:4px;">Select knives and cutlery sets from the range to request pricing, sets, or wholesale availability.</p>
+        <button class="close-btn" id="closeBagBtn" type="button" aria-label="Close shopping bag">×</button>
       </div>
 
-      <div class="drawer-items" id="drawerItems"></div>
+      <div class="drawer-items" id="bagItems"></div>
 
-      <div style="display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line);">
-        <a class="btn" id="sendWhatsappQuote" href="https://wa.me/910000000000" target="_blank" rel="noopener">Send Quote on WhatsApp</a>
-        <button class="icon-btn" id="clearTrayBtn" type="button" style="padding:11px;">Clear Selection</button>
+      <div class="drawer-foot">
+        <div class="subtotal-row">
+          <span>Subtotal</span>
+          <strong id="bagSubtotal">₹0</strong>
+        </div>
+        <a class="btn-solid btn-full" id="checkoutBtn" href="https://wa.me/910000000000" target="_blank" rel="noopener">Proceed to Checkout</a>
+        <button class="clear-link" id="clearBagBtn" type="button">Clear Bag</button>
       </div>
     </div>
   </div>
 
-  <script src="products-data.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="products-data.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

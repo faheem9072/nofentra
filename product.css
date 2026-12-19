@@ -619,6 +619,31 @@ a {
   text-decoration: underline;
 }
 
+.cart-qty {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  height: 28px;
+}
+
+.cart-qty button {
+  width: 28px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.cart-qty span {
+  min-width: 20px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+}
+
 .guide-rows {
   margin-top: 16px;
   display: grid;
