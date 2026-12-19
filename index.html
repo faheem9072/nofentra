@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nofentra — Premium Kitchenware &amp; Precision Cutlery Worldwide</title>
+  <meta name="description" content="Nofentra delivers precision forged chef knives, Century &amp; Polywood cutlery, tri-ply stainless steel, matte black &amp; ceramic non-stick cookware, heritage cast iron, and pressure cookers worldwide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="nofentra-mark" viewBox="0 0 64 64">
+        <path fill="currentColor" fill-rule="evenodd" d="M36 6H54V30C54 45.5 42.5 56 27 56H14C10.5 56 8.5 53 10.5 50L18.5 42L14 37.5L7 44.5C5.2 42.2 4 38.8 4 34C4 18.5 16.5 6 36 6ZM45.5 16.5C35 19.5 27.2 26.8 21.8 35.2L26.4 39.8C34.2 35.2 42.2 27.4 45.5 16.5Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav">
+      <div class="nav-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+        <a class="brand-logo" href="#top" aria-label="Nofentra Home">
+          <svg class="brand-mark" aria-hidden="true"><use href="#nofentra-mark"/></svg>
+          <span>nofentra</span>
+        </a>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#knives">Knives</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#catalog">All Products</a></li>
+        <li><a href="#craft">Craft</a></li>
+        <li><a href="#global">Global Trade</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="tray-pill" id="openTrayBtn" type="button" aria-label="Open quote list">
+          <svg class="tray-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="tray-label">Quote List</span>
+          <span class="tray-count" id="trayCount">0</span>
+        </button>
+        <a class="btn btn--sm btn--white nav-enquire" href="#contact">Enquire</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-backdrop" id="mobileNavDrawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-head">
+        <span class="brand-logo brand-logo--dark">
+          <svg class="brand-mark" aria-hidden="true"><use href="#nofentra-mark"/></svg>
+          <span>nofentra</span>
+        </span>
+        <button class="modal-close" style="position:static;" id="closeMobileNavBtn" type="button" aria-label="Close navigation menu">×</button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="#knives">Knives &amp; Cutlery</a>
+        <a href="#collections">Collections</a>
+        <a href="#catalog">All Products</a>
+        <a href="#craft">Craft &amp; Materials</a>
+        <a href="#nonstick">Non-Stick Series</a>
+        <a href="#global">Global Trade</a>
+        <a href="#contact">Enquire</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero Stage -->
+    <section class="hero" id="hero" data-finish="steel">
+      <div class="hero-spotlight" aria-hidden="true"></div>
+      <div class="hero-watermark" aria-hidden="true">nofentra</div>
+
+      <div class="wrap hero-grid">
+        <div>
+          <p class="hero-kicker">Premium Kitchenware &amp; Cutlery • Worldwide</p>
+          <h1>Made to shine,<br><b>built to last.</b></h1>
+        </div>
+        <div class="hero-aside">
+          <p class="hero-copy" id="heroCopy">Mirror-finish tri-ply stainless steel with crystal-clear lids and ergonomic riveted handles — crafted for everyday mastery.</p>
+          <div class="finish-switcher" role="group" aria-label="Select cookware finish">
+            <button type="button" aria-pressed="true" data-finish="steel">Mirror Steel</button>
+            <button type="button" aria-pressed="false" data-finish="matte">Matte Black</button>
+            <button type="button" aria-pressed="false" data-finish="ceramic">Ceramic Blue</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="stage-plinth"></div>
+        <div class="stage-shadow" aria-hidden="true"></div>
+        <img class="hero-photo" id="heroPhoto" src="assets/images/hero-steel.webp?v=4" alt="Nofentra Mirror-finish Stainless Steel Saucepan with Lid">
+        <div class="hero-tag-strip" aria-hidden="true">
+          <span>Stainless Steel</span>
+          <span>•</span>
+          <span>Forged Cutlery</span>
+          <span>•</span>
+          <span>Easy Clean</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Continuous Brand Strip -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Century Forged Knives</span>
+        <span>Polywood Hardwood Cutlery</span>
+        <span>Tri-Ply Stainless Steel</span>
+        <span>All-in-One Plus Pan</span>
+        <span>Matte Black Non-Stick</span>
+        <span>Heritage Cast Iron</span>
+        <span>Carbon Steel Skillets</span>
+        <span>Aero Pressure Cookers</span>
+        <span>Worldwide Distribution</span>
+        <span>Century Forged Knives</span>
+        <span>Polywood Hardwood Cutlery</span>
+        <span>Tri-Ply Stainless Steel</span>
+        <span>All-in-One Plus Pan</span>
+        <span>Matte Black Non-Stick</span>
+        <span>Heritage Cast Iron</span>
+        <span>Carbon Steel Skillets</span>
+        <span>Aero Pressure Cookers</span>
+        <span>Worldwide Distribution</span>
+      </div>
+    </div>
+
+    <!-- Dedicated Knife & Cutlery Spotlight -->
+    <section class="knives-spotlight" id="knives">
+      <div class="wrap">
+        <div class="knives-hero-grid">
+          <div class="knives-copy">
+            <p class="section-kicker" style="color:#84abff;">Signature Cutlery Focus</p>
+            <h2 class="section-title">Precision blades,<br><b>forged for mastery.</b></h2>
+            <p class="knives-lead">Every Nofentra mark carries a blade inside the leaf — reflecting our obsession with culinary cutlery. Explore high-carbon stainless steel chef knives, cleavers, serrated bread blades, carving forks, and treated hardwood steak sets.</p>
+
+            <div class="knife-series-pills" id="knifeSeriesPills" role="tablist" aria-label="Knife series highlights">
+              <button type="button" role="tab" aria-pressed="true" data-kseries="all">All Knives (16)</button>
+              <button type="button" role="tab" aria-pressed="false" data-kseries="century">Century &amp; Chef</button>
+              <button type="button" role="tab" aria-pressed="false" data-kseries="wood">Polywood &amp; Natural Wood</button>
+              <button type="button" role="tab" aria-pressed="false" data-kseries="daily">Plenus &amp; Everyday</button>
+              <button type="button" role="tab" aria-pressed="false" data-kseries="table">Carving &amp; Table Sets</button>
+            </div>
+
+            <div class="knife-specs-bar">
+              <div><strong>High-Carbon Steel</strong><span>Sub-zero tempered edge retention</span></div>
+              <div><strong>Full-Tang &amp; Riveted</strong><span>Balanced chef grip &amp; control</span></div>
+              <div><strong>Global Retail &amp; HORECA</strong><span>Sets, blocks &amp; bulk supply</span></div>
+            </div>
+          </div>
+
+          <a class="knives-feature-card" href="product.html?id=knife-century-block">
+            <img src="assets/images/knife-extra-set.webp" alt="Century Chef Knife and Block Set in Kitchen">
+            <div class="knives-feature-caption">
+              <span>CENTURY BLOCK &amp; CHEF SERIES</span>
+              <strong>Forged Monoblock Bolster • 8" Chef &amp; Countertop Block</strong>
+            </div>
+          </a>
+        </div>
+
+        <div class="knives-gallery" id="knivesGallery"></div>
+      </div>
+    </section>
+
+    <!-- Collections Accordion -->
+    <section id="collections">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Signature Lines</p>
+            <h2 class="section-title">One kitchen.<br><b>Endless stories.</b></h2>
+          </div>
+          <p class="section-lead">From razor-honed cutlery and mirror-polished tri-ply stainless steel to heavy-gauge cast iron, carbon steel, and cold-forged ceramic — explore every line.</p>
+        </div>
+
+        <div class="collections-acc" id="collectionsAcc">
+          <article class="col-panel is-active" tabindex="0">
+            <img src="assets/images/knife-plenus-1.webp" alt="Nofentra Chef &amp; Kitchen Knife Collections">
+            <div class="col-panel-body">
+              <span class="col-chip">Cutlery Focus</span>
+              <h3>Chef &amp; Steak Knives</h3>
+              <div class="col-panel-extra">
+                <p>Century forged blades, Polywood &amp; Tradicional hardwood handles, Plenus daily prep, and carving sets.</p>
+                <a class="col-link" href="#catalog" data-filter-jump="cutlery">Explore All Knives →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-panel" tabindex="0">
+            <img src="assets/images/aeion-lifestyle.webp" alt="Aeion+ Tri-Ply Stainless Steel Collection">
+            <div class="col-panel-body">
+              <span class="col-chip">Aeion+ Tri-Ply</span>
+              <h3>Stainless Steel</h3>
+              <div class="col-panel-extra">
+                <p>Three-layer bonded steel kadais, casseroles, saucepans, topes &amp; tadka pans for rapid, even heating.</p>
+                <a class="col-link" href="#catalog" data-filter-jump="steel">Explore Steel Range →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-panel" tabindex="0">
+            <img src="assets/images/oneplus-lifestyle.webp" alt="All-in-One Plus Pan and Non-Stick Cookware">
+            <div class="col-panel-body">
+              <span class="col-chip">Spectra, Fusao &amp; Plus Pan</span>
+              <h3>Non-Stick &amp; Ceramic</h3>
+              <div class="col-panel-extra">
+                <p>Sauté, steam, simmer, and fry — PFOA-free matte black, sage &amp; slate ceramic engineered for less oil.</p>
+                <a class="col-link" href="#catalog" data-filter-jump="nonstick">Explore Non-Stick →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-panel" tabindex="0">
+            <img src="assets/images/castiron-lifestyle.webp" alt="Heritage Cast Iron Cookware">
+            <div class="col-panel-body">
+              <span class="col-chip">Heritage &amp; Carbon Iron</span>
+              <h3>Cast Iron &amp; Carbon</h3>
+              <div class="col-panel-extra">
+                <p>Pre-seasoned heavy-gauge iron kadais, tawas, grill pans, paniyarakkals &amp; professional carbon steel skillets.</p>
+                <a class="col-link" href="#catalog" data-filter-jump="castiron">Explore Cast Iron →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-panel" tabindex="0">
+            <img src="assets/images/carbon-range.webp" alt="Enameled Cast Iron Dutch Oven Family">
+            <div class="col-panel-body">
+              <span class="col-chip">Heirloom &amp; Aero</span>
+              <h3>Enameled &amp; Pressure</h3>
+              <div class="col-panel-extra">
+                <p>Porcelain-enameled Dutch ovens alongside Aero tri-ply pressure cookers (1.5L–5.5L) and step bins.</p>
+                <a class="col-link" href="#catalog" data-filter-jump="enameled">Explore Enameled →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete HD Product Catalog -->
+    <section id="catalog">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Complete Drive Catalog</p>
+            <h2 class="section-title">Every product.<br><b>Full HD showcase.</b></h2>
+          </div>
+          <p class="section-lead">Browse all cookware, cutlery, pressure cookers, and kitchen living products from the catalog. Click any card for specifications or add to your Quote List.</p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Filter product categories">
+            <button type="button" role="tab" aria-pressed="true" data-filter="all">All Range</button>
+            <button type="button" role="tab" aria-pressed="false" data-filter="cutlery">Knives &amp; Cutlery</button>
+            <button type="button" role="tab" aria-pressed="false" data-filter="steel">Stainless Steel</button>
+            <button type="button" role="tab" aria-pressed="false" data-filter="nonstick">Non-Stick &amp; Ceramic</button>
+            <button type="button" role="tab" aria-pressed="false" data-filter="castiron">Cast Iron &amp; Carbon</button>
+            <button type="button" role="tab" aria-pressed="false" data-filter="enameled">Enameled &amp; Living</button>
+            <button type="button" role="tab" aria-pressed="false" data-filter="pressure">Pressure Cookers</button>
+          </div>
+
+          <label class="search-box" aria-label="Search products">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="catalogSearch" placeholder="Search knife, century, kadai, tawa...">
+          </label>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- Craft & Engineering -->
+    <section class="craft" id="craft">
+      <div class="wrap craft-grid">
+        <div class="craft-sticky">
+          <p class="section-kicker">Material Craft</p>
+          <h2 class="section-title">Details you<br><b>feel every day.</b></h2>
+          <div class="craft-photo-frame">
+            <img src="assets/images/banner-aura.webp" alt="Everyday cooking with Nofentra Non-Stick Fry Pan and Dosa Tawa">
+          </div>
+        </div>
+
+        <div class="craft-pillars">
+          <div class="pillar">
+            <div class="pillar-num">01 / BLADE METALLURGY</div>
+            <h3>Sub-Zero Tempered Precision Knives</h3>
+            <p>From forged full-tang Century chef knives to Polywood and Ultracorte daily blades, high-carbon stainless steel undergoes precision heat treatment for lasting sharpness and clean slicing.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02 / THERMAL CORE</div>
+            <h3>Tri-Ply &amp; Cold-Forged Metallurgy</h3>
+            <p>Food-grade 18/10 stainless steel bonded to a responsive aluminum core, alongside thick cold-forged bases that eliminate hot spots and resist warping over years of high-heat cooking.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03 / HEALTHIER COOKING</div>
+            <h3>Less Oil. Effortless Clean.</h3>
+            <p>High-density PFOA-free non-stick and ceramic interiors release delicate dosas, eggs, and rich curries cleanly with minimal oil — wiping down in seconds.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">04 / WORLDWIDE STANDARD</div>
+            <h3>Built for Homes &amp; HORECA</h3>
+            <p>Every Nofentra line is tested for induction, gas, ceramic, and halogen cooktops, meeting international retail and hospitality expectations across global markets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Non-Stick Feature -->
+    <section class="editorial-dark" id="nonstick">
+      <div class="wrap editorial-grid">
+        <div class="editorial-photo">
+          <img src="assets/images/chroma-lifestyle.webp" alt="Chef cooking egg with minimal oil in Nofentra Matte Black Non-Stick Fry Pan">
+        </div>
+
+        <div>
+          <p class="section-kicker" style="color:#84abff;">Matte Black &amp; Cold-Forged</p>
+          <h2 class="section-title">Less oil.<br><b>More taste.</b></h2>
+          <p style="margin-top:18px;color:rgba(255,255,255,.76);font-size:15px;">Engineered for everyday crispness without sticking. From morning eggs and parathas to slow-simmered sauces, the Non-Stick &amp; Ceramic series delivers clean release and effortless care.</p>
+
+          <dl class="spec-list">
+            <div class="spec-row"><dt>Collection</dt><dd>Non-Stick, All-in-One &amp; Ceramic</dd></div>
+            <div class="spec-row"><dt>Finishes</dt><dd>Matte Black • Slate Blue • Sage • Cream</dd></div>
+            <div class="spec-row"><dt>Includes</dt><dd>Fry Pans, Plus Pans, Casseroles &amp; Tawaa</dd></div>
+            <div class="spec-row"><dt>Heat Sources</dt><dd>Induction, Gas, Electric &amp; Ceramic</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Worldwide Distribution & HORECA -->
+    <section class="world-section" id="global">
+      <div class="wrap world-grid">
+        <div>
+          <p class="section-kicker">Worldwide Team</p>
+          <h2 class="section-title">From home kitchens<br><b>to global hospitality.</b></h2>
+          <p style="margin-top:18px;color:var(--sub);font-size:15px;max-width:500px;">Nofentra curates and distributes export-grade cookware, forged cutlery, and HORECA culinary equipment across international retail and commercial hospitality channels.</p>
+
+          <div class="world-stats">
+            <div class="stat-box">
+              <strong>16+</strong>
+              <span>Cutlery Editions</span>
+            </div>
+            <div class="stat-box">
+              <strong>45+</strong>
+              <span>Catalog Products</span>
+            </div>
+            <div class="stat-box">
+              <strong>Global</strong>
+              <span>Retail &amp; HORECA Supply</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="world-gallery">
+          <img src="assets/images/castiron-family.webp" alt="Full Heritage Cast Iron Range">
+          <img src="assets/images/spectra-range-2.webp" alt="Spectra Ceramic Non-Stick Full Collection">
+          <img src="assets/images/horeca-food.webp" alt="HORECA Culinary Frying Performance">
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section class="cta-band" id="contact">
+      <div class="wrap">
+        <p class="section-kicker" style="color:rgba(255,255,255,.78);">Partner With Us</p>
+        <h2 class="section-title">Bring <b>nofentra</b><br>to your kitchen.</h2>
+        <p>Ask our global team about knife sets, cookware suites, custom gift bundles, retail distribution, or HORECA bulk orders.</p>
+        <div class="cta-actions">
+          <button class="btn btn--white" id="openTrayCta" type="button">Review Quote List &amp; Send</button>
+          <a class="btn btn--ghost" href="https://wa.me/910000000000?text=Hello%20Nofentra%20Team%2C%20I%20would%20like%20to%20enquire%20about%20your%20premium%20kitchenware%20and%20cutlery%20range." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="brand-logo brand-logo--dark" href="#top" aria-label="Nofentra Home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#nofentra-mark"/></svg>
+        <span>nofentra</span>
+      </a>
+      <div class="footer-links">
+        <a href="#knives">Knives</a>
+        <a href="#collections">Collections</a>
+        <a href="#catalog">Products</a>
+        <a href="#craft">Craft</a>
+        <a href="#global">Global Trade</a>
+      </div>
+      <span>© 2026 Nofentra — Premium Kitchenware Worldwide</span>
+    </div>
+  </footer>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close product preview">×</button>
+      <div class="modal-img" id="modalImgWrap">
+        <img id="modalImg" src="" alt="">
+        <div class="zoom-toolbar">
+          <span class="zoom-hint" id="zoomHint">Hover or tap to zoom HD</span>
+          <div class="zoom-pills" id="zoomPills" role="group" aria-label="Image zoom level">
+            <button type="button" aria-pressed="true" data-zoom="1">1×</button>
+            <button type="button" aria-pressed="false" data-zoom="2">2×</button>
+            <button type="button" aria-pressed="false" data-zoom="3">3×</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-info">
+        <div>
+          <p class="product-series" id="modalSeries"></p>
+          <h3 class="section-title" style="font-size:30px;line-height:1.1;" id="modalTitle"></h3>
+          <p style="margin-top:12px;color:var(--sub);font-size:14.5px;" id="modalDesc"></p>
+          <div class="modal-specs" id="modalSpecs"></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn" id="modalAddBtn" type="button">Add to Quote List</button>
+          <a class="icon-btn" style="padding:14px 20px;display:inline-flex;align-items:center;" id="modalWaBtn" href="#contact" target="_blank" rel="noopener">Direct WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote List Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="trayDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 id="drawerTitle" style="font-size:22px;font-weight:800;letter-spacing:-0.03em;">Inquiry Quote List</h3>
+          <button class="modal-close" style="position:static;" id="closeTrayBtn" type="button" aria-label="Close quote list">×</button>
+        </div>
+        <p style="font-size:13px;color:var(--sub);margin-top:4px;">Select knives and cookware from the range to request pricing, sets, or wholesale availability.</p>
+      </div>
+
+      <div class="drawer-items" id="drawerItems"></div>
+
+      <div style="display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line);">
+        <a class="btn" id="sendWhatsappQuote" href="https://wa.me/910000000000" target="_blank" rel="noopener">Send Quote on WhatsApp</a>
+        <button class="icon-btn" id="clearTrayBtn" type="button" style="padding:11px;">Clear Selection</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="products-data.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

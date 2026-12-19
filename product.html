@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nofentra — Product Detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;500&display=swap">
+  <link rel="stylesheet" href="product.css">
+</head>
+<body>
+  <header class="pdp-header">
+    <div class="pdp-header-in">
+      <button class="icon-trigger" id="menuBtn" type="button" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+
+      <a class="brand-serif" href="index.html" id="headerBrand">nofentra</a>
+
+      <button class="icon-trigger" id="cartBtn" type="button" aria-label="Open cart">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="pdp-main">
+    <div class="pdp-grid">
+      <!-- Swipeable Clean Gallery -->
+      <div class="gallery-wrap">
+        <div class="gallery-stage" id="galleryStage">
+          <div class="gallery-track" id="galleryTrack"></div>
+          <button class="gallery-nav gallery-nav--prev" id="prevSlide" type="button" aria-label="Previous image">‹</button>
+          <button class="gallery-nav gallery-nav--next" id="nextSlide" type="button" aria-label="Next image">›</button>
+        </div>
+        <div class="gallery-dots" id="galleryDots" aria-label="Gallery images"></div>
+      </div>
+
+      <!-- Product Details -->
+      <div class="pdp-info">
+        <h1 class="pdp-title" id="pdpTitle"></h1>
+        <p class="pdp-price" id="pdpPrice"></p>
+
+        <!-- Metal / Colour Swatches -->
+        <div class="option-block" id="variantBlock">
+          <div class="option-head">
+            <span class="option-label" id="variantLabel"></span>
+          </div>
+          <div class="swatch-row" id="swatchRow" role="group" aria-label="Select finish or colour"></div>
+        </div>
+
+        <!-- Size Pills -->
+        <div class="option-block" id="sizeBlock">
+          <div class="option-head">
+            <span class="option-label">Size: <strong id="selectedSizeText">Select</strong></span>
+            <button class="guide-link" id="openGuideBtn" type="button">Size Guide</button>
+          </div>
+          <div class="size-row" id="sizeRow" role="group" aria-label="Select size"></div>
+        </div>
+
+        <p class="inline-error" id="sizeError" role="status" hidden></p>
+
+        <button class="add-btn" id="addToCartBtn" type="button">Add to Cart</button>
+
+        <div class="below-cta">
+          <p class="delivery-note" id="deliveryNote"></p>
+          <a class="consult-link" id="consultLink" href="#contact" target="_blank" rel="noopener"></a>
+        </div>
+
+        <!-- Collapsed Accordions -->
+        <div class="accordions" id="accordions">
+          <div class="acc-item" id="accDetailsItem">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span>Details</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel" hidden>
+              <p id="accDetailsDesc"></p>
+              <dl class="acc-specs" id="accDetailsSpecs"></dl>
+            </div>
+          </div>
+
+          <div class="acc-item" id="accWarrantyItem">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span>Certificate &amp; Warranty</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel" hidden>
+              <p id="accWarrantyText"></p>
+            </div>
+          </div>
+
+          <div class="acc-item" id="accShippingItem">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span>Shipping &amp; Returns</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel" hidden>
+              <p id="accShippingText"></p>
+            </div>
+          </div>
+
+          <div class="acc-item" id="accCareItem">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span>Care</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-panel" hidden>
+              <p id="accCareText"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimal Menu Drawer -->
+  <div class="overlay overlay--left" id="menuDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sheet">
+      <div>
+        <div class="sheet-head">
+          <span class="sheet-title">nofentra</span>
+          <button class="sheet-close" id="closeMenuBtn" type="button" aria-label="Close menu">×</button>
+        </div>
+        <ul class="nav-drawer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#knives">Precision Knives</a></li>
+          <li><a href="index.html#collections">Collections</a></li>
+          <li><a href="index.html#catalog">All Products</a></li>
+          <li><a href="index.html#global">Global Trade</a></li>
+        </ul>
+      </div>
+      <p style="font-size:12px;color:var(--muted);">Premium Kitchenware Worldwide</p>
+    </div>
+  </div>
+
+  <!-- Minimal Cart Drawer -->
+  <div class="overlay overlay--right" id="cartDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="sheet">
+      <div>
+        <div class="sheet-head">
+          <span class="sheet-title">Cart</span>
+          <button class="sheet-close" id="closeCartBtn" type="button" aria-label="Close cart">×</button>
+        </div>
+      </div>
+      <div class="cart-list" id="cartList"></div>
+      <div style="display:grid;gap:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+          <span style="color:var(--muted);">Subtotal</span>
+          <strong id="cartSubtotal">$0</strong>
+        </div>
+        <a class="add-btn" style="margin-top:0;display:grid;place-items:center;" id="checkoutWaBtn" href="https://wa.me/910000000000" target="_blank" rel="noopener">Proceed to Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div class="overlay overlay--center" id="guideModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="guide-modal">
+      <div class="sheet-head">
+        <span class="sheet-title" id="guideTitle">Size &amp; Capacity Guide</span>
+        <button class="sheet-close" id="closeGuideBtn" type="button" aria-label="Close size guide">×</button>
+      </div>
+      <div class="guide-rows" id="guideRows"></div>
+    </div>
+  </div>
+
+  <script src="products-data.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>
