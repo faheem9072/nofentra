@@ -4,23 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nofentra — Brazilian Forged Knife</title>
-  <meta name="description" content="Precision Brazilian forged knife specifications, steel grade, blade care guide, customer reviews, and insured worldwide shipping.">
-  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=10">
+  <meta name="description" content="Brazilian forged chef knife details, specifications, free blade engraving, and care guide.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=11">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="product.css?v=10">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="product.css?v=11">
   <script id="productJsonLd" type="application/ld+json">{}</script>
 </head>
 <body>
+  <div class="announce-bar">
+    Complimentary Insured Shipping Over ₹2,500 &nbsp;•&nbsp; Free Custom Blade Engraving
+  </div>
+
   <header class="pdp-header">
     <div class="pdp-header-in">
       <button class="icon-trigger" id="menuBtn" type="button" aria-label="Open menu">
         <svg viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
       </button>
 
-      <a class="brand-logo-link" href="index.html" id="headerBrand" aria-label="Nofentra Home">
-        <img class="brand-logo-img" src="assets/images/nofentra-logo-light.png?v=10" alt="nofentra — Forged in Brazil">
+      <a class="brand-logo-link" href="index.html" aria-label="Nofentra Home">
+        <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=11" alt="nofentra — Premium Kitchenware">
       </a>
 
       <button class="icon-trigger" id="cartBtn" type="button" aria-label="Open cart">
@@ -33,12 +37,12 @@
   <main class="pdp-main">
     <div class="pdp-breadcrumb">
       <a href="index.html">Home</a> <span>/</span>
-      <a href="index.html#catalog">All Knives</a> <span>/</span>
+      <a href="index.html#catalog">Shop Knives</a> <span>/</span>
       <span id="crumbCurrent">Cutlery</span>
     </div>
 
     <div class="pdp-grid">
-      <!-- Interactive Zoomable 360 / Multi-Angle Gallery -->
+      <!-- Zoomable Rounded Gallery -->
       <div class="gallery-wrap">
         <div class="gallery-stage" id="galleryStage">
           <div class="gallery-track" id="galleryTrack"></div>
@@ -59,7 +63,7 @@
           <div><span>Steel</span><strong id="specSteel"></strong></div>
           <div><span>Blade</span><strong id="specLength"></strong></div>
           <div><span>Handle</span><strong id="specHandle"></strong></div>
-          <div><span>Hardness</span><strong id="specHardness"></strong></div>
+          <div><span>Weight</span><strong id="specWeight"></strong></div>
         </div>
 
         <!-- Finish / Handle Swatches -->
@@ -79,25 +83,22 @@
           <div class="size-row" id="sizeRow" role="group" aria-label="Select size"></div>
         </div>
 
+        <!-- Free Blade Engraving Option -->
+        <div class="option-block engraving-box">
+          <div class="option-head" style="margin-bottom:6px;">
+            <span class="option-label" style="color:var(--navy);font-weight:600;">Free Blade Personalization (Optional)</span>
+            <span style="font-size:11px;font-weight:700;color:var(--blue);">FREE</span>
+          </div>
+          <input class="engraving-input" id="pdpEngraving" type="text" maxlength="18" placeholder="Add engraved name or initials (max 18 chars)">
+        </div>
+
         <p class="inline-error" id="sizeError" role="status" hidden></p>
 
-        <div class="cta-actions-row">
-          <button class="add-btn" id="addToCartBtn" type="button">Add to Bag</button>
-          <button class="save-btn" id="pdpWishBtn" type="button" aria-label="Save to Wishlist">♥ Save</button>
-        </div>
+        <button class="add-btn" id="addToCartBtn" type="button">Add to Cart</button>
 
         <div class="below-cta">
           <p class="delivery-note" id="deliveryNote"></p>
           <a class="consult-link" id="consultLink" href="#contact" target="_blank" rel="noopener"></a>
-        </div>
-
-        <!-- Visual Blade Size Comparison -->
-        <div class="size-compare-box">
-          <div class="size-compare-head">
-            <span>Blade Scale Comparison</span>
-            <strong id="rulerActiveText">8" Blade</strong>
-          </div>
-          <div class="ruler-bar" id="rulerBar"></div>
         </div>
 
         <!-- What's in the Box -->
@@ -106,22 +107,21 @@
           <ul id="boxContentsList"></ul>
         </div>
 
-        <!-- Collapsed Accordions -->
+        <!-- Accordions -->
         <div class="accordions" id="accordions">
-          <div class="acc-item" id="accDetailsItem">
+          <div class="acc-item">
             <button class="acc-trigger" type="button" aria-expanded="false">
-              <span>Details &amp; Specs</span>
+              <span>Details &amp; Specifications</span>
               <span class="acc-icon" aria-hidden="true">+</span>
             </button>
             <div class="acc-panel" hidden>
               <p id="accDetailsDesc"></p>
-              <dl class="acc-specs" id="accDetailsSpecs"></dl>
             </div>
           </div>
 
-          <div class="acc-item" id="accWarrantyItem">
+          <div class="acc-item">
             <button class="acc-trigger" type="button" aria-expanded="false">
-              <span>Certificate &amp; Warranty</span>
+              <span>Lifetime Warranty &amp; Certificate</span>
               <span class="acc-icon" aria-hidden="true">+</span>
             </button>
             <div class="acc-panel" hidden>
@@ -129,9 +129,9 @@
             </div>
           </div>
 
-          <div class="acc-item" id="accShippingItem">
+          <div class="acc-item">
             <button class="acc-trigger" type="button" aria-expanded="false">
-              <span>Shipping &amp; Returns</span>
+              <span>Shipping &amp; Easy Returns</span>
               <span class="acc-icon" aria-hidden="true">+</span>
             </button>
             <div class="acc-panel" hidden>
@@ -139,7 +139,7 @@
             </div>
           </div>
 
-          <div class="acc-item" id="accCareItem">
+          <div class="acc-item">
             <button class="acc-trigger" type="button" aria-expanded="false">
               <span>Blade Care Guide</span>
               <span class="acc-icon" aria-hidden="true">+</span>
@@ -151,12 +151,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Reviews Section -->
-    <section class="pdp-subsec" id="pdpReviewsWrap">
-      <h2>Verified Reviews</h2>
-      <div class="pdp-reviews-grid" id="pdpReviewsGrid"></div>
-    </section>
 
     <!-- Complete the Set Upsells -->
     <section class="pdp-subsec" id="pdpUpsellWrap">
@@ -172,7 +166,7 @@
         <strong id="stickyTitle"></strong>
         <span id="stickyPrice"></span>
       </div>
-      <button class="add-btn" style="margin-top:0;width:auto;padding:0 24px;min-height:44px;" id="stickyAddBtn" type="button">Add to Bag</button>
+      <button class="add-btn" style="margin-top:0;width:auto;padding:0 24px;min-height:42px;" id="stickyAddBtn" type="button">Add to Cart</button>
     </div>
   </div>
 
@@ -181,15 +175,14 @@
     <div class="sheet">
       <div>
         <div class="sheet-head">
-          <img class="brand-logo-img" src="assets/images/nofentra-logo-light.png?v=10" alt="nofentra — Forged in Brazil">
+          <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=11" alt="Nofentra">
           <button class="sheet-close" id="closeMenuBtn" type="button" aria-label="Close menu">×</button>
         </div>
         <ul class="nav-drawer-links">
           <li><a href="index.html">Home</a></li>
-          <li><a href="index.html#craft">Craft Story</a></li>
-          <li><a href="index.html#collections">Collections</a></li>
-          <li><a href="index.html#catalog">All Knives</a></li>
-          <li><a href="index.html#quiz">Knife Finder Quiz</a></li>
+          <li><a href="index.html#catalog">Shop All Knives</a></li>
+          <li><a href="index.html#matcher">Compare &amp; Quiz</a></li>
+          <li><a href="index.html#crafted">Brazilian Craft</a></li>
         </ul>
       </div>
       <p style="font-size:12px;color:var(--muted);">Forged in Brazil. Made for the world.</p>
@@ -201,19 +194,19 @@
     <div class="sheet">
       <div>
         <div class="sheet-head">
-          <span class="sheet-title">Your Bag</span>
+          <span class="sheet-title">Your Cart</span>
           <button class="sheet-close" id="closeCartBtn" type="button" aria-label="Close cart">×</button>
         </div>
-        <p id="pdpShipMsg" style="font-size:12px;color:var(--gold);margin-top:10px;"></p>
+        <p id="pdpShipMsg" style="font-size:12px;color:var(--blue);font-weight:600;margin-top:10px;"></p>
       </div>
       <div class="cart-list" id="cartList"></div>
       <div style="display:grid;gap:10px;border-top:1px solid var(--border);padding-top:14px;">
-        <div style="display:flex;justify-content:space-between;font-size:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:15px;">
           <span style="color:var(--muted);">Subtotal</span>
-          <strong id="cartSubtotal">₹0</strong>
+          <strong id="cartSubtotal" style="color:var(--navy);">₹0</strong>
         </div>
-        <a class="add-btn" style="margin-top:0;display:grid;place-items:center;" id="checkoutWaBtn" href="https://wa.me/910000000000" target="_blank" rel="noopener">Express WhatsApp Checkout</a>
-        <a href="index.html#catalog" style="text-align:center;font-size:12px;color:var(--muted);text-decoration:underline;">Or return to Storefront for Full Guest Checkout</a>
+        <a class="add-btn" style="margin-top:0;display:grid;place-items:center;" id="checkoutWaBtn" href="https://wa.me/910000000000" target="_blank" rel="noopener">Order via WhatsApp</a>
+        <a href="index.html#catalog" style="text-align:center;font-size:12px;color:var(--blue);text-decoration:underline;">Or use One-Page Guest Checkout</a>
       </div>
     </div>
   </div>
@@ -229,7 +222,7 @@
     </div>
   </div>
 
-  <script src="products-data.js?v=10"></script>
-  <script src="product.js?v=10"></script>
+  <script src="products-data.js?v=11"></script>
+  <script src="product.js?v=11"></script>
 </body>
 </html>
