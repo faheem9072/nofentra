@@ -7,11 +7,11 @@
   <meta name="description" content="Precision knives and cutlery sets imported from Brazil. Shop Chef & Forged, Polywood & Wood, Everyday Prep, and Carving & Table collections.">
   <meta property="og:title" content="Nofentra — Forged in Brazil. Made for the World.">
   <meta property="og:description" content="Premium Brazilian forged chef knives, Polywood sets, and carving cutlery with free custom engraving.">
-  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=11">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=12">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -199,15 +199,33 @@
       </div>
     </section>
 
-    <!-- 6. What Knife is Best For You? (Side-by-Side Compare + 3-Question Quiz) -->
+    <!-- 6. What Knife is Best For You? (Two-Knife Scroll Entrance + Compare + 3-Question Quiz) -->
     <section class="matcher-band" id="matcher">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Blade Selector</span>
-            <h2 class="section-heading">What Knife is Best For You?</h2>
+      <div class="matcher-diag-accent" aria-hidden="true"></div>
+
+      <div class="knife-slot knife-slot-left" aria-hidden="true">
+        <div class="knife-parallax" data-parallax-y="-16">
+          <div class="knife-mover" data-knife="left" data-group="matcher">
+            <img class="knife-decor-img" src="assets/images/blade-decor-left.svg" alt="" loading="lazy" decoding="async">
+            <span class="blade-glint" aria-hidden="true"><span class="blade-glint-sweep"></span></span>
           </div>
-          <p class="section-sub">Compare up to three Brazilian blades side by side or take our quick 3-question finder quiz.</p>
+        </div>
+      </div>
+
+      <div class="knife-slot knife-slot-right" aria-hidden="true">
+        <div class="knife-parallax" data-parallax-y="20">
+          <div class="knife-mover" data-knife="right" data-group="matcher">
+            <img class="knife-decor-img" src="assets/images/blade-decor-right.svg" alt="" loading="lazy" decoding="async">
+            <span class="blade-glint blade-glint-right" aria-hidden="true"><span class="blade-glint-sweep"></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="matcher-head matcher-head-anim">
+          <span class="eyebrow">Blade Selector</span>
+          <h2 class="section-heading">What Knife is Best For You?</h2>
+          <p class="section-sub" style="margin:12px auto 0;">Compare up to three Brazilian blades side by side or take our quick 3-question finder quiz.</p>
         </div>
 
         <div class="matcher-grid">
@@ -309,8 +327,26 @@
       </div>
     </section>
 
-    <!-- 7. Precision Crafted Brand Block (Diagonal Blue Accent Line + Play Modal) -->
+    <!-- 7. Precision Crafted Brand Block (Diagonal Blue Accent Line + Corner Blades + Play Modal) -->
     <section class="crafted-band" id="crafted">
+      <div class="knife-slot knife-slot-craft-left" aria-hidden="true">
+        <div class="knife-parallax" data-parallax-y="-12">
+          <div class="knife-mover" data-knife="left" data-group="crafted">
+            <img class="knife-decor-img" src="assets/images/blade-decor-left.svg" alt="" loading="lazy" decoding="async">
+            <span class="blade-glint" aria-hidden="true"><span class="blade-glint-sweep"></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="knife-slot knife-slot-craft-right" aria-hidden="true">
+        <div class="knife-parallax" data-parallax-y="14">
+          <div class="knife-mover" data-knife="right" data-group="crafted">
+            <img class="knife-decor-img" src="assets/images/blade-decor-right.svg" alt="" loading="lazy" decoding="async">
+            <span class="blade-glint blade-glint-right" aria-hidden="true"><span class="blade-glint-sweep"></span></span>
+          </div>
+        </div>
+      </div>
+
       <div class="wrap">
         <div class="crafted-grid">
           <div class="crafted-video-box" id="openCraftVideoBtn" role="button" tabindex="0" aria-label="Watch Brazilian forging story">
@@ -564,7 +600,9 @@
     </div>
   </div>
 
-  <script src="products-data.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="products-data.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

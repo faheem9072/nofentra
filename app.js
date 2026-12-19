@@ -423,6 +423,213 @@
     if (e.key === 'Escape') [mobileNavDrawer, bagDrawer, personalizeModal, quickViewModal, craftVideoModal, checkoutModal].forEach(closeOverlay);
   });
 
+  // Scroll-Driven Two-Knife Entrance, Parallax Float & Blade Glint
+  function initKnifeScrollAnimations() {
+    if (reducedMotion) return;
+    const sections = [
+      { id: 'matcher', hasHead: true },
+      { id: 'crafted', hasHead: false }
+    ];
+
+    if (window.gsap && window.ScrollTrigger) {
+      const { gsap, ScrollTrigger } = window;
+      gsap.registerPlugin(ScrollTrigger);
+      const mm = gsap.matchMedia();
+
+      sections.forEach(({ id, hasHead }) => {
+        const sec = document.getElementById(id);
+        if (!sec) return;
+        const leftKnife = sec.querySelector('.knife-mover[data-knife="left"]');
+        const rightKnife = sec.querySelector('.knife-mover[data-knife="right"]');
+        const leftParallax = leftKnife?.closest('.knife-parallax');
+        const rightParallax = rightKnife?.closest('.knife-parallax');
+        const glints = sec.querySelectorAll('.blade-glint-sweep');
+        const headAnim = hasHead ? sec.querySelector('.matcher-head-anim') : null;
+        let glintPlayed = false;
+
+        const playGlintOnce = () => {
+          if (glintPlayed || !glints.length) return;
+          glintPlayed = true;
+          gsap.fromTo(
+            glints,
+            { yPercent: -120, rotation: -18, opacity: 0 },
+            {
+              yPercent: 260,
+              rotation: -18,
+              opacity: 0.9,
+              duration: 0.9,
+              stagger: 0.14,
+              ease: 'power2.out',
+              force3D: true,
+              onComplete: () => gsap.set(glints, { opacity: 0 })
+            }
+          );
+        };
+
+        mm.add('(min-width: 769px)', () => {
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 92%',
+              end: 'top 28%',
+              scrub: true,
+              onUpdate: (self) => { if (self.progress >= 0.92) playGlintOnce(); }
+            }
+          });
+
+          if (leftKnife) {
+            tl.fromTo(
+              leftKnife,
+              { xPercent: -135, yPercent: -95, rotation: -40, opacity: 0 },
+              { xPercent: 0, yPercent: 0, rotation: -25, opacity: 1, ease: 'none', force3D: true },
+              0
+            );
+          }
+          if (rightKnife) {
+            tl.fromTo(
+              rightKnife,
+              { xPercent: 135, yPercent: -95, rotation: 40, opacity: 0 },
+              { xPercent: 0, yPercent: 0, rotation: 25, opacity: 1, ease: 'none', force3D: true },
+              0
+            );
+          }
+          if (headAnim) {
+            tl.fromTo(
+              headAnim,
+              { y: 22, opacity: 0 },
+              { y: 0, opacity: 1, ease: 'power1.out', force3D: true },
+              0.55
+            );
+          }
+
+          if (leftParallax) {
+            gsap.fromTo(
+              leftParallax,
+              { y: 0 },
+              {
+                y: Number(leftParallax.dataset.parallaxY || -16),
+                ease: 'none',
+                force3D: true,
+                scrollTrigger: { trigger: sec, start: 'top 28%', end: 'bottom top', scrub: true }
+              }
+            );
+          }
+          if (rightParallax) {
+            gsap.fromTo(
+              rightParallax,
+              { y: 0 },
+              {
+                y: Number(rightParallax.dataset.parallaxY || 20),
+                ease: 'none',
+                force3D: true,
+                scrollTrigger: { trigger: sec, start: 'top 28%', end: 'bottom top', scrub: true }
+              }
+            );
+          }
+        });
+
+        mm.add('(max-width: 768px)', () => {
+          const tlMob = gsap.timeline({
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 92%',
+              end: 'top 35%',
+              scrub: true,
+              onUpdate: (self) => { if (self.progress >= 0.92) playGlintOnce(); }
+            }
+          });
+
+          if (leftKnife) {
+            tlMob.fromTo(
+              leftKnife,
+              { xPercent: -90, yPercent: -75, rotation: -25, opacity: 0 },
+              { xPercent: 0, yPercent: 0, rotation: -25, opacity: 1, ease: 'none', force3D: true },
+              0
+            );
+          }
+          if (rightKnife) {
+            tlMob.fromTo(
+              rightKnife,
+              { xPercent: 90, yPercent: -75, rotation: 25, opacity: 0 },
+              { xPercent: 0, yPercent: 0, rotation: 25, opacity: 1, ease: 'none', force3D: true },
+              0
+            );
+          }
+          if (headAnim) {
+            tlMob.fromTo(
+              headAnim,
+              { y: 16, opacity: 0 },
+              { y: 0, opacity: 1, ease: 'power1.out', force3D: true },
+              0.5
+            );
+          }
+        });
+      });
+      return;
+    }
+
+    // Native scrubbed fallback when external CDN scripts are unreachable
+    const glintDone = new Set();
+    const updateFallback = () => {
+      const vh = window.innerHeight || 900;
+      sections.forEach(({ id, hasHead }) => {
+        const sec = document.getElementById(id);
+        if (!sec) return;
+        const rect = sec.getBoundingClientRect();
+        const raw = (vh * 0.92 - rect.top) / (vh * 0.64);
+        const p = Math.max(0, Math.min(1, raw));
+        const leftKnife = sec.querySelector('.knife-mover[data-knife="left"]');
+        const rightKnife = sec.querySelector('.knife-mover[data-knife="right"]');
+        const leftPar = leftKnife?.closest('.knife-parallax');
+        const rightPar = rightKnife?.closest('.knife-parallax');
+        const headAnim = hasHead ? sec.querySelector('.matcher-head-anim') : null;
+        const isMob = window.innerWidth <= 768;
+
+        if (leftKnife) {
+          const lx = -120 * (1 - p);
+          const ly = -90 * (1 - p);
+          const lrot = isMob ? -25 : (-40 + 15 * p);
+          leftKnife.style.transform = `translate3d(${lx}%, ${ly}%, 0) rotate(${lrot}deg)`;
+          leftKnife.style.opacity = String(p);
+        }
+        if (rightKnife) {
+          const rx = 120 * (1 - p);
+          const ry = -90 * (1 - p);
+          const rrot = isMob ? 25 : (40 - 15 * p);
+          rightKnife.style.transform = `translate3d(${rx}%, ${ry}%, 0) rotate(${rrot}deg)`;
+          rightKnife.style.opacity = String(p);
+        }
+        if (headAnim) {
+          const hp = Math.max(0, Math.min(1, (p - 0.5) / 0.5));
+          headAnim.style.transform = `translate3d(0, ${(1 - hp) * 20}px, 0)`;
+          headAnim.style.opacity = String(hp);
+        }
+        if (!isMob && p >= 1) {
+          const postP = Math.max(0, Math.min(1, (vh * 0.28 - rect.top) / (rect.height + vh * 0.28)));
+          if (leftPar) leftPar.style.transform = `translate3d(0, ${(postP * Number(leftPar.dataset.parallaxY || -16)).toFixed(1)}px, 0)`;
+          if (rightPar) rightPar.style.transform = `translate3d(0, ${(postP * Number(rightPar.dataset.parallaxY || 20)).toFixed(1)}px, 0)`;
+        }
+        if (p >= 0.92 && !glintDone.has(id)) {
+          glintDone.add(id);
+          sec.querySelectorAll('.blade-glint-sweep').forEach((g) => {
+            g.animate(
+              [
+                { transform: 'translateY(-120%) rotate(-18deg)', opacity: 0 },
+                { transform: 'translateY(80%) rotate(-18deg)', opacity: 0.9, offset: 0.45 },
+                { transform: 'translateY(260%) rotate(-18deg)', opacity: 0 }
+              ],
+              { duration: 900, easing: 'ease-out', fill: 'forwards' }
+            );
+          });
+        }
+      });
+    };
+    window.addEventListener('scroll', updateFallback, { passive: true });
+    window.addEventListener('resize', updateFallback, { passive: true });
+    updateFallback();
+  }
+
+  initKnifeScrollAnimations();
   renderCatalog();
   syncBag();
 })();

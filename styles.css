@@ -742,11 +742,118 @@ button { cursor: pointer; background: none; border: 0; }
   color: var(--muted);
 }
 
-/* ---------- 6. What Knife is Best For You? (Compare + Quiz) ---------- */
+/* ---------- 6. What Knife is Best For You? (Two-Knife Scroll + Compare + Quiz) ---------- */
 .matcher-band {
-  background: #ffffff;
-  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f7ff 52%, #e9f2ff 100%);
+  padding: 96px 0 84px;
   border-bottom: 1px solid var(--line);
+}
+
+.matcher-diag-accent {
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  width: 2px;
+  height: 170%;
+  background: linear-gradient(180deg, transparent 0%, rgba(30, 91, 255, 0.22) 32%, rgba(30, 91, 255, 0.22) 68%, transparent 100%);
+  transform: rotate(22deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.matcher-band .wrap,
+.crafted-band .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.matcher-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 12px;
+  will-change: transform, opacity;
+}
+
+.knife-slot {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.knife-slot-left {
+  top: -46px;
+  left: clamp(14px, 3vw, 48px);
+  width: clamp(86px, 8.2vw, 128px);
+}
+
+.knife-slot-right {
+  top: -46px;
+  right: clamp(14px, 3vw, 48px);
+  width: clamp(86px, 8.2vw, 128px);
+}
+
+.knife-slot-craft-left {
+  top: -42px;
+  left: clamp(10px, 2.2vw, 36px);
+  width: clamp(58px, 5.2vw, 86px);
+}
+
+.knife-slot-craft-right {
+  top: -42px;
+  right: clamp(10px, 2.2vw, 36px);
+  width: clamp(58px, 5.2vw, 86px);
+}
+
+.knife-parallax,
+.knife-mover {
+  position: relative;
+  will-change: transform, opacity;
+}
+
+.knife-slot-left .knife-mover,
+.knife-slot-craft-left .knife-mover {
+  transform: rotate(-25deg);
+}
+
+.knife-slot-right .knife-mover,
+.knife-slot-craft-right .knife-mover {
+  transform: rotate(25deg);
+}
+
+.knife-decor-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 24px rgba(11, 42, 91, 0.16));
+}
+
+.blade-glint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: url('assets/images/blade-decor-left.svg') no-repeat center / contain;
+  mask: url('assets/images/blade-decor-left.svg') no-repeat center / contain;
+}
+
+.blade-glint-right {
+  -webkit-mask-image: url('assets/images/blade-decor-right.svg');
+  mask-image: url('assets/images/blade-decor-right.svg');
+}
+
+.blade-glint-sweep {
+  position: absolute;
+  left: -30%;
+  top: 0;
+  width: 160%;
+  height: 44%;
+  background: linear-gradient(180deg, transparent 0%, rgba(30, 91, 255, 0.16) 35%, rgba(168, 210, 255, 0.65) 50%, rgba(30, 91, 255, 0.16) 65%, transparent 100%);
+  transform: translateY(-130%) rotate(-18deg);
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
 .matcher-grid {
@@ -949,7 +1056,9 @@ button { cursor: pointer; background: none; border: 0; }
 
 /* ---------- 7. Precision Crafted Brand Block (Diagonal Blue Line) ---------- */
 .crafted-band {
-  padding: 84px 0;
+  position: relative;
+  overflow: hidden;
+  padding: 88px 0;
   background: #ffffff;
 }
 
@@ -1404,6 +1513,12 @@ button { cursor: pointer; background: none; border: 0; }
   .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .trust-grid, .footer-grid, .compare-selectors { grid-template-columns: 1fr; }
   .fav-track .product-card { flex: 0 0 76%; min-width: 220px; }
+  .matcher-band { padding: 74px 0 54px; }
+  .matcher-head { max-width: calc(100% - 88px); margin: 4px auto 10px; }
+  .knife-slot-left { top: -36px; left: -16px; width: 62px; }
+  .knife-slot-right { top: -36px; right: -16px; width: 62px; }
+  .knife-slot-craft-left { top: -32px; left: -16px; width: 48px; }
+  .knife-slot-craft-right { top: -32px; right: -16px; width: 48px; }
   .crafted-grid { padding: 24px 18px; }
   .compare-card, .quiz-card { padding: 18px; }
   .personalize-float { bottom: 76px; left: 12px; height: 38px; padding: 0 12px; font-size: 11px; }
@@ -1441,5 +1556,6 @@ button { cursor: pointer; background: none; border: 0; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .preloader { display: none !important; }
+  .preloader, .blade-glint { display: none !important; }
+  .knife-mover, .matcher-head-anim { opacity: 1 !important; }
 }
