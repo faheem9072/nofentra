@@ -115,6 +115,20 @@ a {
   display: none;
 }
 
+.brand-logo-link {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo-img {
+  height: 38px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
 .brand-serif {
   justify-self: center;
   font-family: var(--serif);

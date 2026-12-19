@@ -1,24 +1,18 @@
 const FINISHES = {
-  steel: {
-    image: 'assets/images/hero-steel.webp?v=4',
-    alt: 'Nofentra Mirror-finish Stainless Steel Saucepan with Lid',
-    copy: 'Mirror-finish tri-ply stainless steel with crystal-clear lids and ergonomic riveted handles — crafted for everyday mastery.',
-    lightHeader: false,
-    framed: false
+  century: {
+    image: 'assets/images/knives-range.webp?v=7',
+    alt: 'Nofentra Century Forged 5-Blade Chef, Cleaver and Slicer Suite',
+    copy: 'Sub-zero tempered high-carbon stainless steel blades with full-tang forged bolsters and triple-riveted ergonomic handles.'
   },
-  matte: {
-    image: 'assets/images/hero-matte.webp?v=4',
-    alt: 'Nofentra Heritage Matte Black Cast Iron Casserole with Tempered Glass Lid',
-    copy: 'Pre-seasoned matte black cast iron & non-stick architecture built for minimal oil cooking, high-heat searing, and rich flavor.',
-    lightHeader: true,
-    framed: false
+  wood: {
+    image: 'assets/images/knife-tradicional.webp?v=7',
+    alt: 'Nofentra Polywood Crimson and Natural Hardwood Kitchen Knife Set',
+    copy: 'Cured crimson Polywood and sustainably sourced walnut & beechwood handles engineered for warmth, balance, and moisture resistance.'
   },
-  ceramic: {
-    image: 'assets/images/coldforged-casserole.webp',
-    alt: 'Nofentra Powder Blue Cold-Forged Ceramic Casserole with Tempered Glass Lid',
-    copy: 'Cold-forged ceramic cookware with cool-touch comfort grips and smooth PFOA-free interiors for effortless everyday cooking.',
-    lightHeader: false,
-    framed: true
+  plenus: {
+    image: 'assets/images/knife-plenus-2.webp?v=7',
+    alt: 'Nofentra Plenus Everyday Prep and Paring Knife Trio',
+    copy: 'Precision-ground stainless steel with lightweight matte-onyx handles built for effortless daily chopping, peeling, and prep.'
   }
 };
 
@@ -29,7 +23,6 @@ const header = document.getElementById('siteHeader');
 const hero = document.getElementById('hero');
 const heroPhoto = document.getElementById('heroPhoto');
 const heroCopy = document.getElementById('heroCopy');
-const knivesGallery = document.getElementById('knivesGallery');
 const knifePillBtns = [...document.querySelectorAll('#knifeSeriesPills button')];
 const catalogGrid = document.getElementById('catalogGrid');
 const catalogSearch = document.getElementById('catalogSearch');
@@ -41,14 +34,13 @@ const drawerItems = document.getElementById('drawerItems');
 const sendWaBtn = document.getElementById('sendWhatsappQuote');
 
 let activeFilter = 'all';
-let activeKnifeSeries = 'all';
 let searchQuery = '';
 
 function openProductPage(id) {
   window.location.href = `product.html?id=${encodeURIComponent(id)}`;
 }
 
-// Hero spotlight cursor tracking
+// Subtle hero spotlight cursor tracking
 hero.addEventListener('pointermove', (e) => {
   const rect = hero.getBoundingClientRect();
   const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -57,16 +49,14 @@ hero.addEventListener('pointermove', (e) => {
   hero.style.setProperty('--my', `${y.toFixed(1)}%`);
 });
 
-// Header adaptive scroll state
+// Header scroll shadow
 function syncHeader() {
-  const scrolled = window.scrollY > 48;
-  header.classList.toggle('is-scrolled', scrolled);
-  header.classList.toggle('is-light-hero', !scrolled && hero.dataset.finish === 'matte');
+  header.classList.toggle('is-scrolled', window.scrollY > 24);
 }
 window.addEventListener('scroll', syncHeader, { passive: true });
 syncHeader();
 
-// Hero 3-Finish Studio Switcher
+// Hero 3-Series Switcher (100% Knives)
 finishBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
     const key = btn.dataset.finish;
@@ -76,50 +66,23 @@ finishBtns.forEach((btn) => {
     hero.dataset.finish = key;
     finishBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     heroCopy.textContent = cfg.copy;
-    syncHeader();
 
     heroPhoto.classList.add('is-switching');
     setTimeout(() => {
       heroPhoto.src = cfg.image;
       heroPhoto.alt = cfg.alt;
-      heroPhoto.classList.toggle('is-framed', Boolean(cfg.framed));
       heroPhoto.classList.remove('is-switching');
     }, 180);
   });
 });
 
-// Render Knife Spotlight Gallery (clicking any knife opens its Product Detail Page)
-function renderKnivesGallery() {
-  const knives = PRODUCTS.filter((p) => p.category === 'cutlery' && p.id !== 'knife-century-block');
-  knivesGallery.innerHTML = '';
-
-  knives.forEach((item) => {
-    const tile = document.createElement('article');
-    tile.className = 'knife-tile';
-    if (activeKnifeSeries !== 'all' && item.kseries !== activeKnifeSeries) {
-      tile.hidden = true;
-    }
-
-    tile.innerHTML = `
-      <div class="knife-tile-img ${item.studio ? 'is-contain' : ''}">
-        <img src="${item.image}" alt="${item.title}" decoding="async">
-      </div>
-      <div class="knife-tile-meta">
-        <span class="knife-tile-series">${item.series}</span>
-        <h3 class="knife-tile-title">${item.title}</h3>
-        <p class="knife-tile-sub">${item.spec} • $${item.price}</p>
-      </div>
-    `;
-    tile.addEventListener('click', () => openProductPage(item.id));
-    knivesGallery.appendChild(tile);
-  });
-}
-
+// Spotlight pills filter & smooth jump to catalog
 knifePillBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
-    activeKnifeSeries = btn.dataset.kseries;
+    const cat = btn.dataset.kseries;
     knifePillBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    renderKnivesGallery();
+    setFilter(cat);
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
   });
 });
 
@@ -139,7 +102,7 @@ document.querySelectorAll('[data-filter-jump]').forEach((link) => {
   });
 });
 
-// Render product cards (clicking product opens product.html?id=...)
+// Render Knife Catalog Cards
 function renderCatalog() {
   catalogGrid.innerHTML = '';
   const q = searchQuery.trim().toLowerCase();
@@ -193,7 +156,7 @@ function renderCatalog() {
   if (visibleCount === 0) {
     const empty = document.createElement('div');
     empty.style.cssText = 'grid-column:1/-1;padding:48px 24px;text-align:center;color:var(--sub);background:#fff;border-radius:18px;border:1px solid var(--line);';
-    empty.innerHTML = '<strong>No matching cookware or cutlery found.</strong><br>Try clearing your search or switching to All Range.';
+    empty.innerHTML = '<strong>No matching knives found.</strong><br>Try clearing your search or switching to All Knives.';
     catalogGrid.appendChild(empty);
   }
 }
@@ -201,6 +164,7 @@ function renderCatalog() {
 function setFilter(cat) {
   activeFilter = cat;
   filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
+  knifePillBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kseries === cat)));
   renderCatalog();
 }
 
@@ -222,10 +186,10 @@ function syncTray() {
   if (items.length === 0) {
     drawerItems.innerHTML = `
       <div style="padding:36px 16px;text-align:center;color:var(--sub);border:1px dashed var(--line);border-radius:14px;">
-        Your Quote List is empty.<br>Tap <b>+ Quote</b> or open any product to add to cart.
+        Your Quote List is empty.<br>Tap <b>+ Quote</b> or open any knife to add to cart.
       </div>
     `;
-    sendWaBtn.href = 'https://wa.me/910000000000?text=' + encodeURIComponent('Hello Nofentra Team, I would like to enquire about your kitchenware & cutlery catalog.');
+    sendWaBtn.href = 'https://wa.me/910000000000?text=' + encodeURIComponent('Hello Nofentra Team, I would like to enquire about your knife and cutlery catalog.');
     return;
   }
 
@@ -253,7 +217,7 @@ function syncTray() {
   });
 
   const summary = items.map((p, i) => `${i + 1}. ${p.title} (${[p.variant, p.size].filter(Boolean).join(', ')}) x${p.qty}`).join('\n');
-  const waMsg = encodeURIComponent(`Hello Nofentra Worldwide Team,\nPlease share pricing & availability for:\n${summary}`);
+  const waMsg = encodeURIComponent(`Hello Nofentra Worldwide Team,\nPlease share pricing & availability for these knife collections:\n${summary}`);
   sendWaBtn.href = `https://wa.me/910000000000?text=${waMsg}`;
 }
 
@@ -335,6 +299,5 @@ if (mobileNavDrawer) {
   });
 }
 
-renderKnivesGallery();
 renderCatalog();
 syncTray();

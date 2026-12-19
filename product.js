@@ -7,7 +7,6 @@
   if (!product) return;
 
   document.title = `${product.shortTitle || product.title} — Nofentra`;
-  document.getElementById('headerBrand').textContent = cfg.brandName || 'nofentra';
 
   // State
   let selectedVariant = product.variants && product.variants.length ? product.variants[0] : null;
