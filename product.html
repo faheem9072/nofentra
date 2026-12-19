@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Nofentra — Precision Cutlery Detail</title>
-  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=7">
+  <title>Nofentra — Brazilian Forged Knife</title>
+  <meta name="description" content="Precision Brazilian forged knife specifications, steel grade, blade care guide, customer reviews, and insured worldwide shipping.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=10">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;500&display=swap">
-  <link rel="stylesheet" href="product.css?v=9">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="product.css?v=10">
+  <script id="productJsonLd" type="application/ld+json">{}</script>
 </head>
 <body>
   <header class="pdp-header">
@@ -18,7 +20,7 @@
       </button>
 
       <a class="brand-logo-link" href="index.html" id="headerBrand" aria-label="Nofentra Home">
-        <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=7" alt="nofentra — Premium Kitchenware">
+        <img class="brand-logo-img" src="assets/images/nofentra-logo-light.png?v=10" alt="nofentra — Forged in Brazil">
       </a>
 
       <button class="icon-trigger" id="cartBtn" type="button" aria-label="Open cart">
@@ -29,28 +31,43 @@
   </header>
 
   <main class="pdp-main">
+    <div class="pdp-breadcrumb">
+      <a href="index.html">Home</a> <span>/</span>
+      <a href="index.html#catalog">All Knives</a> <span>/</span>
+      <span id="crumbCurrent">Cutlery</span>
+    </div>
+
     <div class="pdp-grid">
-      <!-- Swipeable Clean Gallery -->
+      <!-- Interactive Zoomable 360 / Multi-Angle Gallery -->
       <div class="gallery-wrap">
         <div class="gallery-stage" id="galleryStage">
           <div class="gallery-track" id="galleryTrack"></div>
           <button class="gallery-nav gallery-nav--prev" id="prevSlide" type="button" aria-label="Previous image">‹</button>
           <button class="gallery-nav gallery-nav--next" id="nextSlide" type="button" aria-label="Next image">›</button>
+          <button class="zoom-toggle-pill" id="zoomToggleBtn" type="button">2× HD Zoom</button>
         </div>
         <div class="gallery-dots" id="galleryDots" aria-label="Gallery images"></div>
       </div>
 
       <!-- Product Details -->
       <div class="pdp-info">
+        <p class="pdp-eyebrow" id="pdpSeries"></p>
         <h1 class="pdp-title" id="pdpTitle"></h1>
         <p class="pdp-price" id="pdpPrice"></p>
 
-        <!-- Metal / Colour Swatches -->
+        <div class="pdp-key-specs">
+          <div><span>Steel</span><strong id="specSteel"></strong></div>
+          <div><span>Blade</span><strong id="specLength"></strong></div>
+          <div><span>Handle</span><strong id="specHandle"></strong></div>
+          <div><span>Hardness</span><strong id="specHardness"></strong></div>
+        </div>
+
+        <!-- Finish / Handle Swatches -->
         <div class="option-block" id="variantBlock">
           <div class="option-head">
             <span class="option-label" id="variantLabel"></span>
           </div>
-          <div class="swatch-row" id="swatchRow" role="group" aria-label="Select finish or colour"></div>
+          <div class="swatch-row" id="swatchRow" role="group" aria-label="Select finish or handle"></div>
         </div>
 
         <!-- Size Pills -->
@@ -64,18 +81,36 @@
 
         <p class="inline-error" id="sizeError" role="status" hidden></p>
 
-        <button class="add-btn" id="addToCartBtn" type="button">Add to Cart</button>
+        <div class="cta-actions-row">
+          <button class="add-btn" id="addToCartBtn" type="button">Add to Bag</button>
+          <button class="save-btn" id="pdpWishBtn" type="button" aria-label="Save to Wishlist">♥ Save</button>
+        </div>
 
         <div class="below-cta">
           <p class="delivery-note" id="deliveryNote"></p>
           <a class="consult-link" id="consultLink" href="#contact" target="_blank" rel="noopener"></a>
         </div>
 
+        <!-- Visual Blade Size Comparison -->
+        <div class="size-compare-box">
+          <div class="size-compare-head">
+            <span>Blade Scale Comparison</span>
+            <strong id="rulerActiveText">8" Blade</strong>
+          </div>
+          <div class="ruler-bar" id="rulerBar"></div>
+        </div>
+
+        <!-- What's in the Box -->
+        <div class="box-contents" id="boxContentsWrap">
+          <h3>What’s in the Box</h3>
+          <ul id="boxContentsList"></ul>
+        </div>
+
         <!-- Collapsed Accordions -->
         <div class="accordions" id="accordions">
           <div class="acc-item" id="accDetailsItem">
             <button class="acc-trigger" type="button" aria-expanded="false">
-              <span>Details</span>
+              <span>Details &amp; Specs</span>
               <span class="acc-icon" aria-hidden="true">+</span>
             </button>
             <div class="acc-panel" hidden>
@@ -106,7 +141,7 @@
 
           <div class="acc-item" id="accCareItem">
             <button class="acc-trigger" type="button" aria-expanded="false">
-              <span>Care</span>
+              <span>Blade Care Guide</span>
               <span class="acc-icon" aria-hidden="true">+</span>
             </button>
             <div class="acc-panel" hidden>
@@ -116,42 +151,69 @@
         </div>
       </div>
     </div>
+
+    <!-- Reviews Section -->
+    <section class="pdp-subsec" id="pdpReviewsWrap">
+      <h2>Verified Reviews</h2>
+      <div class="pdp-reviews-grid" id="pdpReviewsGrid"></div>
+    </section>
+
+    <!-- Complete the Set Upsells -->
+    <section class="pdp-subsec" id="pdpUpsellWrap">
+      <h2>Complete the Set</h2>
+      <div class="pdp-upsells-grid" id="pdpUpsellsGrid"></div>
+    </section>
   </main>
+
+  <!-- Sticky Add to Cart Bottom Bar -->
+  <div class="sticky-atc-bar" id="stickyAtcBar">
+    <div class="sticky-atc-in">
+      <div>
+        <strong id="stickyTitle"></strong>
+        <span id="stickyPrice"></span>
+      </div>
+      <button class="add-btn" style="margin-top:0;width:auto;padding:0 24px;min-height:44px;" id="stickyAddBtn" type="button">Add to Bag</button>
+    </div>
+  </div>
 
   <!-- Minimal Menu Drawer -->
   <div class="overlay overlay--left" id="menuDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="sheet">
       <div>
         <div class="sheet-head">
-          <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=7" alt="nofentra — Premium Kitchenware">
+          <img class="brand-logo-img" src="assets/images/nofentra-logo-light.png?v=10" alt="nofentra — Forged in Brazil">
           <button class="sheet-close" id="closeMenuBtn" type="button" aria-label="Close menu">×</button>
         </div>
         <ul class="nav-drawer-links">
-          <li><a href="index.html">Shop Home</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#craft">Craft Story</a></li>
+          <li><a href="index.html#collections">Collections</a></li>
           <li><a href="index.html#catalog">All Knives</a></li>
-          <li><a href="index.html#craft">Blade Craft &amp; Care</a></li>
+          <li><a href="index.html#quiz">Knife Finder Quiz</a></li>
         </ul>
       </div>
-      <p style="font-size:12px;color:var(--muted);">Precision Cutlery Store</p>
+      <p style="font-size:12px;color:var(--muted);">Forged in Brazil. Made for the world.</p>
     </div>
   </div>
 
-  <!-- Minimal Cart Drawer -->
+  <!-- Slide-In Cart Drawer -->
   <div class="overlay overlay--right" id="cartDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping cart">
     <div class="sheet">
       <div>
         <div class="sheet-head">
-          <span class="sheet-title">Cart</span>
+          <span class="sheet-title">Your Bag</span>
           <button class="sheet-close" id="closeCartBtn" type="button" aria-label="Close cart">×</button>
         </div>
+        <p id="pdpShipMsg" style="font-size:12px;color:var(--gold);margin-top:10px;"></p>
       </div>
       <div class="cart-list" id="cartList"></div>
-      <div style="display:grid;gap:10px;">
-        <div style="display:flex;justify-content:space-between;font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+      <div style="display:grid;gap:10px;border-top:1px solid var(--border);padding-top:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:14px;">
           <span style="color:var(--muted);">Subtotal</span>
           <strong id="cartSubtotal">₹0</strong>
         </div>
-        <a class="add-btn" style="margin-top:0;display:grid;place-items:center;" id="checkoutWaBtn" href="https://wa.me/910000000000" target="_blank" rel="noopener">Proceed to Checkout</a>
+        <a class="add-btn" style="margin-top:0;display:grid;place-items:center;" id="checkoutWaBtn" href="https://wa.me/910000000000" target="_blank" rel="noopener">Express WhatsApp Checkout</a>
+        <a href="index.html#catalog" style="text-align:center;font-size:12px;color:var(--muted);text-decoration:underline;">Or return to Storefront for Full Guest Checkout</a>
       </div>
     </div>
   </div>
@@ -160,14 +222,14 @@
   <div class="overlay overlay--center" id="guideModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
     <div class="guide-modal">
       <div class="sheet-head">
-        <span class="sheet-title" id="guideTitle">Size &amp; Capacity Guide</span>
+        <span class="sheet-title" id="guideTitle">Blade Size Guide</span>
         <button class="sheet-close" id="closeGuideBtn" type="button" aria-label="Close size guide">×</button>
       </div>
       <div class="guide-rows" id="guideRows"></div>
     </div>
   </div>
 
-  <script src="products-data.js?v=9"></script>
-  <script src="product.js?v=9"></script>
+  <script src="products-data.js?v=10"></script>
+  <script src="product.js?v=10"></script>
 </body>
 </html>
