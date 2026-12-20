@@ -3,36 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Nofentra — Forged in Brazil. Made for the World.</title>
-  <meta name="description" content="Precision knives and cutlery sets imported from Brazil. Shop Chef & Forged, Polywood & Wood, Everyday Prep, and Carving & Table collections.">
+  <title>Nofentra — Anatomy of a Brazilian Forged Knife</title>
+  <meta name="description" content="Precision chef knives and hardwood cutlery sets forged in Brazil. Explore blade steel, edge geometry, triple rivets, and Polywood handles.">
   <meta property="og:title" content="Nofentra — Forged in Brazil. Made for the World.">
-  <meta property="og:description" content="Premium Brazilian forged chef knives, Polywood sets, and carving cutlery with free custom engraving.">
-  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=12">
+  <meta property="og:description" content="Steel and ice culinary precision: sub-zero DIN 1.4110 forged chef knives imported from Rio Grande do Sul, Brazil.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=13">
+  <link rel="preload" as="image" href="assets/images/hero-knife-cutout-2x.avif" imagesrcset="assets/images/hero-knife-cutout-1x.avif 1x, assets/images/hero-knife-cutout-2x.avif 2x" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Store",
     "name": "Nofentra Cutlery",
-    "description": "Premium chef knives and hardwood cutlery sets imported from Brazil.",
+    "description": "Premium forged chef knives and Brazilian hardwood cutlery sets.",
     "priceRange": "₹790 - ₹19,990",
     "currenciesAccepted": "INR"
   }
   </script>
 </head>
 <body>
-  <!-- Premium Loading Screen -->
+  <!-- Slim Loading Curtain -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader-inner">
-      <img src="assets/images/nofentra-logo.png?v=11" alt="Nofentra">
+      <img src="assets/images/nofentra-logo.png?v=13" alt="Nofentra" width="160" height="81">
       <div class="preloader-bar"><span></span></div>
     </div>
   </div>
 
-  <!-- 1. Slim Top Announcement Bar + Clean Header -->
+  <!-- Top Announcement Bar + Sticky Header -->
   <div class="top-shell">
     <div class="announce-bar">
       Complimentary Insured Shipping Over ₹2,500 &nbsp;•&nbsp; <strong>Free Personalization</strong> on Every Blade &nbsp;•&nbsp; Code <strong>BRAZIL10</strong>
@@ -43,25 +44,25 @@
           <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
           </button>
-          <a class="brand-logo" href="#top" aria-label="Nofentra Home">
-            <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=11" alt="nofentra — Premium Kitchenware">
+          <a class="brand-logo" href="#hero" aria-label="Nofentra Home">
+            <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=13" alt="nofentra — Premium Kitchenware" width="136" height="69">
           </a>
         </div>
 
-        <nav class="nav-links" aria-label="Shop collections">
-          <a href="#catalog" data-cat-jump="all">Shop All</a>
-          <a href="#catalog" data-cat-jump="century">Chef &amp; Forged</a>
-          <a href="#catalog" data-cat-jump="wood">Polywood &amp; Wood</a>
-          <a href="#catalog" data-cat-jump="daily">Everyday Prep</a>
-          <a href="#catalog" data-cat-jump="table">Carving &amp; Table</a>
+        <nav class="nav-links" aria-label="Main Navigation">
+          <a href="#anatomy">Anatomy</a>
+          <a href="#collections">Collections</a>
+          <a href="#favorites">Favorites</a>
+          <a href="#matcher">Find Your Knife</a>
+          <a href="#catalog">Shop All</a>
         </nav>
 
         <div class="nav-actions">
-          <button class="icon-action" id="searchJumpBtn" type="button" aria-label="Search knives">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <button class="icon-circle" id="searchJumpBtn" type="button" aria-label="Search knives">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           </button>
           <button class="cart-btn" id="openBagBtn" type="button" aria-label="Open shopping cart">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
             <span class="cart-label">Cart</span>
             <span class="cart-count" id="bagCount">0</span>
           </button>
@@ -70,29 +71,141 @@
     </header>
   </div>
 
-  <main id="top">
-    <!-- 2. Full-Width Hero -->
-    <section class="hero-band">
-      <div class="wrap">
-        <div class="hero-frame">
-          <div class="hero-copy">
-            <span class="eyebrow">Rio Grande do Sul, Brazil</span>
-            <h1>Forged in Brazil. Made for the world.</h1>
-            <p>Sub-zero tempered high-carbon stainless steel chef blades and cured Brazilian hardwood handles balanced for effortless daily prep.</p>
-            <div class="hero-cta">
-              <a class="btn-primary magnetic" href="#catalog">Shop Now</a>
-            </div>
-          </div>
+  <main>
+    <!-- 1. HERO: Large Centered Knife Cutout, Steel Glint & Mouse Parallax -->
+    <section class="hero-stage" id="hero">
+      <div class="wrap hero-center">
+        <span class="eyebrow">Rio Grande do Sul, Brazil • Steel &amp; Ice Series</span>
+        <h1 class="hero-headline">Forged in Brazil. Made for the world.</h1>
+        <p class="hero-lead">Sub-zero tempered DIN 1.4110 high-carbon chef steel and sealed Brazilian hardwood balanced to 0.1 mm precision.</p>
 
-          <div class="hero-media">
-            <img id="heroParallaxImg" src="assets/images/knife-plenus-1.webp" alt="Nofentra Brazilian forged chef and hardwood kitchen knives">
+        <div class="hero-actions">
+          <a class="btn-primary magnetic" href="#collections">Shop Now</a>
+          <a class="btn-outline" href="#matcher">Find Your Knife</a>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="hero-knife-tilt" id="heroKnifeTilt">
+            <div class="hero-knife-frame">
+              <picture>
+                <source type="image/avif" srcset="assets/images/hero-knife-cutout-1x.avif 760w, assets/images/hero-knife-cutout-2x.avif 1079w" sizes="(max-width: 640px) 92vw, 720px">
+                <source type="image/webp" srcset="assets/images/hero-knife-cutout-1x.webp 760w, assets/images/hero-knife-cutout-2x.webp 1079w" sizes="(max-width: 640px) 92vw, 720px">
+                <img class="hero-knife-img" src="assets/images/hero-knife-cutout-2x.webp" alt="Nofentra Forged 8-inch Brazilian Chef Knife isolated in profile" width="1079" height="549" decoding="async" fetchpriority="high">
+              </picture>
+              <span class="hero-glint-mask" aria-hidden="true">
+                <span class="hero-glint-beam" id="heroGlintBeam"></span>
+              </span>
+            </div>
+            <div class="hero-floor-shadow" aria-hidden="true"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Shop by Collection -->
-    <section class="band-pad" id="collections">
+    <!-- 2. SCROLL ANATOMY: Pinned 60fps Signature Showcase -->
+    <section class="anatomy-section" id="anatomy" aria-label="Anatomy of a Nofentra Knife">
+      <div class="anatomy-sticky" id="anatomySticky">
+        <div class="wrap anatomy-inner">
+          <div class="anatomy-top-row">
+            <div>
+              <span class="eyebrow">Interactive Blueprint</span>
+              <h2 class="section-heading anatomy-title">Anatomy of a Nofentra Knife</h2>
+            </div>
+
+            <div class="anatomy-steps-nav" id="anatomyStepNav" role="tablist" aria-label="Knife anatomy parts">
+              <button type="button" class="anat-tab" data-anat-step="0" aria-selected="true"><span>01</span> Blade</button>
+              <button type="button" class="anat-tab" data-anat-step="1" aria-selected="false"><span>02</span> Edge</button>
+              <button type="button" class="anat-tab" data-anat-step="2" aria-selected="false"><span>03</span> Rivets</button>
+              <button type="button" class="anat-tab" data-anat-step="3" aria-selected="false"><span>04</span> Handle</button>
+              <button type="button" class="anat-tab" data-anat-step="4" aria-selected="false"><span>05</span> Acquire</button>
+            </div>
+          </div>
+
+          <div class="anatomy-canvas">
+            <!-- Thin progress indicator bar -->
+            <div class="anatomy-progress-track" aria-hidden="true">
+              <div class="anatomy-progress-fill" id="anatomyProgressFill"></div>
+            </div>
+
+            <!-- Zoom/Rotate camera wrapper (strictly transform/opacity) -->
+            <div class="anatomy-viewport">
+              <div class="anatomy-camera" id="anatomyCamera">
+                <picture>
+                  <source type="image/avif" srcset="assets/images/hero-knife-cutout-1x.avif 1x, assets/images/hero-knife-cutout-2x.avif 2x">
+                  <source type="image/webp" srcset="assets/images/hero-knife-cutout-1x.webp 1x, assets/images/hero-knife-cutout-2x.webp 2x">
+                  <img class="anatomy-knife-img" src="assets/images/hero-knife-cutout-2x.webp" alt="High-resolution profile of Nofentra forged chef knife blade, bolster, rivets, and hardwood handle" width="1079" height="549" loading="lazy" decoding="async">
+                </picture>
+              </div>
+            </div>
+
+            <!-- Active Callouts with Thin Blue Pointer Line -->
+            <div class="anatomy-callouts" id="anatomyCallouts">
+              <article class="anat-callout is-active" data-callout="0">
+                <span class="callout-line" aria-hidden="true"></span>
+                <div class="callout-card">
+                  <span class="callout-num">01 / BLADE STEEL</span>
+                  <h3>DIN 1.4110 High-Carbon Steel</h3>
+                  <p>Sub-zero tempered in liquid nitrogen to 56–58 HRC for lasting edge retention.</p>
+                </div>
+              </article>
+
+              <article class="anat-callout" data-callout="1">
+                <span class="callout-line" aria-hidden="true"></span>
+                <div class="callout-card">
+                  <span class="callout-num">02 / RAZOR BEVEL</span>
+                  <h3>15° Double-Bevel Laser Edge</h3>
+                  <p>Precision tapered spine and micro-honed edge glide through produce without crushing.</p>
+                </div>
+              </article>
+
+              <article class="anat-callout" data-callout="2">
+                <span class="callout-line" aria-hidden="true"></span>
+                <div class="callout-card">
+                  <span class="callout-num">03 / FULL-TANG ANCHOR</span>
+                  <h3>Triple Compression Rivets</h3>
+                  <p>Three mirror-finished stainless rivets lock full-tang steel behind a forged bolster.</p>
+                </div>
+              </article>
+
+              <article class="anat-callout" data-callout="3">
+                <span class="callout-line" aria-hidden="true"></span>
+                <div class="callout-card">
+                  <span class="callout-num">04 / ERGONOMIC GRIP</span>
+                  <h3>Cure-Sealed Brazilian Hardwood</h3>
+                  <p>Contoured timber belly resists moisture, warping, and fatigue through heavy prep.</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- 3. Settled Instant-Buy Card (Revealed after Step 4) -->
+            <aside class="anatomy-buy-card" id="anatomyBuyCard" aria-label="Configure signature forged knife">
+              <span class="eyebrow" style="margin-bottom:4px;">Century Forged Flagship</span>
+              <div class="anat-buy-head">
+                <h3>Century Chef Block</h3>
+                <strong id="anatPrice">₹14,990</strong>
+              </div>
+              <p class="anat-buy-meta">DIN 1.4110 Steel • 56–58 HRC • Free Custom Engraving</p>
+
+              <div class="anat-size-row" id="anatSizePills" role="group" aria-label="Select blade configuration">
+                <button type="button" class="anat-size-pill" data-anat-size='6" Chef' aria-pressed="false">6" Chef</button>
+                <button type="button" class="anat-size-pill" data-anat-size='8" Chef' aria-pressed="true">8" Chef</button>
+                <button type="button" class="anat-size-pill" data-anat-size="5-Pc Block" aria-pressed="false">5-Pc Block</button>
+              </div>
+
+              <input class="field-input anat-eng-input" id="anatEngravingInput" type="text" maxlength="18" placeholder="Free engraving (optional, max 18 chars)">
+
+              <div class="anat-buy-actions">
+                <button class="btn-primary" id="anatAddToCartBtn" type="button">Add to Cart — ₹14,990</button>
+                <a class="btn-outline" href="product.html?id=knife-century-block">Full Specs</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4A. Shop by Collection (4 Cards with AVIF/WebP + Hover Zoom) -->
+    <section class="band-pad reveal" id="collections">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -105,49 +218,53 @@
         <div class="collections-grid">
           <a class="col-card" href="#catalog" data-cat-jump="century">
             <div class="col-thumb">
-              <img src="assets/images/knife-extra-set.webp" alt="Chef and Forged knives">
+              <picture>
+                <source type="image/avif" srcset="assets/images/knives-century-1x.avif 1x, assets/images/knives-century.avif 2x">
+                <source type="image/webp" srcset="assets/images/knives-century-1x.webp 1x, assets/images/knives-century.webp 2x">
+                <img src="assets/images/knives-century.webp" alt="Forged DIN 1.4110 Century steel knife block collection" width="1400" height="1050" loading="lazy" decoding="async">
+              </picture>
             </div>
-            <div class="col-meta">
-              <strong>Chef &amp; Forged</strong>
-              <span>Shop →</span>
-            </div>
+            <div class="col-meta"><strong>Chef &amp; Forged</strong><span>Shop →</span></div>
           </a>
 
           <a class="col-card" href="#catalog" data-cat-jump="wood">
             <div class="col-thumb">
-              <img src="assets/images/knife-tradicional.webp" alt="Polywood and Wood knives">
+              <picture>
+                <source type="image/avif" srcset="assets/images/knives-polywood-1x.avif 1x, assets/images/knives-polywood.avif 2x">
+                <source type="image/webp" srcset="assets/images/knives-polywood-1x.webp 1x, assets/images/knives-polywood.webp 2x">
+                <img src="assets/images/knives-polywood.webp" alt="Cured red Polywood hardwood knives arranged on cutting board" width="1400" height="934" loading="lazy" decoding="async">
+              </picture>
             </div>
-            <div class="col-meta">
-              <strong>Polywood &amp; Wood</strong>
-              <span>Shop →</span>
-            </div>
+            <div class="col-meta"><strong>Polywood &amp; Wood</strong><span>Shop →</span></div>
           </a>
 
           <a class="col-card" href="#catalog" data-cat-jump="daily">
             <div class="col-thumb">
-              <img src="assets/images/knife-plenus-2.webp" alt="Everyday Prep knives">
+              <picture>
+                <source type="image/avif" srcset="assets/images/knife-plenus-2-1x.avif 1x, assets/images/knife-plenus-2.avif 2x">
+                <source type="image/webp" srcset="assets/images/knife-plenus-2-1x.webp 1x, assets/images/knife-plenus-2.webp 2x">
+                <img src="assets/images/knife-plenus-2.webp" alt="Plenus matte everyday utility, bread, and paring knives" width="2200" height="1332" loading="lazy" decoding="async">
+              </picture>
             </div>
-            <div class="col-meta">
-              <strong>Everyday Prep</strong>
-              <span>Shop →</span>
-            </div>
+            <div class="col-meta"><strong>Everyday Prep</strong><span>Shop →</span></div>
           </a>
 
           <a class="col-card" href="#catalog" data-cat-jump="table">
             <div class="col-thumb">
-              <img src="assets/images/knife-pro-22901.webp" alt="Carving and Table cutlery">
+              <picture>
+                <source type="image/avif" srcset="assets/images/knife-pro-22901-1x.avif 1x, assets/images/knife-pro-22901.avif 2x">
+                <source type="image/webp" srcset="assets/images/knife-pro-22901-1x.webp 1x, assets/images/knife-pro-22901.webp 2x">
+                <img src="assets/images/knife-pro-22901.webp" alt="Brazilian carving fork, roast knife, and steak blades" width="1400" height="1400" loading="lazy" decoding="async">
+              </picture>
             </div>
-            <div class="col-meta">
-              <strong>Carving &amp; Table</strong>
-              <span>Shop →</span>
-            </div>
+            <div class="col-meta"><strong>Carving &amp; Table</strong><span>Shop →</span></div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 4. Customer Favorites Carousel (Hover Image Swap) -->
-    <section class="band-pad" id="favorites">
+    <!-- 4B. Customer Favorites Carousel (Hover Image Swap, Quick View, Add to Cart) -->
+    <section class="band-pad reveal" id="favorites" style="background: var(--surface);">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -155,8 +272,8 @@
             <h2 class="section-heading">Customer Favorites</h2>
           </div>
           <div class="carousel-arrows">
-            <button class="arrow-btn" id="favPrev" type="button" aria-label="Previous favorites">←</button>
-            <button class="arrow-btn" id="favNext" type="button" aria-label="Next favorites">→</button>
+            <button class="arrow-btn" id="favPrev" type="button" aria-label="Scroll favorites left">←</button>
+            <button class="arrow-btn" id="favNext" type="button" aria-label="Scroll favorites right">→</button>
           </div>
         </div>
 
@@ -164,8 +281,8 @@
       </div>
     </section>
 
-    <!-- 5. Trust Bar -->
-    <section class="trust-band" aria-label="Brand assurances">
+    <!-- 4C. Trust Bar -->
+    <section class="trust-band reveal" aria-label="Nofentra guarantees">
       <div class="wrap">
         <div class="trust-grid">
           <div class="trust-item">
@@ -173,13 +290,6 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
             </div>
             <div><strong>Lifetime Warranty</strong><span>Forged steel structural pledge</span></div>
-          </div>
-
-          <div class="trust-item">
-            <div class="trust-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/></svg>
-            </div>
-            <div><strong>Customer Care</strong><span>Direct blade specialist help</span></div>
           </div>
 
           <div class="trust-item">
@@ -195,44 +305,32 @@
             </div>
             <div><strong>Easy Returns</strong><span>30-day unused guarantee</span></div>
           </div>
+
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/></svg>
+            </div>
+            <div><strong>Customer Care</strong><span>Direct blade specialist help</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. What Knife is Best For You? (Two-Knife Scroll Entrance + Compare + 3-Question Quiz) -->
-    <section class="matcher-band" id="matcher">
-      <div class="matcher-diag-accent" aria-hidden="true"></div>
-
-      <div class="knife-slot knife-slot-left" aria-hidden="true">
-        <div class="knife-parallax" data-parallax-y="-16">
-          <div class="knife-mover" data-knife="left" data-group="matcher">
-            <img class="knife-decor-img" src="assets/images/blade-decor-left.svg" alt="" loading="lazy" decoding="async">
-            <span class="blade-glint" aria-hidden="true"><span class="blade-glint-sweep"></span></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="knife-slot knife-slot-right" aria-hidden="true">
-        <div class="knife-parallax" data-parallax-y="20">
-          <div class="knife-mover" data-knife="right" data-group="matcher">
-            <img class="knife-decor-img" src="assets/images/blade-decor-right.svg" alt="" loading="lazy" decoding="async">
-            <span class="blade-glint blade-glint-right" aria-hidden="true"><span class="blade-glint-sweep"></span></span>
-          </div>
-        </div>
-      </div>
-
+    <!-- 4D. What Knife is Best For You? (Clean Quick Quiz & Compare Tool) -->
+    <section class="matcher-band reveal" id="matcher">
       <div class="wrap">
-        <div class="matcher-head matcher-head-anim">
-          <span class="eyebrow">Blade Selector</span>
-          <h2 class="section-heading">What Knife is Best For You?</h2>
-          <p class="section-sub" style="margin:12px auto 0;">Compare up to three Brazilian blades side by side or take our quick 3-question finder quiz.</p>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Blade Selector</span>
+            <h2 class="section-heading">What Knife is Best For You?</h2>
+          </div>
+          <p class="section-sub">Compare up to three Brazilian blades side by side or take our quick 3-question finder quiz.</p>
         </div>
 
         <div class="matcher-grid">
-          <!-- Compare 2-3 Knives Side-by-Side -->
           <div class="compare-card">
             <h3>Side-by-Side Blade Comparison</h3>
-            <p style="font-size:13.5px;color:var(--muted);">Pick 2 or 3 knives to inspect steel alloy, length, handle, weight, and kitchen purpose.</p>
+            <p style="font-size:13.5px;color:var(--muted);">Inspect steel alloy, blade length, handle material, weight, and ideal task.</p>
 
             <div class="compare-selectors">
               <select class="cmp-select" id="cmpSelect0" aria-label="Select first knife"></select>
@@ -243,10 +341,9 @@
             <div class="compare-table-wrap" id="compareTableWrap"></div>
           </div>
 
-          <!-- 3-Question Knife Finder Quiz -->
           <div class="quiz-card">
             <h3>3-Question Knife Quiz</h3>
-            <p style="font-size:13.5px;color:var(--muted);">Tell us how you cook and we recommend your ideal match.</p>
+            <p style="font-size:13.5px;color:var(--muted);">Pick your prep style, budget, and grip size for an instant match.</p>
 
             <div class="quiz-step">
               <label>1. Cooking Style</label>
@@ -284,7 +381,7 @@
     </section>
 
     <!-- Complete Collection Explorer (Filters + Sort + Search) -->
-    <section class="band-pad" id="catalog">
+    <section class="band-pad reveal" id="catalog">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -327,40 +424,26 @@
       </div>
     </section>
 
-    <!-- 7. Precision Crafted Brand Block (Diagonal Blue Accent Line + Corner Blades + Play Modal) -->
-    <section class="crafted-band" id="crafted">
-      <div class="knife-slot knife-slot-craft-left" aria-hidden="true">
-        <div class="knife-parallax" data-parallax-y="-12">
-          <div class="knife-mover" data-knife="left" data-group="crafted">
-            <img class="knife-decor-img" src="assets/images/blade-decor-left.svg" alt="" loading="lazy" decoding="async">
-            <span class="blade-glint" aria-hidden="true"><span class="blade-glint-sweep"></span></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="knife-slot knife-slot-craft-right" aria-hidden="true">
-        <div class="knife-parallax" data-parallax-y="14">
-          <div class="knife-mover" data-knife="right" data-group="crafted">
-            <img class="knife-decor-img" src="assets/images/blade-decor-right.svg" alt="" loading="lazy" decoding="async">
-            <span class="blade-glint blade-glint-right" aria-hidden="true"><span class="blade-glint-sweep"></span></span>
-          </div>
-        </div>
-      </div>
-
+    <!-- 4E. Brand Story Strip (Steel & Forging Craft) -->
+    <section class="story-strip-band reveal" id="craft">
       <div class="wrap">
-        <div class="crafted-grid">
+        <div class="story-strip">
           <div class="crafted-video-box" id="openCraftVideoBtn" role="button" tabindex="0" aria-label="Watch Brazilian forging story">
-            <img src="assets/images/forge-craft-anvil.webp" alt="Forged Brazilian high-carbon steel billet on anvil">
+            <picture>
+              <source type="image/avif" srcset="assets/images/forge-craft-anvil-1x.avif 1x, assets/images/forge-craft-anvil.avif 2x">
+              <source type="image/webp" srcset="assets/images/forge-craft-anvil-1x.webp 1x, assets/images/forge-craft-anvil.webp 2x">
+              <img src="assets/images/forge-craft-anvil.webp" alt="Hot high-carbon knife billet forged on anvil in Brazil" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
             <span class="play-circle" aria-hidden="true">▶</span>
           </div>
 
           <div class="crafted-copy">
-            <span class="eyebrow">Precision Crafted</span>
-            <h2 class="section-heading">Brazilian Craftsmanship, Sub-Zero Tempered Steel.</h2>
-            <p>From drop-forged DIN 1.4110 monoblock chef knives to autoclave-cured crimson Polywood handles, every Nofentra blade is built in Rio Grande do Sul for effortless edge retention and lifetime balance.</p>
+            <span class="eyebrow">Brazilian Heritage • 100 Years of Craft</span>
+            <h2 class="section-heading">Sub-Zero Tempered Steel, Cured Hardwood Handles.</h2>
+            <p>Drop-forged monoblock DIN 1.4110 chef blades meet autoclave-sealed Polywood timber handles in Rio Grande do Sul — built for surgical precision and multi-decade durability.</p>
             <div class="crafted-actions">
-              <a class="btn-primary magnetic" href="#catalog" data-cat-jump="century">Shop Chef Knives</a>
-              <a class="btn-outline" href="#catalog" data-cat-jump="wood">Shop Cleavers &amp; Sets</a>
+              <a class="btn-primary magnetic" href="#catalog" data-cat-jump="century">Shop Forged Steel</a>
+              <a class="btn-outline" href="#catalog" data-cat-jump="wood">Shop Polywood Sets</a>
             </div>
           </div>
         </div>
@@ -368,7 +451,7 @@
     </section>
   </main>
 
-  <!-- 8. Floating Free Personalization Tab (Left) & WhatsApp Support (Right) -->
+  <!-- Floating Controls -->
   <button class="personalize-float" id="openPersonalizeBtn" type="button" aria-label="Free blade personalization">
     ✦ Free Personalization
   </button>
@@ -377,19 +460,19 @@
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.48 15l-1.1 4 4.1-1.08A9.9 9.9 0 1 0 12.04 2zm5.7 13.9c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.27-5.05-4.47-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.63.18.3.79 1.31 1.7 2.12 1.17 1.04 2.15 1.36 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.07.12.07.72-.17 1.4z"/></svg>
   </a>
 
-  <!-- Thumb-Friendly Mobile Bottom Bar (Shop / Search / Cart) -->
+  <!-- Sticky Mobile Bottom Bar (Shop / Search / Cart) -->
   <div class="mobile-bottom-bar" aria-label="Mobile quick actions">
     <a href="#catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Shop</span></a>
     <button type="button" id="mobSearchBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
     <button type="button" id="mobBagBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="mobBagLabel">Cart (0)</span></button>
   </div>
 
-  <!-- 9. Large Deep Navy Footer -->
+  <!-- Big Deep Navy Footer -->
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-col">
-          <img class="brand-logo-img" src="assets/images/nofentra-logo-light.png?v=11" alt="nofentra — Forged in Brazil">
+          <img class="brand-logo-img" src="assets/images/nofentra-logo-light.png?v=13" alt="nofentra — Forged in Brazil" width="136" height="69" loading="lazy">
           <p style="margin-top:14px;font-size:13.5px;max-width:290px;">Precision forged chef knives, cured Polywood sets, and carving cutlery imported from Rio Grande do Sul, Brazil.</p>
           <div class="social-row">
             <a class="social-icon" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
@@ -418,8 +501,8 @@
         <div class="footer-col">
           <h4>Care &amp; Support</h4>
           <ul>
+            <li><a href="#anatomy">Knife Anatomy</a></li>
             <li><a href="#matcher">Knife Finder &amp; Compare</a></li>
-            <li><a href="#crafted">Brazilian Craftsmanship</a></li>
             <li><a href="product.html?id=knife-century-block">Care &amp; Honing Guide</a></li>
             <li><a href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp Specialist</a></li>
           </ul>
@@ -458,111 +541,103 @@
   </footer>
 
   <!-- Mobile Nav Drawer -->
-  <div class="overlay overlay--left" id="mobileNavDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="sheet">
-      <div>
-        <div class="sheet-head">
-          <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=11" alt="Nofentra">
-          <button class="close-circle" id="closeMobileNavBtn" type="button" aria-label="Close menu">×</button>
-        </div>
-        <div style="display:grid;margin-top:16px;">
-          <a style="padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--navy);" href="#catalog" data-cat-jump="all">Shop All Knives</a>
-          <a style="padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--navy);" href="#catalog" data-cat-jump="century">Chef &amp; Forged</a>
-          <a style="padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--navy);" href="#catalog" data-cat-jump="wood">Polywood &amp; Wood</a>
-          <a style="padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--navy);" href="#catalog" data-cat-jump="daily">Everyday Prep</a>
-          <a style="padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--navy);" href="#catalog" data-cat-jump="table">Carving &amp; Table</a>
-          <a style="padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--navy);" href="#matcher">Compare &amp; Quiz</a>
-        </div>
+  <div class="drawer-overlay" id="mobileNavDrawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <h3>nofentra Menu</h3>
+        <button class="close-circle" id="closeMobileNavBtn" type="button" aria-label="Close menu">×</button>
       </div>
-      <p style="font-size:12px;color:var(--muted);">Forged in Brazil. Made for the world.</p>
+      <div style="display:grid;gap:14px;padding:16px 0;font-family:var(--serif);font-size:24px;color:var(--navy);">
+        <a href="#anatomy" class="mob-link">Knife Anatomy</a>
+        <a href="#collections" class="mob-link">Collections</a>
+        <a href="#favorites" class="mob-link">Customer Favorites</a>
+        <a href="#matcher" class="mob-link">Find Your Knife</a>
+        <a href="#catalog" class="mob-link">Shop All (20)</a>
+      </div>
     </div>
   </div>
 
   <!-- Slide-in Mini Cart Drawer -->
-  <div class="overlay overlay--right" id="bagDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
-    <div class="sheet">
-      <div>
-        <div class="sheet-head">
-          <h3 id="bagTitle">Shopping Cart</h3>
-          <button class="close-circle" id="closeBagBtn" type="button" aria-label="Close cart">×</button>
-        </div>
-        <div class="ship-bar-box">
-          <div id="shippingMsg">Add ₹2,500 for complimentary express shipping</div>
-          <div class="ship-track"><div class="ship-fill" id="shippingFill" style="width:0%"></div></div>
-        </div>
+  <div class="drawer-overlay" id="bagDrawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <h3>Your Bag</h3>
+        <button class="close-circle" id="closeBagBtn" type="button" aria-label="Close bag">×</button>
+      </div>
+
+      <div class="ship-bar-wrap">
+        <span id="shippingMsg" style="font-weight:600;color:var(--navy);">Add ₹2,500 for complimentary shipping</span>
+        <div class="ship-bar"><span id="shippingFill"></span></div>
       </div>
 
       <div class="bag-list" id="bagItems"></div>
 
-      <div>
-        <div class="upsell-strip" id="bagUpsells"></div>
-        <div style="padding-top:12px;border-top:1px solid var(--line);margin-top:10px;">
-          <div style="display:flex;gap:8px;margin-bottom:8px;">
-            <input class="field-input" style="height:36px;" type="text" id="couponInput" placeholder="Coupon (BRAZIL10 / CHEF15)">
-            <button class="btn-outline" style="min-height:36px;padding:0 14px;font-size:12px;" id="applyCouponBtn" type="button">Apply</button>
-          </div>
-          <p id="couponFeedback" style="font-size:11.5px;color:var(--blue);min-height:16px;"></p>
-          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
-            <span>Subtotal</span><span id="bagSubtotal">₹0</span>
-          </div>
-          <div id="discountRow" style="display:none;justify-content:space-between;font-size:13px;color:var(--blue);margin-bottom:4px;">
-            <span>Discount</span><span id="bagDiscount">-₹0</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;color:var(--navy);margin:6px 0 12px;">
-            <span>Total</span><span id="bagTotal">₹0</span>
-          </div>
-          <button class="btn-primary" style="width:100%;" id="openCheckoutBtn" type="button">Proceed to Checkout</button>
+      <div id="bagUpsells" style="border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px;"></div>
+
+      <div class="bag-footer">
+        <div class="coupon-row">
+          <input id="couponInput" type="text" placeholder="Promo code (e.g. BRAZIL10)">
+          <button id="applyCouponBtn" type="button">Apply</button>
         </div>
+        <div id="couponFeedback" style="font-size:12px;color:var(--blue);margin-bottom:4px;"></div>
+        <div class="total-line"><span>Subtotal</span><span id="bagSubtotal">₹0</span></div>
+        <div class="total-line" id="discountRow" style="display:none;"><span>Discount</span><span id="bagDiscount">-₹0</span></div>
+        <div class="total-line"><span>Shipping</span><span id="bagShipCost">Free</span></div>
+        <div class="total-line grand"><span>Total</span><span id="bagTotal">₹0</span></div>
+        <button class="btn-primary" style="width:100%;margin-top:8px;" id="openCheckoutBtn" type="button">Proceed to Checkout</button>
       </div>
     </div>
   </div>
 
-  <!-- Free Personalization Engraving Modal -->
-  <div class="overlay overlay--center" id="personalizeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="persTitle">
-    <div class="modal-card" style="max-width:480px;">
-      <div class="sheet-head">
-        <h3 id="persTitle">Free Blade Personalization</h3>
+  <!-- Free Personalization (Engraving) Modal -->
+  <div class="modal-overlay" id="personalizeModal" aria-hidden="true">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <h3>Free Blade Personalization</h3>
         <button class="close-circle" id="closePersonalizeBtn" type="button" aria-label="Close personalization">×</button>
       </div>
-      <p style="font-size:13.5px;color:var(--body);margin-top:14px;">Laser-etch up to 18 characters onto your blade at zero extra cost.</p>
-      <div style="margin-top:14px;padding:16px;border-radius:12px;background:var(--grey-card);text-align:center;border:1px solid var(--line);">
-        <span style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);">Live Blade Preview</span>
-        <div id="engravingPreview" style="font-family:var(--serif);font-size:24px;color:var(--navy);margin-top:6px;">Your Name</div>
+      <p style="font-size:14px;color:var(--body);margin-top:10px;">Add custom diamond-etched lettering to your steel blade free of charge. Applied automatically to knives you add to your cart.</p>
+      <div style="margin-top:16px;background:var(--surface);padding:20px;border-radius:14px;border:1px solid var(--line);text-align:center;">
+        <span style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;">Live Steel Blade Preview</span>
+        <div id="engravingPreview" style="font-family:var(--serif);font-size:24px;color:var(--navy);letter-spacing:0.06em;min-height:34px;">Chef's Edition</div>
       </div>
-      <form id="personalizeForm" style="margin-top:16px;display:grid;gap:12px;">
-        <input class="field-input" id="engravingInput" type="text" maxlength="18" placeholder="Enter name or initials (max 18 chars)">
-        <button class="btn-accent" type="submit">Save Engraving for Order</button>
+      <form id="personalizeForm" style="margin-top:14px;display:flex;gap:10px;">
+        <input class="field-input" id="engravingInput" type="text" maxlength="18" placeholder="Enter initials or name (max 18 chars)">
+        <button class="btn-primary" id="saveEngravingBtn" type="submit">Apply</button>
       </form>
     </div>
   </div>
 
   <!-- Quick View Modal -->
-  <div class="overlay overlay--center" id="quickViewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
-    <div class="modal-card">
-      <button class="close-circle" style="position:absolute;top:16px;right:16px;" id="closeQvBtn" type="button" aria-label="Close quick view">×</button>
-      <div id="qvContent"></div>
+  <div class="modal-overlay" id="quickViewModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head" style="justify-content:flex-end;">
+        <button class="close-circle" id="closeQvBtn" type="button" aria-label="Close quick view">×</button>
+      </div>
+      <div id="qvContent" style="margin-top:10px;"></div>
     </div>
   </div>
 
-  <!-- Craft Video Story Modal -->
-  <div class="overlay overlay--center" id="craftVideoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="vidTitle">
-    <div class="modal-card" style="max-width:720px;">
-      <div class="sheet-head">
-        <h3 id="vidTitle">Brazilian Forging Process</h3>
-        <button class="close-circle" id="closeCraftVideoBtn" type="button" aria-label="Close">×</button>
+  <!-- Craftsmanship Story Modal -->
+  <div class="modal-overlay" id="craftVideoModal" aria-hidden="true">
+    <div class="modal-box" style="max-width:740px;">
+      <div class="modal-head">
+        <h3>Forged in Rio Grande do Sul, Brazil</h3>
+        <button class="close-circle" id="closeCraftVideoBtn" type="button" aria-label="Close craft story">×</button>
       </div>
-      <div style="margin-top:16px;display:grid;gap:14px;">
-        <img src="assets/images/forge-craft-anvil.webp" alt="Forged Brazilian blade tempering" style="border-radius:14px;width:100%;">
-        <p style="font-size:14px;color:var(--body);">Each forged Century blade passes through 1,050°C forging, -196°C cryo tempering, and 15° bevel honing in Rio Grande do Sul, Brazil.</p>
-        <a class="btn-primary" href="#catalog" data-cat-jump="century" id="vidShopBtn">Shop Forged Chef Series</a>
+      <img src="assets/images/forge-craft-anvil.webp" alt="Forged Brazilian steel craftsmanship" style="width:100%;border-radius:14px;margin-top:14px;aspect-ratio:16/9;object-fit:cover;">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;font-size:13px;">
+        <div style="background:var(--surface);padding:12px;border-radius:12px;"><strong style="color:var(--navy);display:block;">1. Sub-Zero Tempering</strong>DIN 1.4110 steel chilled for 58 HRC strength.</div>
+        <div style="background:var(--surface);padding:12px;border-radius:12px;"><strong style="color:var(--navy);display:block;">2. Autoclave Wood</strong>Resin-cured Polywood resists dishwasher steam.</div>
+        <div style="background:var(--surface);padding:12px;border-radius:12px;"><strong style="color:var(--navy);display:block;">3. Precision Honed</strong>Every edge verified before velvet packing.</div>
       </div>
     </div>
   </div>
 
   <!-- One-Page Guest Checkout Modal -->
-  <div class="overlay overlay--center" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="coTitle">
-    <div class="modal-card">
-      <div class="sheet-head">
+  <div class="modal-overlay" id="checkoutModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
         <h3 id="coTitle">One-Page Guest Checkout</h3>
         <button class="close-circle" id="closeCheckoutBtn" type="button" aria-label="Close checkout">×</button>
       </div>
@@ -582,7 +657,7 @@
           <p style="font-size:12px;color:var(--muted);">Estimated Delivery: <strong id="deliveryEst" style="color:var(--navy);"></strong> • Lifetime Warranty • 30-Day Easy Returns</p>
         </div>
 
-        <div style="background:var(--grey-card);padding:18px;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+        <div style="background:var(--surface);padding:18px;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
           <div id="coSummaryList" style="display:grid;gap:8px;font-size:13px;max-height:170px;overflow-y:auto;"></div>
           <div style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px;font-size:13.5px;">
             <div style="display:flex;justify-content:space-between;"><span>Shipping</span><span id="coShipFee">Free</span></div>
@@ -600,9 +675,10 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script src="products-data.js?v=12"></script>
-  <script src="app.js?v=12"></script>
+  <script src="products-data.js?v=13"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

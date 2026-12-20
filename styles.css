@@ -46,7 +46,6 @@ body {
   color: var(--body);
   font-family: var(--sans);
   line-height: 1.6;
-  overflow-x: hidden;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -360,63 +359,435 @@ button { cursor: pointer; background: none; border: 0; }
   color: #ffffff;
 }
 
-/* ---------- 2. Full-Width Hero ---------- */
-.hero-band {
-  background: #ffffff;
-  padding: 40px 0 64px;
+/* ---------- 2. Hero: Steel & Ice Cutout Showcase ---------- */
+.hero-stage {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 0 42px;
+  background: radial-gradient(circle at 50% 62%, #ffffff 0%, #f1f6ff 58%, #e6efff 100%);
   border-bottom: 1px solid var(--line);
 }
 
-.hero-frame {
-  position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--grey-card);
-  border: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
+.hero-center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  min-height: 540px;
 }
 
-.hero-copy {
-  padding: 56px 48px;
-  z-index: 2;
-}
-
-.hero-copy h1 {
+.hero-headline {
   font-family: var(--serif);
-  font-size: clamp(40px, 5vw, 66px);
+  font-size: clamp(38px, 4.7vw, 60px);
   font-weight: 600;
   line-height: 1.03;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  color: var(--navy);
+  max-width: 820px;
+}
+
+.hero-lead {
+  margin-top: 14px;
+  font-size: 16px;
+  color: var(--body);
+  max-width: 560px;
+}
+
+.hero-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hero-showcase {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin-top: 20px;
+  perspective: 1100px;
+}
+
+.hero-knife-tilt {
+  position: relative;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.hero-knife-frame {
+  position: relative;
+  width: 100%;
+}
+
+.hero-knife-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 28px 34px rgba(11, 42, 91, 0.16));
+}
+
+.hero-glint-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask: url('assets/images/hero-knife-cutout-2x.webp') no-repeat center / contain;
+  mask: url('assets/images/hero-knife-cutout-2x.webp') no-repeat center / contain;
+}
+
+.hero-glint-beam {
+  position: absolute;
+  top: -25%;
+  left: 0;
+  width: 28%;
+  height: 150%;
+  background: linear-gradient(90deg, transparent 0%, rgba(30, 91, 255, 0.16) 32%, rgba(255, 255, 255, 0.78) 50%, rgba(30, 91, 255, 0.16) 68%, transparent 100%);
+  transform: translate3d(-160%, 0, 0) skewX(-24deg);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: heroBladeGlint 1.35s 0.45s var(--ease) forwards;
+}
+
+@keyframes heroBladeGlint {
+  0% { transform: translate3d(-160%, 0, 0) skewX(-24deg); opacity: 0; }
+  30% { opacity: 0.9; }
+  75% { opacity: 0.85; }
+  100% { transform: translate3d(420%, 0, 0) skewX(-24deg); opacity: 0; }
+}
+
+.hero-floor-shadow {
+  width: 72%;
+  height: 28px;
+  margin: -18px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(11, 42, 91, 0.18) 0%, rgba(30, 91, 255, 0.06) 52%, transparent 74%);
+  pointer-events: none;
+}
+
+/* ---------- 3. Pinned Scroll: Anatomy of a Nofentra Knife ---------- */
+.anatomy-section {
+  position: relative;
+  height: 410vh;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 48%, #ebf2ff 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.anatomy-sticky {
+  position: sticky;
+  top: 68px;
+  height: calc(100vh - 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 26px 0 20px;
+  overflow: hidden;
+}
+
+.anatomy-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.anatomy-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.anatomy-title {
+  font-size: clamp(28px, 3.2vw, 42px);
+}
+
+.anatomy-steps-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.anat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--body);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.anat-tab span {
+  font-size: 10.5px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.anat-tab[aria-selected="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.anat-tab[aria-selected="true"] span {
+  color: #93c5fd;
+}
+
+.anatomy-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, #f2f7ff 75%, #e5effe 100%);
+  border: 1px solid #d7e4fb;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.anatomy-progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(11, 42, 91, 0.07);
+  z-index: 6;
+}
+
+.anatomy-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--navy), var(--blue));
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.anatomy-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.anatomy-camera {
+  width: min(820px, 76vw);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.anatomy-knife-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 28px 36px rgba(11, 42, 91, 0.16));
+}
+
+.anatomy-callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.anat-callout {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  max-width: 390px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  will-change: transform, opacity;
+}
+
+.anat-callout[data-callout="1"] { left: auto; right: 28px; bottom: 28px; flex-direction: row-reverse; }
+.anat-callout[data-callout="2"] { left: 28px; top: 28px; bottom: auto; }
+.anat-callout[data-callout="3"] { left: auto; right: 28px; top: 28px; bottom: auto; flex-direction: row-reverse; }
+
+.anat-callout.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.callout-line {
+  width: 46px;
+  height: 1.5px;
+  background: var(--blue);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.callout-line::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: -3.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 4px rgba(30, 91, 255, 0.18);
+}
+
+.anat-callout[data-callout="1"] .callout-line::after,
+.anat-callout[data-callout="3"] .callout-line::after {
+  right: auto;
+  left: -4px;
+}
+
+.callout-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid #d5e2fb;
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.callout-num {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+
+.callout-card h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+.callout-card p {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--body);
+}
+
+.anatomy-buy-card {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  z-index: 6;
+  width: min(370px, calc(100% - 40px));
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border: 1px solid #cfdef9;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 24px 48px rgba(11, 42, 91, 0.15);
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  pointer-events: none;
+  transition: opacity 0.38s var(--ease), transform 0.38s var(--ease);
+  will-change: transform, opacity;
+}
+
+.anatomy-buy-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.anat-buy-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.anat-buy-head h3 {
+  font-family: var(--serif);
+  font-size: 24px;
   color: var(--navy);
 }
 
-.hero-copy p {
-  margin-top: 18px;
-  font-size: 16px;
-  color: var(--body);
-  max-width: 440px;
+.anat-buy-head strong {
+  font-size: 18px;
+  color: var(--blue);
+  font-weight: 700;
 }
 
-.hero-cta {
-  margin-top: 28px;
+.anat-buy-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
 }
 
-.hero-media {
-  position: relative;
-  height: 100%;
-  min-height: 420px;
-  overflow: hidden;
+.anat-size-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
 }
 
-.hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: translateY(var(--py, 0px)) scale(1.04);
-  transition: transform 0.2s ease-out;
+.anat-size-pill {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.anat-size-pill[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.anat-eng-input {
+  margin-top: 10px;
+  height: 40px;
+  font-size: 12.5px;
+}
+
+.anat-buy-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.anat-buy-actions .btn-primary {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+.anat-buy-actions .btn-outline {
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------- 3. Shop by Collection ---------- */
@@ -742,118 +1113,11 @@ button { cursor: pointer; background: none; border: 0; }
   color: var(--muted);
 }
 
-/* ---------- 6. What Knife is Best For You? (Two-Knife Scroll + Compare + Quiz) ---------- */
+/* ---------- 6. What Knife is Best For You? (Compare + Quiz) ---------- */
 .matcher-band {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #ffffff 0%, #f3f7ff 52%, #e9f2ff 100%);
-  padding: 96px 0 84px;
+  background: #f6f9ff;
+  padding: 76px 0;
   border-bottom: 1px solid var(--line);
-}
-
-.matcher-diag-accent {
-  position: absolute;
-  top: -30%;
-  left: 50%;
-  width: 2px;
-  height: 170%;
-  background: linear-gradient(180deg, transparent 0%, rgba(30, 91, 255, 0.22) 32%, rgba(30, 91, 255, 0.22) 68%, transparent 100%);
-  transform: rotate(22deg);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.matcher-band .wrap,
-.crafted-band .wrap {
-  position: relative;
-  z-index: 2;
-}
-
-.matcher-head {
-  text-align: center;
-  max-width: 640px;
-  margin: 0 auto 12px;
-  will-change: transform, opacity;
-}
-
-.knife-slot {
-  position: absolute;
-  pointer-events: none;
-  user-select: none;
-  z-index: 1;
-}
-
-.knife-slot-left {
-  top: -46px;
-  left: clamp(14px, 3vw, 48px);
-  width: clamp(86px, 8.2vw, 128px);
-}
-
-.knife-slot-right {
-  top: -46px;
-  right: clamp(14px, 3vw, 48px);
-  width: clamp(86px, 8.2vw, 128px);
-}
-
-.knife-slot-craft-left {
-  top: -42px;
-  left: clamp(10px, 2.2vw, 36px);
-  width: clamp(58px, 5.2vw, 86px);
-}
-
-.knife-slot-craft-right {
-  top: -42px;
-  right: clamp(10px, 2.2vw, 36px);
-  width: clamp(58px, 5.2vw, 86px);
-}
-
-.knife-parallax,
-.knife-mover {
-  position: relative;
-  will-change: transform, opacity;
-}
-
-.knife-slot-left .knife-mover,
-.knife-slot-craft-left .knife-mover {
-  transform: rotate(-25deg);
-}
-
-.knife-slot-right .knife-mover,
-.knife-slot-craft-right .knife-mover {
-  transform: rotate(25deg);
-}
-
-.knife-decor-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 18px 24px rgba(11, 42, 91, 0.16));
-}
-
-.blade-glint {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  -webkit-mask: url('assets/images/blade-decor-left.svg') no-repeat center / contain;
-  mask: url('assets/images/blade-decor-left.svg') no-repeat center / contain;
-}
-
-.blade-glint-right {
-  -webkit-mask-image: url('assets/images/blade-decor-right.svg');
-  mask-image: url('assets/images/blade-decor-right.svg');
-}
-
-.blade-glint-sweep {
-  position: absolute;
-  left: -30%;
-  top: 0;
-  width: 160%;
-  height: 44%;
-  background: linear-gradient(180deg, transparent 0%, rgba(30, 91, 255, 0.16) 35%, rgba(168, 210, 255, 0.65) 50%, rgba(30, 91, 255, 0.16) 65%, transparent 100%);
-  transform: translateY(-130%) rotate(-18deg);
-  opacity: 0;
-  will-change: transform, opacity;
 }
 
 .matcher-grid {
@@ -1054,37 +1318,35 @@ button { cursor: pointer; background: none; border: 0; }
   gap: 20px;
 }
 
-/* ---------- 7. Precision Crafted Brand Block (Diagonal Blue Line) ---------- */
-.crafted-band {
-  position: relative;
-  overflow: hidden;
-  padding: 88px 0;
+/* ---------- 7. Brand Story Strip ---------- */
+.story-strip-band {
+  padding: 72px 0;
   background: #ffffff;
 }
 
-.crafted-grid {
+.story-strip {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 48px;
   align-items: center;
-  padding: 48px;
+  padding: 36px;
   border-radius: 24px;
   background: var(--grey-card);
   border: 1px solid var(--line);
   overflow: hidden;
 }
 
-.crafted-grid::before {
+.story-strip::before {
   content: "";
   position: absolute;
   top: -40%;
-  left: 48%;
-  width: 3px;
+  left: 46%;
+  width: 2.5px;
   height: 180%;
   background: linear-gradient(180deg, transparent 0%, var(--blue) 35%, var(--blue) 65%, transparent 100%);
-  transform: rotate(16deg);
-  opacity: 0.75;
+  transform: rotate(15deg);
+  opacity: 0.65;
   pointer-events: none;
 }
 
@@ -1490,36 +1752,49 @@ button { cursor: pointer; background: none; border: 0; }
 @media (max-width: 960px) {
   .nav-links { display: none; }
   .mobile-menu-btn { display: inline-flex; }
-  .hero-frame,
+  .story-strip,
   .matcher-grid,
-  .crafted-grid,
   .checkout-grid { grid-template-columns: 1fr; }
-  .crafted-grid::before { display: none; }
+  .story-strip::before { display: none; }
   .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
   body { padding-bottom: 68px; }
-  .announce-bar { font-size: 11px; padding: 6px 10px; }
+  .announce-bar { font-size: 10.5px; padding: 6px 10px; line-height: 1.35; }
   .nav { height: 64px; }
   .brand-logo-img { height: 36px; }
   .cart-label { display: none; }
-  .hero-band { padding: 20px 0 40px; }
-  .hero-copy { padding: 32px 20px; }
-  .hero-media { min-height: 260px; }
-  .band-pad, .matcher-band, .crafted-band { padding: 48px 0; }
+  .hero-stage { padding: 26px 0 34px; }
+  .hero-showcase { margin-top: 18px; }
+  .anatomy-section { height: 290vh; }
+  .anatomy-sticky { top: 64px; height: calc(100vh - 132px); padding: 10px 0 12px; }
+  .anatomy-title { font-size: 23px; }
+  .anatomy-steps-nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; padding-bottom: 2px; }
+  .anatomy-steps-nav::-webkit-scrollbar { display: none; }
+  .anat-tab { height: 30px; padding: 0 10px; font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+  .anatomy-canvas { min-height: 260px; margin-bottom: 46px; }
+  .anatomy-camera { width: 90%; }
+  .anat-callout,
+  .anat-callout[data-callout="1"],
+  .anat-callout[data-callout="2"],
+  .anat-callout[data-callout="3"] {
+    left: 12px; right: 12px; top: auto; bottom: 12px;
+    max-width: none; flex-direction: column; align-items: flex-start; gap: 6px;
+  }
+  .callout-line { width: 32px; }
+  .callout-card { width: 100%; padding: 12px 14px; }
+  .callout-card h3 { font-size: 17px; }
+  .callout-card p { font-size: 12px; }
+  .anatomy-buy-card { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 14px; }
+  .anat-buy-head h3 { font-size: 20px; }
+  .band-pad, .matcher-band, .story-strip-band { padding: 48px 0; }
   .collections-grid,
   .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .trust-grid, .footer-grid, .compare-selectors { grid-template-columns: 1fr; }
   .fav-track .product-card { flex: 0 0 76%; min-width: 220px; }
-  .matcher-band { padding: 74px 0 54px; }
-  .matcher-head { max-width: calc(100% - 88px); margin: 4px auto 10px; }
-  .knife-slot-left { top: -36px; left: -16px; width: 62px; }
-  .knife-slot-right { top: -36px; right: -16px; width: 62px; }
-  .knife-slot-craft-left { top: -32px; left: -16px; width: 48px; }
-  .knife-slot-craft-right { top: -32px; right: -16px; width: 48px; }
-  .crafted-grid { padding: 24px 18px; }
+  .story-strip { padding: 22px 16px; gap: 22px; }
   .compare-card, .quiz-card { padding: 18px; }
   .personalize-float { bottom: 76px; left: 12px; height: 38px; padding: 0 12px; font-size: 11px; }
   .wa-float { bottom: 76px; right: 12px; width: 44px; height: 44px; }
@@ -1556,6 +1831,9 @@ button { cursor: pointer; background: none; border: 0; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .preloader, .blade-glint { display: none !important; }
-  .knife-mover, .matcher-head-anim { opacity: 1 !important; }
+  .preloader, .hero-glint-mask, .hero-glint-beam { display: none !important; }
+  .anatomy-section { height: auto !important; padding: 48px 0; }
+  .anatomy-sticky { position: static; height: auto; }
+  .anatomy-buy-card { position: static; opacity: 1 !important; transform: none !important; pointer-events: auto !important; margin: 18px auto 0; }
+  .reveal { opacity: 1 !important; transform: none !important; }
 }
