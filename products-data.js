@@ -758,6 +758,160 @@ window.PRODUCTS = [
   }
 ];
 
+window.NOFENTRA_DEFAULT_CONFIG = JSON.parse(JSON.stringify(window.PDP_CONFIG));
+window.NOFENTRA_DEFAULT_PRODUCTS = JSON.parse(JSON.stringify(window.PRODUCTS));
+
+window.NofentraStore = {
+  CATALOG_KEY: 'nofentra_catalog_v1',
+  CONFIG_KEY: 'nofentra_config_v1',
+
+  init() {
+    try {
+      const savedCfg = localStorage.getItem(this.CONFIG_KEY);
+      if (savedCfg) {
+        const parsed = JSON.parse(savedCfg);
+        if (parsed && typeof parsed === 'object') {
+          Object.assign(window.PDP_CONFIG, parsed);
+          if (parsed.coupons) window.PDP_CONFIG.coupons = parsed.coupons;
+        }
+      }
+      const savedCat = localStorage.getItem(this.CATALOG_KEY);
+      if (savedCat) {
+        const list = JSON.parse(savedCat);
+        if (Array.isArray(list) && list.length) {
+          window.PRODUCTS = list;
+        }
+      }
+    } catch {
+      /* ignore corrupt storage */
+    }
+  },
+
+  saveCatalog(list) {
+    if (!Array.isArray(list)) return;
+    window.PRODUCTS = list;
+    localStorage.setItem(this.CATALOG_KEY, JSON.stringify(list));
+  },
+
+  resetCatalog() {
+    localStorage.removeItem(this.CATALOG_KEY);
+    window.PRODUCTS = JSON.parse(JSON.stringify(window.NOFENTRA_DEFAULT_PRODUCTS));
+    return window.PRODUCTS;
+  },
+
+  saveConfig(next) {
+    Object.assign(window.PDP_CONFIG, next);
+    localStorage.setItem(this.CONFIG_KEY, JSON.stringify(window.PDP_CONFIG));
+    return window.PDP_CONFIG;
+  },
+
+  resetConfig() {
+    localStorage.removeItem(this.CONFIG_KEY);
+    window.PDP_CONFIG = JSON.parse(JSON.stringify(window.NOFENTRA_DEFAULT_CONFIG));
+    return window.PDP_CONFIG;
+  }
+};
+
+window.NofentraStore.init();
+
+window.NofentraOrders = {
+  KEY: 'nofentra_orders_v1',
+
+  _seed() {
+    return [
+      {
+        ref: 'NOF-841920',
+        createdAt: new Date(Date.now() - 86400000 * 2).toISOString(),
+        name: 'Arjun Menon',
+        phone: '+91 98470 42118',
+        address: 'Panampilly Nagar, Kochi, Kerala (682036)',
+        payment: 'UPI',
+        status: 'Engraving',
+        total: 14990,
+        items: [{ id: 'knife-century-block', title: 'Century Chef Block', variant: 'Obsidian Polycarbonate', size: '8" Chef', engraving: 'Chef Arjun', qty: 1, price: 14990 }]
+      },
+      {
+        ref: 'NOF-841804',
+        createdAt: new Date(Date.now() - 86400000).toISOString(),
+        name: 'Riya Deshmukh',
+        phone: '+91 98201 77431',
+        address: 'Koregaon Park, Pune, Maharashtra (411001)',
+        payment: 'Card',
+        status: 'Shipped',
+        total: 7990,
+        items: [{ id: 'knife-polywood-red', title: 'Polywood Crimson Set', variant: 'Cured Crimson Wood', size: '6-Piece', engraving: '', qty: 1, price: 7990 }]
+      },
+      {
+        ref: 'NOF-841612',
+        createdAt: new Date(Date.now() - 3600000 * 5).toISOString(),
+        name: 'Vikram Nair',
+        phone: '+91 99451 60329',
+        address: 'Indiranagar 100ft Rd, Bengaluru (560038)',
+        payment: 'COD',
+        status: 'Pending',
+        total: 3980,
+        items: [{ id: 'knife-dynamic-chef', title: 'Dynamic Chef Knife', variant: 'Acacia Wood', size: '8" Blade', engraving: 'VN Atelier', qty: 2, price: 1990 }]
+      }
+    ];
+  },
+
+  list() {
+    try {
+      const raw = localStorage.getItem(this.KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+      const seeded = this._seed();
+      localStorage.setItem(this.KEY, JSON.stringify(seeded));
+      return seeded;
+    } catch {
+      return [];
+    }
+  },
+
+  save(orders) {
+    localStorage.setItem(this.KEY, JSON.stringify(orders || []));
+  },
+
+  record({ ref, name, phone, address, payment, items, totals }) {
+    const orders = this.list();
+    orders.unshift({
+      ref,
+      createdAt: new Date().toISOString(),
+      name,
+      phone,
+      address,
+      payment,
+      status: 'Pending',
+      total: totals?.total || 0,
+      items: (items || []).map((i) => ({
+        id: i.id,
+        title: i.title,
+        variant: i.variant || '',
+        size: i.size || '',
+        engraving: i.engraving || '',
+        qty: i.qty || 1,
+        price: i.price || 0
+      }))
+    });
+    this.save(orders);
+    return orders;
+  },
+
+  updateStatus(ref, status) {
+    const orders = this.list().map((o) => (o.ref === ref ? { ...o, status } : o));
+    this.save(orders);
+    return orders;
+  },
+
+  remove(ref) {
+    const orders = this.list().filter((o) => o.ref !== ref);
+    this.save(orders);
+    return orders;
+  }
+};
+
 window.NofentraCart = {
   KEY: 'nofentra_cart_v4',
   COUPON_KEY: 'nofentra_coupon_v1',

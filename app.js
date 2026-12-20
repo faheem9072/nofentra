@@ -349,6 +349,7 @@
     const lines = items.map((i, idx) => `${idx + 1}. ${i.title} (${[i.variant, i.size, i.engraving].filter(Boolean).join(', ')}) x${i.qty}`).join('\n');
     document.getElementById('coReceiptText').textContent = `Order ${ref} for ${name} via ${selectedPay} (${formatInr(totals.total)}). Your Brazilian blades dispatch within 48 hours in insured archival packaging.`;
     document.getElementById('coWaReceipt').href = `https://wa.me/910000000000?text=${encodeURIComponent(`New Nofentra Order (${ref})\nCustomer: ${name} (${phone})\nShip to: ${address}\nPayment: ${selectedPay}\nTotal: ${formatInr(totals.total)}\n\n${lines}`)}`;
+    window.NofentraOrders?.record({ ref, name, phone, address, payment: selectedPay, items, totals });
     window.NofentraCart.clear();
     syncBag();
     document.getElementById('coStep3')?.classList.add('is-active');

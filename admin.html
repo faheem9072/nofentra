@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nofentra — Store Admin Console</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=23">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="admin.css?v=23">
+</head>
+<body>
+  <div class="adm-top-shell">
+    <div class="adm-announce">
+      Nofentra Control Console &nbsp;•&nbsp; Live Sync with Storefront &amp; Product Pages &nbsp;•&nbsp; <strong>Rio Grande do Sul Line</strong>
+    </div>
+    <header class="adm-header">
+      <div class="adm-wrap adm-nav">
+        <div class="adm-brand-group">
+          <a href="admin.html" class="adm-logo-link" aria-label="Nofentra Admin">
+            <img class="adm-logo-img" src="assets/images/nofentra-logo.png?v=21" alt="nofentra — Premium Kitchenware" width="136" height="67">
+          </a>
+          <span class="adm-role-pill">Admin</span>
+        </div>
+
+        <div class="adm-nav-actions">
+          <button class="adm-btn-primary" id="addKnifeTopBtn" type="button">+ Add Knife</button>
+          <a class="adm-btn-outline" href="index.html" target="_blank" rel="noopener">View Storefront ↗</a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="adm-wrap adm-shell">
+    <!-- Desktop Sidebar Rail -->
+    <aside class="adm-sidebar" aria-label="Admin sections">
+      <span class="adm-rail-label">Workspace</span>
+      <nav class="adm-rail-nav" id="admRailNav">
+        <button class="adm-nav-item" type="button" data-view="overview" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="adm-nav-item" type="button" data-view="catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Knives Catalog</span>
+          <span class="adm-count-chip" id="railCatalogCount">20</span>
+        </button>
+        <button class="adm-nav-item" type="button" data-view="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span>Orders &amp; Engraving</span>
+          <span class="adm-count-chip" id="railOrderCount">0</span>
+        </button>
+        <button class="adm-nav-item" type="button" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings &amp; Promos</span>
+        </button>
+      </nav>
+
+      <div class="adm-rail-foot">
+        <span class="adm-eyebrow">Sync Status</span>
+        <p id="syncStatusNote">Live storefront changes persist automatically in browser storage.</p>
+        <button class="adm-btn-outline adm-btn-sm" id="exportDataBtn" type="button">Export Store JS</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="adm-main">
+      <div class="adm-toast" id="admToast" role="status" hidden></div>
+
+      <!-- VIEW 1: OVERVIEW -->
+      <section class="adm-view" id="view-overview">
+        <div class="adm-page-head">
+          <div>
+            <span class="adm-eyebrow">Rio Grande do Sul • Store Pulse</span>
+            <h1 class="adm-heading">Store Overview</h1>
+          </div>
+          <div class="adm-head-actions">
+            <button class="adm-btn-outline adm-btn-sm" type="button" data-jump-view="orders">View Orders</button>
+            <button class="adm-btn-primary adm-btn-sm" type="button" data-jump-view="catalog">Manage Knives</button>
+          </div>
+        </div>
+
+        <div class="adm-kpi-grid" id="kpiGrid"></div>
+
+        <div class="adm-two-col">
+          <article class="adm-card">
+            <div class="adm-card-head">
+              <div>
+                <span class="adm-eyebrow">Catalog Mix</span>
+                <h2>Collection Breakdown</h2>
+              </div>
+              <span class="adm-muted-badge" id="mixTotalBadge">20 SKUs</span>
+            </div>
+            <div class="adm-bars" id="collectionBars"></div>
+          </article>
+
+          <article class="adm-card">
+            <div class="adm-card-head">
+              <div>
+                <span class="adm-eyebrow">Latest Activity</span>
+                <h2>Recent Orders</h2>
+              </div>
+              <button class="adm-text-link" type="button" data-jump-view="orders">All Orders →</button>
+            </div>
+            <div class="adm-recent-list" id="recentOrdersList"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 2: KNIVES CATALOG -->
+      <section class="adm-view" id="view-catalog" hidden>
+        <div class="adm-page-head">
+          <div>
+            <span class="adm-eyebrow">Product Inventory</span>
+            <h1 class="adm-heading">Knives Catalog <span class="adm-count-title" id="catTitleCount">(20)</span></h1>
+          </div>
+          <button class="adm-btn-primary adm-btn-sm" id="addKnifeCatalogBtn" type="button">+ New Knife</button>
+        </div>
+
+        <div class="adm-toolbar">
+          <input class="adm-input" type="search" id="catSearch" placeholder="Search knife name, steel, series...">
+          <select class="adm-select" id="catSort" aria-label="Sort products">
+            <option value="featured">Featured Order</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="title">Name A–Z</option>
+          </select>
+        </div>
+
+        <div class="adm-pill-row" id="catFilterBar" role="tablist" aria-label="Filter collection">
+          <button class="adm-pill" type="button" role="tab" aria-pressed="true" data-cat="all">All Knives</button>
+          <button class="adm-pill" type="button" role="tab" aria-pressed="false" data-cat="century">Chef &amp; Forged</button>
+          <button class="adm-pill" type="button" role="tab" aria-pressed="false" data-cat="wood">Polywood &amp; Wood</button>
+          <button class="adm-pill" type="button" role="tab" aria-pressed="false" data-cat="daily">Everyday Prep</button>
+          <button class="adm-pill" type="button" role="tab" aria-pressed="false" data-cat="table">Carving &amp; Table</button>
+        </div>
+
+        <div class="adm-catalog-list" id="adminCatalogList"></div>
+      </section>
+
+      <!-- VIEW 3: ORDERS & LASER ENGRAVING QUEUE -->
+      <section class="adm-view" id="view-orders" hidden>
+        <div class="adm-page-head">
+          <div>
+            <span class="adm-eyebrow">Fulfillment &amp; Engraving</span>
+            <h1 class="adm-heading">Orders Queue</h1>
+          </div>
+          <div class="adm-head-actions">
+            <button class="adm-btn-outline adm-btn-sm" id="addDemoOrderBtn" type="button">+ Test Order</button>
+          </div>
+        </div>
+
+        <div class="adm-pill-row" id="orderStatusBar" role="tablist" aria-label="Filter orders">
+          <button class="adm-pill" type="button" role="tab" aria-pressed="true" data-status="all">All</button>
+          <button class="adm-pill" type="button" role="tab" aria-pressed="false" data-status="Pending">Pending</button>
+          <button class="adm-pill" type="button" role="tab" aria-pressed="false" data-status="Engraving">Engraving</button>
+          <button class="adm-pill" type="button" role="tab" aria-pressed="false" data-status="Shipped">Shipped</button>
+          <button class="adm-pill" type="button" role="tab" aria-pressed="false" data-status="Delivered">Delivered</button>
+        </div>
+
+        <div class="adm-orders-list" id="adminOrdersList"></div>
+      </section>
+
+      <!-- VIEW 4: SETTINGS & PROMOS -->
+      <section class="adm-view" id="view-settings" hidden>
+        <div class="adm-page-head">
+          <div>
+            <span class="adm-eyebrow">Store Configuration</span>
+            <h1 class="adm-heading">Settings &amp; Promos</h1>
+          </div>
+        </div>
+
+        <form class="adm-settings-grid" id="settingsForm">
+          <article class="adm-card">
+            <span class="adm-eyebrow">Shipping &amp; Concierge</span>
+            <h2 style="margin-bottom:16px;">Storefront Rules</h2>
+
+            <div class="adm-field">
+              <label for="cfgThreshold">Free Insured Shipping Threshold (₹)</label>
+              <input class="adm-input" id="cfgThreshold" type="number" min="0" step="100" required>
+            </div>
+
+            <div class="adm-field">
+              <label for="cfgDeliveryNote">Product Page Shipping Line</label>
+              <input class="adm-input" id="cfgDeliveryNote" type="text" required>
+            </div>
+
+            <div class="adm-field">
+              <label for="cfgConsultText">Specialist Concierge Link Label</label>
+              <input class="adm-input" id="cfgConsultText" type="text" required>
+            </div>
+
+            <div class="adm-field">
+              <label for="cfgShippingPolicy">Shipping &amp; Returns Policy Copy</label>
+              <textarea class="adm-textarea" id="cfgShippingPolicy" rows="3" required></textarea>
+            </div>
+          </article>
+
+          <article class="adm-card">
+            <span class="adm-eyebrow">Promo Discounts</span>
+            <h2 style="margin-bottom:16px;">Active Coupon Codes</h2>
+
+            <div class="adm-coupon-card">
+              <div>
+                <strong>BRAZIL10</strong>
+                <span>Welcome offer applied across store &amp; newsletter</span>
+              </div>
+              <div class="adm-coupon-inputs">
+                <label>% Off <input class="adm-input adm-input-xs" id="cfgBrazilPct" type="number" min="1" max="60" required></label>
+              </div>
+            </div>
+
+            <div class="adm-coupon-card">
+              <div>
+                <strong>CHEF15</strong>
+                <span>Suite upgrade discount above minimum spend</span>
+              </div>
+              <div class="adm-coupon-inputs">
+                <label>% Off <input class="adm-input adm-input-xs" id="cfgChefPct" type="number" min="1" max="60" required></label>
+                <label>Min ₹ <input class="adm-input adm-input-sm" id="cfgChefMin" type="number" min="0" step="500" required></label>
+              </div>
+            </div>
+
+            <div class="adm-settings-actions">
+              <button class="adm-btn-primary" type="submit">Save Store Settings</button>
+              <button class="adm-btn-outline" id="resetStoreBtn" type="button">Reset Store Defaults</button>
+            </div>
+          </article>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="adm-mobile-dock" aria-label="Mobile admin navigation">
+    <button type="button" data-view="overview" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      <span>Overview</span>
+    </button>
+    <button type="button" data-view="catalog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Knives</span>
+    </button>
+    <button type="button" data-view="orders">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>Orders</span>
+    </button>
+    <button type="button" data-view="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- Add / Edit Knife Modal -->
+  <div class="adm-modal-overlay" id="knifeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="knifeModalTitle">
+    <div class="adm-modal-card">
+      <div class="adm-modal-head">
+        <div>
+          <span class="adm-eyebrow">Catalog Editor</span>
+          <h2 id="knifeModalTitle">Edit Knife</h2>
+        </div>
+        <button class="adm-close-btn" id="closeKnifeModalBtn" type="button" aria-label="Close modal">×</button>
+      </div>
+
+      <form class="adm-form-grid" id="knifeForm">
+        <input type="hidden" id="kfOriginalId">
+
+        <div class="adm-form-preview">
+          <img id="kfPreviewImg" src="assets/images/cards/knife-extra-set.webp" alt="Knife preview">
+          <div class="adm-field" style="flex:1;margin:0;">
+            <label for="kfImage">Product Image Path</label>
+            <input class="adm-input" id="kfImage" type="text" list="knifeImageOptions" required>
+            <datalist id="knifeImageOptions"></datalist>
+          </div>
+        </div>
+
+        <div class="adm-form-split">
+          <div class="adm-field">
+            <label for="kfShortTitle">Short Display Name</label>
+            <input class="adm-input" id="kfShortTitle" type="text" placeholder="e.g. Century Chef Block" required>
+          </div>
+          <div class="adm-field">
+            <label for="kfTitle">Full Product Title</label>
+            <input class="adm-input" id="kfTitle" type="text" placeholder="e.g. Century 8&quot; Chef Knife &amp; Block Set" required>
+          </div>
+        </div>
+
+        <div class="adm-form-split">
+          <div class="adm-field">
+            <label for="kfCategory">Collection</label>
+            <select class="adm-select" id="kfCategory" required>
+              <option value="century">Chef &amp; Forged (century)</option>
+              <option value="wood">Polywood &amp; Wood (wood)</option>
+              <option value="daily">Everyday Prep (daily)</option>
+              <option value="table">Carving &amp; Table (table)</option>
+            </select>
+          </div>
+          <div class="adm-field">
+            <label for="kfSeries">Series Subtitle</label>
+            <input class="adm-input" id="kfSeries" type="text" placeholder="Century Forged Series" required>
+          </div>
+        </div>
+
+        <div class="adm-form-three">
+          <div class="adm-field">
+            <label for="kfPrice">Price (₹ INR)</label>
+            <input class="adm-input" id="kfPrice" type="number" min="100" step="10" required>
+          </div>
+          <div class="adm-field">
+            <label for="kfBadge">Badge Label</label>
+            <input class="adm-input" id="kfBadge" type="text" placeholder="Bestseller">
+          </div>
+          <div class="adm-field">
+            <label for="kfLength">Blade Length / Spec</label>
+            <input class="adm-input" id="kfLength" type="text" placeholder='8" (20 cm)'>
+          </div>
+        </div>
+
+        <div class="adm-form-split">
+          <div class="adm-field">
+            <label for="kfSteel">Blade Steel</label>
+            <input class="adm-input" id="kfSteel" type="text" placeholder="DIN 1.4110 High-Carbon Steel">
+          </div>
+          <div class="adm-field">
+            <label for="kfHandle">Handle Material</label>
+            <input class="adm-input" id="kfHandle" type="text" placeholder="Cured Brazilian Hardwood">
+          </div>
+        </div>
+
+        <div class="adm-form-split">
+          <div class="adm-field">
+            <label for="kfSizes">Available Sizes (comma separated)</label>
+            <input class="adm-input" id="kfSizes" type="text" placeholder='6" Chef, 8" Chef, 5-Pc Block'>
+          </div>
+          <div class="adm-field">
+            <label for="kfBestUse">Best Culinary Use</label>
+            <input class="adm-input" id="kfBestUse" type="text" placeholder="All-Purpose Chopping &amp; Dicing">
+          </div>
+        </div>
+
+        <div class="adm-field">
+          <label for="kfDesc">Editorial Description</label>
+          <textarea class="adm-textarea" id="kfDesc" rows="2" required></textarea>
+        </div>
+
+        <label class="adm-check-row">
+          <input type="checkbox" id="kfBestSeller">
+          <span>Feature inside Customer Favorites carousel</span>
+        </label>
+
+        <div class="adm-modal-foot">
+          <button class="adm-btn-outline" id="cancelKnifeBtn" type="button">Cancel</button>
+          <button class="adm-btn-primary" type="submit">Save Knife Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="products-data.js?v=23"></script>
+  <script src="admin.js?v=23"></script>
+</body>
+</html>
