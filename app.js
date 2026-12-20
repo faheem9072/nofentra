@@ -6,8 +6,11 @@
     ? p.replace('assets/images/', 'assets/images/cards/')
     : p;
 
-  // Hero Desktop Mouse Tilt Parallax (60fps transform-only)
+  // Hero Desktop 2D Mouse Parallax (60fps transform-only, zero 3D blur) + Auto-clean Glint Mask
   const heroTilt = document.getElementById('heroKnifeTilt');
+  const glintBeam = document.getElementById('heroGlintBeam');
+  glintBeam?.addEventListener('animationend', () => glintBeam.closest('.hero-glint-mask')?.remove(), { once: true });
+
   const finePointer = window.matchMedia('(pointer: fine)').matches;
   if (heroTilt && finePointer && !reducedMotion) {
     let rafId = 0;
@@ -15,7 +18,7 @@
     let ty = 0;
     const applyTilt = () => {
       rafId = 0;
-      heroTilt.style.transform = `translate3d(${(tx * 12).toFixed(2)}px, ${(ty * 8).toFixed(2)}px, 0) rotateY(${(tx * 5).toFixed(2)}deg) rotateX(${(-ty * 4).toFixed(2)}deg)`;
+      heroTilt.style.transform = `translate3d(${(tx * 10).toFixed(1)}px, ${(ty * 6).toFixed(1)}px, 0) rotate(${(tx * 1.4).toFixed(2)}deg)`;
     };
     document.getElementById('hero')?.addEventListener('mousemove', (e) => {
       const r = e.currentTarget.getBoundingClientRect();
@@ -313,6 +316,17 @@
     syncBag();
   });
 
+  document.querySelectorAll('[data-promo-chip]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const code = chip.dataset.promoChip;
+      if (couponInput) couponInput.value = code;
+      const res = window.NofentraCart.applyCoupon(code);
+      if (couponFeedback) couponFeedback.textContent = res.message;
+      document.querySelectorAll('[data-promo-chip]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip && res.ok)));
+      syncBag();
+    });
+  });
+
   function addToCart(id) {
     const p = PRODUCTS.find((x) => x.id === id);
     if (!p) return;
@@ -376,21 +390,35 @@
   document.querySelectorAll('.pay-tab').forEach((b) => b.addEventListener('click', () => {
     selectedPay = b.dataset.pay;
     document.querySelectorAll('.pay-tab').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const upiInp = document.getElementById('coUpiId');
+    if (upiInp) upiInp.hidden = selectedPay !== 'UPI';
   }));
 
-  document.getElementById('openCheckoutBtn')?.addEventListener('click', () => {
+  function openCheckout() {
     const items = window.NofentraCart.get();
     if (!items.length) return;
     closeOverlay(bagDrawer);
     checkoutForm.hidden = false;
     coSuccess.hidden = true;
+    document.getElementById('coStep3')?.classList.remove('is-active');
     const totals = window.NofentraCart.totals();
-    document.getElementById('coSummaryList').innerHTML = items.map((i) => `<div style="display:flex;justify-content:space-between;"><span>${i.title} × ${i.qty}</span><strong>${formatInr((i.price || 0) * (i.qty || 1))}</strong></div>`).join('');
+    document.getElementById('coSummaryList').innerHTML = items.map((i) => `
+      <div style="display:flex;justify-content:space-between;gap:8px;">
+        <span>${i.title} × ${i.qty}${i.engraving ? ` <em style="color:var(--blue);font-style:normal;">("${i.engraving}")</em>` : ''}</span>
+        <strong>${formatInr((i.price || 0) * (i.qty || 1))}</strong>
+      </div>`).join('');
+    const coDiscRow = document.getElementById('coDiscountRow');
+    if (coDiscRow) {
+      coDiscRow.style.display = totals.discount > 0 ? 'flex' : 'none';
+      document.getElementById('coDiscountFee').textContent = `-${formatInr(totals.discount)}`;
+    }
     document.getElementById('coShipFee').textContent = totals.shipping === 0 ? 'Free' : formatInr(totals.shipping);
     document.getElementById('coTotal').textContent = formatInr(totals.total);
     document.getElementById('deliveryEst').textContent = new Date(Date.now() + 4 * 86400000).toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' });
     openOverlay(checkoutModal);
-  });
+  }
+
+  document.getElementById('openCheckoutBtn')?.addEventListener('click', openCheckout);
 
   checkoutForm?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -401,13 +429,16 @@
     const address = `${document.getElementById('coAddress').value.trim()} (${document.getElementById('coPin').value.trim()})`;
     const ref = `NOF-${Math.floor(100000 + Math.random() * 900000)}`;
     const lines = items.map((i, idx) => `${idx + 1}. ${i.title} (${[i.variant, i.size, i.engraving].filter(Boolean).join(', ')}) x${i.qty}`).join('\n');
-    document.getElementById('coReceiptText').textContent = `Order ${ref} for ${name} via ${selectedPay} (${formatInr(totals.total)}). Your Brazilian blades dispatch within 48 hours.`;
+    document.getElementById('coReceiptText').textContent = `Order ${ref} for ${name} via ${selectedPay} (${formatInr(totals.total)}). Your Brazilian blades dispatch within 48 hours in insured archival packaging.`;
     document.getElementById('coWaReceipt').href = `https://wa.me/910000000000?text=${encodeURIComponent(`New Nofentra Order (${ref})\nCustomer: ${name} (${phone})\nShip to: ${address}\nPayment: ${selectedPay}\nTotal: ${formatInr(totals.total)}\n\n${lines}`)}`;
     window.NofentraCart.clear();
     syncBag();
+    document.getElementById('coStep3')?.classList.add('is-active');
     checkoutForm.hidden = true;
     coSuccess.hidden = false;
   });
+
+  document.getElementById('coDoneBtn')?.addEventListener('click', () => closeOverlay(checkoutModal));
 
   document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -444,7 +475,7 @@
     if (e.key === 'Escape') [mobileNavDrawer, bagDrawer, personalizeModal, quickViewModal, craftVideoModal, checkoutModal].forEach(closeOverlay);
   });
 
-  // Lenis Smooth Scroll + GSAP ScrollTrigger Signature Anatomy Experience
+  // Cached-Geometry 60fps Signature Anatomy Showcase (zero scroll layout thrash, zero wheel hijack)
   function initSignatureExperience() {
     const anatomySec = document.getElementById('anatomy');
     const camera = document.getElementById('anatomyCamera');
@@ -454,10 +485,10 @@
     const stepTabs = [...document.querySelectorAll('.anat-tab')];
     const flagship = PRODUCTS.find((p) => p.id === 'knife-century-block') || PRODUCTS[0];
 
-    // Configure Inline Instant-Buy Card inside Anatomy
     let selectedAnatSize = '8" Chef';
     const sizeBtns = [...document.querySelectorAll('.anat-size-pill')];
     const addBtn = document.getElementById('anatAddToCartBtn');
+    const buyNowBtn = document.getElementById('anatBuyNowBtn');
     const engInput = document.getElementById('anatEngravingInput');
     if (engInput && window.NofentraCart?.getSavedEngraving) {
       engInput.value = window.NofentraCart.getSavedEngraving();
@@ -466,8 +497,9 @@
       selectedAnatSize = btn.dataset.anatSize || '8" Chef';
       sizeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     }));
-    addBtn?.addEventListener('click', () => {
-      if (!flagship) return;
+
+    const addAnatomyItem = () => {
+      if (!flagship) return false;
       const eng = engInput ? window.NofentraCart.setSavedEngraving(engInput.value) : '';
       window.NofentraCart.add({
         product: flagship,
@@ -476,7 +508,14 @@
         engraving: eng
       });
       syncBag();
-      openOverlay(bagDrawer);
+      return true;
+    };
+
+    addBtn?.addEventListener('click', () => {
+      if (addAnatomyItem()) openOverlay(bagDrawer);
+    });
+    buyNowBtn?.addEventListener('click', () => {
+      if (addAnatomyItem()) openCheckout();
     });
 
     // Subtle Scroll Reveal for Below-the-Fold Sections
@@ -491,10 +530,11 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08 });
+      }, { threshold: 0.06 });
       reveals.forEach((el) => io.observe(el));
     }
 
+    let lastStep = -1;
     const setAnatomyUI = (progress) => {
       const p = Math.max(0, Math.min(1, progress));
       if (progressFill) progressFill.style.transform = `scaleX(${p.toFixed(4)})`;
@@ -505,166 +545,86 @@
       else if (p >= 0.52) step = 2;
       else if (p >= 0.30) step = 1;
 
-      callouts.forEach((el, idx) => el.classList.toggle('is-active', step < 4 && idx === step));
-      stepTabs.forEach((tab, idx) => tab.setAttribute('aria-selected', String(idx === step)));
-      buyCard?.classList.toggle('is-visible', step === 4);
+      if (step !== lastStep) {
+        lastStep = step;
+        callouts.forEach((el, idx) => el.classList.toggle('is-active', step < 4 && idx === step));
+        stepTabs.forEach((tab, idx) => tab.setAttribute('aria-selected', String(idx === step)));
+        buyCard?.classList.toggle('is-visible', step === 4);
+      }
     };
 
-    if (reducedMotion) {
+    if (reducedMotion || !anatomySec || !camera) {
       setAnatomyUI(1);
       return;
     }
 
-    // Initialize Lenis Smooth Scroll if available
-    let lenis = null;
-    if (window.Lenis) {
-      lenis = new window.Lenis({ duration: 1.1, smoothWheel: true, wheelMultiplier: 0.92 });
-      if (window.gsap && window.ScrollTrigger) {
-        lenis.on('scroll', window.ScrollTrigger.update);
-        window.gsap.ticker.add((t) => lenis.raf(t * 1000));
-        window.gsap.ticker.lagSmoothing(0);
-      } else {
-        const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
-        requestAnimationFrame(raf);
-      }
+    // Cache section bounds cleanly so scroll handler never triggers layout recalculation
+    let secTop = 0;
+    let maxDist = 1;
+    let isMobView = false;
+    const measureBounds = () => {
+      secTop = anatomySec.getBoundingClientRect().top + window.scrollY;
+      maxDist = Math.max(1, anatomySec.offsetHeight - window.innerHeight);
+      isMobView = window.innerWidth <= 640;
+    };
+    measureBounds();
+    window.addEventListener('resize', () => { measureBounds(); scheduleUpdate(); }, { passive: true });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(measureBounds).observe(anatomySec);
     }
 
-    // Tap/click jump navigation across Anatomy stops
+    const deskFrames = [
+      [0.00, 0, 0, 0.9, 0],
+      [0.22, 18, -2, 1.5, 21],
+      [0.44, 28, -14, 1.85, 21],
+      [0.64, -24, 0, 2.05, 21],
+      [0.82, -42, 6, 1.9, 21],
+      [1.00, -14, 0, 0.84, 8]
+    ];
+    const mobFrames = [
+      [0.00, 0, -16, 0.9, 0],
+      [0.22, 12, -18, 1.24, 21],
+      [0.44, 18, -24, 1.38, 21],
+      [0.64, -15, -18, 1.42, 21],
+      [0.82, -24, -16, 1.35, 21],
+      [1.00, 0, -35, 0.72, 10]
+    ];
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    const renderFrame = () => {
+      rafPending = false;
+      const p = Math.max(0, Math.min(1, (window.scrollY - secTop) / maxDist));
+      const frames = isMobView ? mobFrames : deskFrames;
+      let i = 0;
+      while (i < frames.length - 2 && p > frames[i + 1][0]) i++;
+      const f0 = frames[i];
+      const f1 = frames[i + 1];
+      const lt = Math.max(0, Math.min(1, (p - f0[0]) / Math.max(0.0001, f1[0] - f0[0])));
+      const xp = lerp(f0[1], f1[1], lt);
+      const yp = lerp(f0[2], f1[2], lt);
+      const sc = lerp(f0[3], f1[3], lt);
+      const rot = lerp(f0[4], f1[4], lt);
+      camera.style.transform = `translate3d(${xp.toFixed(2)}%, ${yp.toFixed(2)}%, 0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+      setAnatomyUI(p);
+    };
+
+    let rafPending = false;
+    const scheduleUpdate = () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(renderFrame);
+      }
+    };
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    renderFrame();
+
     const stopTargets = [0.20, 0.42, 0.62, 0.80, 0.97];
     stepTabs.forEach((tab) => tab.addEventListener('click', () => {
-      if (!anatomySec) return;
+      measureBounds();
       const idx = Number(tab.dataset.anatStep || 0);
-      const maxDist = Math.max(1, anatomySec.offsetHeight - window.innerHeight);
-      const y = anatomySec.offsetTop + maxDist * (stopTargets[idx] ?? 0);
-      if (lenis) lenis.scrollTo(y, { duration: 0.9 });
-      else window.scrollTo({ top: y, behavior: 'smooth' });
+      window.scrollTo({ top: secTop + maxDist * (stopTargets[idx] ?? 0), behavior: 'smooth' });
     }));
-
-    // Hero Magnetic Subtle Hover
-    if (finePointer) {
-      document.querySelectorAll('.magnetic').forEach((btn) => {
-        btn.addEventListener('mousemove', (e) => {
-          const r = btn.getBoundingClientRect();
-          const dx = (e.clientX - r.left - r.width / 2) * 0.16;
-          const dy = (e.clientY - r.top - r.height / 2) * 0.16;
-          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-        });
-        btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-      });
-    }
-
-    // Scrubbed Camera Keyframes (GSAP ScrollTrigger + MatchMedia)
-    if (anatomySec && camera && window.gsap && window.ScrollTrigger) {
-      const { gsap, ScrollTrigger } = window;
-      gsap.registerPlugin(ScrollTrigger);
-      const mm = gsap.matchMedia();
-
-      mm.add('(min-width: 641px)', () => {
-        const tl = gsap.timeline({
-          defaults: { ease: 'power1.inOut', force3D: true },
-          scrollTrigger: {
-            trigger: anatomySec,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 0.6,
-            onUpdate: (self) => setAnatomyUI(self.progress)
-          }
-        });
-        tl.fromTo(camera, { xPercent: 0, yPercent: 0, scale: 0.9, rotation: 0 }, { xPercent: 18, yPercent: -2, scale: 1.5, rotation: 21, duration: 0.22 })
-          .to(camera, { xPercent: 28, yPercent: -14, scale: 1.85, rotation: 21, duration: 0.22 })
-          .to(camera, { xPercent: -24, yPercent: 0, scale: 2.05, rotation: 21, duration: 0.20 })
-          .to(camera, { xPercent: -42, yPercent: 6, scale: 1.9, rotation: 21, duration: 0.18 })
-          .to(camera, { xPercent: -14, yPercent: 0, scale: 0.84, rotation: 8, duration: 0.18 });
-      });
-
-      mm.add('(max-width: 640px)', () => {
-        const tlMob = gsap.timeline({
-          defaults: { ease: 'power1.inOut', force3D: true },
-          scrollTrigger: {
-            trigger: anatomySec,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 0.45,
-            onUpdate: (self) => setAnatomyUI(self.progress)
-          }
-        });
-        tlMob.fromTo(camera, { xPercent: 0, yPercent: -16, scale: 0.9, rotation: 0 }, { xPercent: 12, yPercent: -18, scale: 1.24, rotation: 21, duration: 0.22 })
-          .to(camera, { xPercent: 18, yPercent: -24, scale: 1.38, rotation: 21, duration: 0.22 })
-          .to(camera, { xPercent: -15, yPercent: -18, scale: 1.42, rotation: 21, duration: 0.20 })
-          .to(camera, { xPercent: -24, yPercent: -16, scale: 1.35, rotation: 21, duration: 0.18 })
-          .to(camera, { xPercent: 0, yPercent: -35, scale: 0.72, rotation: 10, duration: 0.18 });
-      });
-      setAnatomyUI(0);
-      return;
-    }
-
-    // Native Scroll Fallback (identical scrubbed keyframes when CDN scripts are offline)
-    if (anatomySec && camera) {
-      const deskFrames = [
-        [0.00, 0, 0, 0.9, 0],
-        [0.22, 18, -2, 1.5, 21],
-        [0.44, 28, -14, 1.85, 21],
-        [0.64, -24, 0, 2.05, 21],
-        [0.82, -42, 6, 1.9, 21],
-        [1.00, -14, 0, 0.84, 8]
-      ];
-      const mobFrames = [
-        [0.00, 0, -16, 0.9, 0],
-        [0.22, 12, -18, 1.24, 21],
-        [0.44, 18, -24, 1.38, 21],
-        [0.64, -15, -18, 1.42, 21],
-        [0.82, -24, -16, 1.35, 21],
-        [1.00, 0, -35, 0.72, 10]
-      ];
-      const lerp = (a, b, t) => a + (b - a) * t;
-      const onScrollFallback = () => {
-        const rect = anatomySec.getBoundingClientRect();
-        const maxDist = Math.max(1, anatomySec.offsetHeight - window.innerHeight);
-        const p = Math.max(0, Math.min(1, -rect.top / maxDist));
-        const frames = window.innerWidth <= 640 ? mobFrames : deskFrames;
-        let i = 0;
-        while (i < frames.length - 2 && p > frames[i + 1][0]) i++;
-        const f0 = frames[i];
-        const f1 = frames[i + 1];
-        const lt = Math.max(0, Math.min(1, (p - f0[0]) / Math.max(0.0001, f1[0] - f0[0])));
-        const xp = lerp(f0[1], f1[1], lt);
-        const yp = lerp(f0[2], f1[2], lt);
-        const sc = lerp(f0[3], f1[3], lt);
-        const rot = lerp(f0[4], f1[4], lt);
-        camera.style.transform = `translate3d(${xp.toFixed(2)}%, ${yp.toFixed(2)}%, 0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
-        setAnatomyUI(p);
-      };
-      window.addEventListener('scroll', onScrollFallback, { passive: true });
-      window.addEventListener('resize', onScrollFallback, { passive: true });
-      onScrollFallback();
-
-      // Upgrade silently to Lenis + GSAP ScrollTrigger after initial fast paint (never blocks load)
-      const loadScript = (src) => new Promise((res, rej) => {
-        const sc = document.createElement('script');
-        sc.src = src;
-        sc.async = true;
-        sc.onload = res;
-        sc.onerror = rej;
-        document.body.appendChild(sc);
-      });
-      setTimeout(() => {
-        Promise.all([
-          loadScript('https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js'),
-          loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js').then(() =>
-            loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js')
-          )
-        ]).then(() => {
-          if (window.Lenis) {
-            lenis = new window.Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.92 });
-            if (window.gsap && window.ScrollTrigger) {
-              lenis.on('scroll', window.ScrollTrigger.update);
-              window.gsap.ticker.add((t) => lenis.raf(t * 1000));
-              window.gsap.ticker.lagSmoothing(0);
-            }
-          }
-        }).catch(() => {});
-      }, 250);
-    }
   }
 
   initSignatureExperience();

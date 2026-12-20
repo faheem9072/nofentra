@@ -194,17 +194,18 @@
     document.getElementById('pdpUpsellWrap').hidden = true;
   }
 
-  // Add to Cart + Sticky Bar
+  // Add to Cart + Buy Now + Sticky Bar
   const addToCartBtn = document.getElementById('addToCartBtn');
+  const buyNowBtn = document.getElementById('buyNowBtn');
   const stickyAddBtn = document.getElementById('stickyAddBtn');
   const stickyAtcBar = document.getElementById('stickyAtcBar');
 
-  function handleAdd() {
+  function addCurrentPdpItem() {
     if (hasMultipleSizes && !selectedSize) {
       sizeError.textContent = cfg.selectSizePrompt || 'Please select a size';
       sizeError.hidden = false;
       sizeBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
+      return false;
     }
     const eng = pdpEngraving ? window.NofentraCart.setSavedEngraving(pdpEngraving.value) : '';
     window.NofentraCart.add({
@@ -214,21 +215,30 @@
       engraving: eng
     });
     renderCart();
-    openOverlay(cartDrawer);
+    return true;
   }
-  addToCartBtn.addEventListener('click', handleAdd);
-  stickyAddBtn.addEventListener('click', handleAdd);
+  addToCartBtn.addEventListener('click', () => { if (addCurrentPdpItem()) openOverlay(cartDrawer); });
+  stickyAddBtn.addEventListener('click', () => { if (addCurrentPdpItem()) openOverlay(cartDrawer); });
+  buyNowBtn?.addEventListener('click', () => {
+    if (addCurrentPdpItem()) openPdpCheckout();
+  });
 
   window.addEventListener('scroll', () => {
     stickyAtcBar.classList.toggle('is-visible', addToCartBtn.getBoundingClientRect().bottom < 0);
   }, { passive: true });
 
-  // Cart Drawer
+  // Cart Drawer & Express Checkout
   const cartBadge = document.getElementById('cartBadge');
   const cartList = document.getElementById('cartList');
   const cartSubtotal = document.getElementById('cartSubtotal');
+  const cartTotalVal = document.getElementById('cartTotalVal');
+  const pdpDiscRow = document.getElementById('pdpDiscRow');
+  const pdpDiscVal = document.getElementById('pdpDiscVal');
   const checkoutWaBtn = document.getElementById('checkoutWaBtn');
   const pdpShipMsg = document.getElementById('pdpShipMsg');
+  const pdpShipFill = document.getElementById('pdpShipFill');
+  const pdpCouponInput = document.getElementById('pdpCouponInput');
+  const pdpCouponMsg = document.getElementById('pdpCouponMsg');
 
   function renderCart() {
     const items = window.NofentraCart.get();
@@ -236,6 +246,8 @@
     cartBadge.textContent = String(totalCount);
     cartBadge.hidden = totalCount === 0;
     const totals = window.NofentraCart.totals();
+    const pct = Math.min(100, Math.round((totals.subtotal / totals.threshold) * 100));
+    if (pdpShipFill) pdpShipFill.style.width = `${pct}%`;
     pdpShipMsg.textContent = totals.freeRemaining === 0 && totals.subtotal > 0
       ? 'Unlocked: Complimentary insured shipping!'
       : `Add ${formatInr(totals.freeRemaining || totals.threshold)} for complimentary shipping.`;
@@ -243,6 +255,8 @@
     if (!items.length) {
       cartList.innerHTML = '<p style="font-size:13px;color:var(--muted);padding:24px 0;">Your cart is empty.</p>';
       cartSubtotal.textContent = '₹0';
+      if (cartTotalVal) cartTotalVal.textContent = '₹0';
+      if (pdpDiscRow) pdpDiscRow.style.display = 'none';
       checkoutWaBtn.href = 'https://wa.me/910000000000';
       return;
     }
@@ -273,9 +287,84 @@
     }));
 
     cartSubtotal.textContent = formatInr(totals.subtotal);
+    if (pdpDiscRow) {
+      pdpDiscRow.style.display = totals.discount > 0 ? 'flex' : 'none';
+      if (pdpDiscVal) pdpDiscVal.textContent = `-${formatInr(totals.discount)}`;
+    }
+    if (cartTotalVal) cartTotalVal.textContent = formatInr(totals.total);
     const summary = items.map((i, idx) => `${idx + 1}. ${i.title} (${[i.variant, i.size, i.engraving].filter(Boolean).join(', ')}) x${i.qty}`).join('\n');
     checkoutWaBtn.href = `https://wa.me/910000000000?text=${encodeURIComponent(`Hello Nofentra Team, I would like to order:\n${summary}\nTotal: ${formatInr(totals.total)}`)}`;
   }
+
+  document.getElementById('pdpApplyCouponBtn')?.addEventListener('click', () => {
+    const res = window.NofentraCart.applyCoupon(pdpCouponInput?.value);
+    if (pdpCouponMsg) pdpCouponMsg.textContent = res.message;
+    renderCart();
+  });
+
+  document.querySelectorAll('[data-pdp-promo]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const code = chip.dataset.pdpPromo;
+      if (pdpCouponInput) pdpCouponInput.value = code;
+      const res = window.NofentraCart.applyCoupon(code);
+      if (pdpCouponMsg) pdpCouponMsg.textContent = res.message;
+      document.querySelectorAll('[data-pdp-promo]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip && res.ok)));
+      renderCart();
+    });
+  });
+
+  const pdpCheckoutModal = document.getElementById('pdpCheckoutModal');
+  const pdpCheckoutForm = document.getElementById('pdpCheckoutForm');
+  const pdpCoSuccess = document.getElementById('pdpCoSuccess');
+  let pdpPay = 'UPI';
+
+  document.querySelectorAll('[data-pdp-pay]').forEach((b) => b.addEventListener('click', () => {
+    pdpPay = b.dataset.pdpPay;
+    document.querySelectorAll('[data-pdp-pay]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const upi = document.getElementById('pdpCoUpiId');
+    if (upi) upi.hidden = pdpPay !== 'UPI';
+  }));
+
+  function openPdpCheckout() {
+    const items = window.NofentraCart.get();
+    if (!items.length || !pdpCheckoutModal) return;
+    closeOverlay(cartDrawer);
+    pdpCheckoutForm.hidden = false;
+    pdpCoSuccess.hidden = true;
+    document.getElementById('pdpCoStep3')?.classList.remove('is-active');
+    const totals = window.NofentraCart.totals();
+    document.getElementById('pdpCoSummary').innerHTML = items.map((i) => `
+      <div style="display:flex;justify-content:space-between;gap:8px;">
+        <span>${i.title} × ${i.qty}${i.engraving ? ` <em style="color:var(--blue);font-style:normal;">("${i.engraving}")</em>` : ''}</span>
+        <strong>${formatInr((i.price || 0) * (i.qty || 1))}</strong>
+      </div>`).join('');
+    document.getElementById('pdpCoShip').textContent = totals.shipping === 0 ? 'Free' : formatInr(totals.shipping);
+    document.getElementById('pdpCoTotal').textContent = formatInr(totals.total);
+    document.getElementById('pdpDeliveryEst').textContent = new Date(Date.now() + 4 * 86400000).toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' });
+    openOverlay(pdpCheckoutModal);
+  }
+
+  document.getElementById('pdpOpenCheckoutBtn')?.addEventListener('click', openPdpCheckout);
+  document.getElementById('pdpCloseCoBtn')?.addEventListener('click', () => closeOverlay(pdpCheckoutModal));
+  document.getElementById('pdpCoDoneBtn')?.addEventListener('click', () => closeOverlay(pdpCheckoutModal));
+
+  pdpCheckoutForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const items = window.NofentraCart.get();
+    const totals = window.NofentraCart.totals();
+    const name = document.getElementById('pdpCoName').value.trim();
+    const phone = document.getElementById('pdpCoPhone').value.trim();
+    const address = `${document.getElementById('pdpCoAddress').value.trim()} (${document.getElementById('pdpCoPin').value.trim()})`;
+    const ref = `NOF-${Math.floor(100000 + Math.random() * 900000)}`;
+    const lines = items.map((i, idx) => `${idx + 1}. ${i.title} (${[i.variant, i.size, i.engraving].filter(Boolean).join(', ')}) x${i.qty}`).join('\n');
+    document.getElementById('pdpCoReceiptText').textContent = `Order ${ref} for ${name} via ${pdpPay} (${formatInr(totals.total)}). Your Brazilian blades dispatch within 48 hours in insured archival packaging.`;
+    document.getElementById('pdpCoWaReceipt').href = `https://wa.me/910000000000?text=${encodeURIComponent(`New Nofentra Order (${ref})\nCustomer: ${name} (${phone})\nShip to: ${address}\nPayment: ${pdpPay}\nTotal: ${formatInr(totals.total)}\n\n${lines}`)}`;
+    window.NofentraCart.clear();
+    renderCart();
+    document.getElementById('pdpCoStep3')?.classList.add('is-active');
+    pdpCheckoutForm.hidden = true;
+    pdpCoSuccess.hidden = false;
+  });
 
   document.getElementById('guideTitle').textContent = cfg.sizeGuideTitle || 'Size Guide';
   document.getElementById('guideRows').innerHTML = (cfg.sizeGuideRows || [])
@@ -294,8 +383,8 @@
   document.getElementById('closeCartBtn').addEventListener('click', () => closeOverlay(cartDrawer));
   document.getElementById('openGuideBtn').addEventListener('click', () => openOverlay(guideModal));
   document.getElementById('closeGuideBtn').addEventListener('click', () => closeOverlay(guideModal));
-  [menuDrawer, cartDrawer, guideModal].forEach((ov) => ov.addEventListener('click', (e) => { if (e.target === ov) closeOverlay(ov); }));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') [menuDrawer, cartDrawer, guideModal].forEach(closeOverlay); });
+  [menuDrawer, cartDrawer, guideModal, pdpCheckoutModal].forEach((ov) => ov?.addEventListener('click', (e) => { if (e.target === ov) closeOverlay(ov); }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') [menuDrawer, cartDrawer, guideModal, pdpCheckoutModal].forEach(closeOverlay); });
 
   buildGallery(selectedVariant?.image || product.image);
   renderCart();

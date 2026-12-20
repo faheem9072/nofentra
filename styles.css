@@ -158,18 +158,27 @@ button { cursor: pointer; background: none; border: 0; }
   gap: 10px;
 }
 
-.icon-action {
+.icon-action,
+.icon-circle {
   width: 42px;
   height: 42px;
   border-radius: 999px;
   border: 1px solid var(--line);
+  background: var(--grey-card);
   color: var(--navy);
   display: inline-grid;
   place-items: center;
   transition: border-color 0.2s, background 0.2s;
 }
 
-.icon-action:hover {
+.icon-action svg,
+.icon-circle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-action:hover,
+.icon-circle:hover {
   border-color: var(--blue);
   background: var(--blue-soft);
 }
@@ -356,13 +365,11 @@ button { cursor: pointer; background: none; border: 0; }
   width: 100%;
   max-width: 720px;
   margin-top: 20px;
-  perspective: 1100px;
 }
 
 .hero-knife-tilt {
   position: relative;
   will-change: transform;
-  transform-style: preserve-3d;
 }
 
 .hero-knife-frame {
@@ -374,7 +381,6 @@ button { cursor: pointer; background: none; border: 0; }
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 28px 34px rgba(11, 42, 91, 0.16));
 }
 
 .hero-glint-mask {
@@ -418,7 +424,7 @@ button { cursor: pointer; background: none; border: 0; }
 /* ---------- 3. Pinned Scroll: Anatomy of a Nofentra Knife ---------- */
 .anatomy-section {
   position: relative;
-  height: 410vh;
+  height: 230vh;
   background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 48%, #ebf2ff 100%);
   border-bottom: 1px solid var(--line);
 }
@@ -542,7 +548,6 @@ button { cursor: pointer; background: none; border: 0; }
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 28px 36px rgba(11, 42, 91, 0.16));
 }
 
 .anatomy-callouts {
@@ -602,8 +607,7 @@ button { cursor: pointer; background: none; border: 0; }
 }
 
 .callout-card {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
+  background: #ffffff;
   border: 1px solid #d5e2fb;
   border-radius: 16px;
   padding: 16px 18px;
@@ -637,17 +641,16 @@ button { cursor: pointer; background: none; border: 0; }
   right: 28px;
   bottom: 24px;
   z-index: 6;
-  width: min(370px, calc(100% - 40px));
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(12px);
+  width: min(380px, calc(100% - 40px));
+  background: #ffffff;
   border: 1px solid #cfdef9;
   border-radius: 20px;
   padding: 20px;
-  box-shadow: 0 24px 48px rgba(11, 42, 91, 0.15);
+  box-shadow: 0 18px 38px rgba(11, 42, 91, 0.12);
   opacity: 0;
   transform: translate3d(0, 20px, 0);
   pointer-events: none;
-  transition: opacity 0.38s var(--ease), transform 0.38s var(--ease);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
   will-change: transform, opacity;
 }
 
@@ -1508,55 +1511,77 @@ button { cursor: pointer; background: none; border: 0; }
   letter-spacing: 0.04em;
 }
 
-/* ---------- Drawers & Modals ---------- */
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: rgba(11, 42, 91, 0.45);
-  backdrop-filter: blur(5px);
-  display: flex;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s var(--ease);
+/* Skip offscreen layout/paint while scrolling top sections */
+.band-pad,
+.trust-band,
+.matcher-band,
+.story-strip-band,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 480px;
 }
 
-.overlay.is-open { opacity: 1; pointer-events: auto; }
+/* ---------- Drawers & Modals (High-Contrast Fast Purchase Flow) ---------- */
+.overlay,
+.drawer-overlay,
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(11, 42, 91, 0.52);
+  display: flex;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s var(--ease), visibility 0.22s;
+}
+
+.drawer-overlay { justify-content: flex-end; }
+.drawer-overlay#mobileNavDrawer { justify-content: flex-start; }
+.modal-overlay { justify-content: center; align-items: center; padding: 16px; }
+.overlay.is-open,
+.drawer-overlay.is-open,
+.modal-overlay.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
 .overlay--right { justify-content: flex-end; }
 .overlay--left { justify-content: flex-start; }
 .overlay--center { justify-content: center; align-items: center; padding: 16px; }
 
-.sheet {
-  width: min(420px, 100vw);
+.sheet,
+.drawer-panel {
+  width: min(440px, 100vw);
   height: 100%;
   background: #ffffff;
-  padding: 24px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  box-shadow: var(--shadow-md);
+  gap: 12px;
+  box-shadow: -16px 0 40px rgba(11, 42, 91, 0.16);
 }
 
-.modal-card {
-  width: min(820px, 100%);
-  max-height: 90vh;
+.modal-card,
+.modal-box {
+  width: min(860px, 100%);
+  max-height: 92vh;
   overflow-y: auto;
   background: #ffffff;
   border-radius: 22px;
-  padding: 28px;
+  padding: 26px 28px;
   position: relative;
-  box-shadow: var(--shadow-md);
+  border: 1px solid #d5e2fa;
+  box-shadow: 0 24px 60px rgba(11, 42, 91, 0.2);
 }
 
-.sheet-head {
+.sheet-head,
+.modal-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 14px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 
-.sheet-head h3 {
+.sheet-head h3,
+.modal-head h3 {
   font-family: var(--serif);
   font-size: 24px;
   color: var(--navy);
@@ -1567,75 +1592,162 @@ button { cursor: pointer; background: none; border: 0; }
   height: 38px;
   border-radius: 50%;
   border: 1px solid var(--line);
+  background: var(--grey-card);
   color: var(--navy);
   display: grid;
   place-items: center;
   font-size: 20px;
+  transition: background 0.18s, border-color 0.18s;
 }
+.close-circle:hover { background: var(--navy); color: #ffffff; border-color: var(--navy); }
 
-.ship-bar-box {
-  margin-top: 14px;
+.ship-bar-box,
+.ship-bar-wrap {
   padding: 12px 14px;
   border-radius: 12px;
-  background: var(--grey-card);
+  background: #f0f5ff;
+  border: 1px solid #d6e4ff;
   font-size: 12.5px;
   color: var(--navy);
 }
 
-.ship-track {
+.ship-track,
+.ship-bar {
   margin-top: 8px;
-  height: 6px;
+  height: 7px;
   border-radius: 99px;
-  background: #dce3f0;
+  background: #dbe6fb;
   overflow: hidden;
 }
 
-.ship-fill {
+.ship-fill,
+.ship-bar span {
+  display: block;
+  width: 0;
   height: 100%;
-  background: var(--blue);
+  background: linear-gradient(90deg, var(--navy), var(--blue));
   transition: width 0.3s var(--ease);
 }
 
 .bag-list {
   flex: 1;
+  min-height: 120px;
   overflow-y: auto;
-  margin: 14px 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  padding-right: 2px;
 }
 
 .bag-item {
   display: flex;
   gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--grey-card);
+  border: 1px solid var(--line);
   align-items: center;
 }
 
 .bag-item img {
-  width: 62px;
-  height: 62px;
+  width: 64px;
+  height: 64px;
   border-radius: 10px;
   object-fit: cover;
-  background: var(--grey-card);
+  background: #ffffff;
+  flex-shrink: 0;
 }
 
 .qty-pill {
   display: inline-flex;
   align-items: center;
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 999px;
   height: 28px;
 }
 
-.qty-pill button { width: 26px; height: 26px; display: grid; place-items: center; color: var(--navy); }
-.qty-pill span { min-width: 20px; text-align: center; font-size: 12px; font-weight: 600; color: var(--navy); }
+.qty-pill button { width: 26px; height: 26px; display: grid; place-items: center; color: var(--navy); font-weight: 700; }
+.qty-pill span { min-width: 22px; text-align: center; font-size: 12px; font-weight: 700; color: var(--navy); }
 
-.upsell-strip {
-  padding-top: 10px;
-  border-top: 1px dashed var(--line);
+.bag-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: grid;
+  gap: 6px;
 }
+
+.promo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.promo-chip {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #eef4ff;
+  border: 1px solid #c7dafc;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.16s, color 0.16s;
+}
+
+.promo-chip:hover,
+.promo-chip[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.coupon-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.coupon-row input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--grey-card);
+  font-size: 12.5px;
+  color: var(--navy);
+}
+
+.coupon-row button {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--body);
+}
+
+.total-line.grand {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.upsell-strip { padding-top: 10px; border-top: 1px dashed var(--line); }
 
 .upsell-row {
   display: flex;
@@ -1644,16 +1756,39 @@ button { cursor: pointer; background: none; border: 0; }
   padding: 8px 10px;
   border-radius: 10px;
   background: var(--grey-card);
-  margin-top: 6px;
+  border: 1px solid var(--line);
   font-size: 12px;
   color: var(--navy);
 }
 
+/* Checkout Modal Enhancements */
+.co-steps-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f4f7fd;
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.co-step-item { display: flex; align-items: center; gap: 6px; }
+.co-step-item.is-active { color: var(--navy); font-weight: 700; }
+.co-step-dot {
+  width: 20px; height: 20px; border-radius: 50%; background: #dbe5f7; color: var(--navy);
+  display: grid; place-items: center; font-size: 10.5px; font-weight: 700; flex-shrink: 0;
+}
+.co-step-item.is-active .co-step-dot { background: var(--blue); color: #ffffff; }
+
 .checkout-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 24px;
-  margin-top: 18px;
+  gap: 22px;
+  margin-top: 16px;
 }
 
 .field-input {
@@ -1666,6 +1801,7 @@ button { cursor: pointer; background: none; border: 0; }
   color: var(--navy);
   font-size: 13.5px;
 }
+.field-input:focus { border-color: var(--blue); background: #ffffff; outline: none; }
 
 .pay-tabs {
   display: grid;
@@ -1674,19 +1810,56 @@ button { cursor: pointer; background: none; border: 0; }
 }
 
 .pay-tab {
-  min-height: 42px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
+  min-height: 52px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--navy);
   background: #ffffff;
+  display: grid;
+  place-items: center;
+  line-height: 1.25;
+  transition: border-color 0.16s, background 0.16s, color 0.16s;
 }
 
+.pay-tab small { font-size: 10px; font-weight: 500; opacity: 0.78; }
+
 .pay-tab[aria-pressed="true"] {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--navy);
+  border-color: var(--navy);
   color: #ffffff;
+}
+
+.co-promise-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.co-promise-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #edf3ff;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.co-check-circle {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #edf3ff;
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 700;
+  border: 2px solid var(--blue);
 }
 
 /* ---------- Mobile Bottom Bar ---------- */
@@ -1719,7 +1892,7 @@ button { cursor: pointer; background: none; border: 0; }
   .cart-label { display: none; }
   .hero-stage { padding: 26px 0 34px; }
   .hero-showcase { margin-top: 18px; }
-  .anatomy-section { height: 290vh; }
+  .anatomy-section { height: 185vh; }
   .anatomy-sticky { top: 64px; height: calc(100vh - 132px); padding: 10px 0 12px; }
   .anatomy-title { font-size: 23px; }
   .anatomy-steps-nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; padding-bottom: 2px; }
