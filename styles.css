@@ -388,8 +388,8 @@ button { cursor: pointer; background: none; border: 0; }
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  -webkit-mask: url('assets/images/hero-knife-cutout-2x.webp?v=20') no-repeat center / contain;
-  mask: url('assets/images/hero-knife-cutout-2x.webp?v=20') no-repeat center / contain;
+  -webkit-mask: url('assets/images/hero-knife-cutout-2x.webp?v=22') no-repeat center / contain;
+  mask: url('assets/images/hero-knife-cutout-2x.webp?v=22') no-repeat center / contain;
 }
 
 .hero-glint-beam {

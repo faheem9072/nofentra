@@ -3,7 +3,7 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const formatInr = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
   const cardThumb = (p) => (p && p.startsWith('assets/images/') && !p.includes('/cards/'))
-    ? p.replace('assets/images/', 'assets/images/cards/')
+    ? `${p.replace('assets/images/', 'assets/images/cards/')}?v=22`
     : p;
 
   // Hero Desktop 2D Mouse Parallax (60fps transform-only, zero 3D blur) + Auto-clean Glint Mask
@@ -494,18 +494,18 @@
 
     const deskFrames = [
       [0.00, 0, 0, 0.9, 0],
-      [0.22, 18, -2, 1.5, 21],
-      [0.44, 28, -14, 1.85, 21],
-      [0.64, -24, 0, 2.05, 21],
-      [0.82, -42, 6, 1.9, 21],
+      [0.22, -16, 4, 1.5, 22],
+      [0.44, -26, -12, 1.85, 22],
+      [0.64, 22, -2, 2.0, 22],
+      [0.82, 40, -8, 1.9, 22],
       [1.00, -14, 0, 0.84, 8]
     ];
     const mobFrames = [
       [0.00, 0, -16, 0.9, 0],
-      [0.22, 12, -18, 1.24, 21],
-      [0.44, 18, -24, 1.38, 21],
-      [0.64, -15, -18, 1.42, 21],
-      [0.82, -24, -16, 1.35, 21],
+      [0.22, -12, -14, 1.25, 22],
+      [0.44, -18, -22, 1.38, 22],
+      [0.64, 15, -18, 1.42, 22],
+      [0.82, 24, -16, 1.35, 22],
       [1.00, 0, -35, 0.72, 10]
     ];
     const lerp = (a, b, t) => a + (b - a) * t;
