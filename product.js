@@ -75,6 +75,11 @@
     galleryDots.querySelectorAll('.gallery-dot').forEach((d) => {
       d.addEventListener('click', () => goToSlide(Number(d.dataset.slide)));
     });
+    galleryTrack.querySelectorAll('.gallery-slide img').forEach((imgEl) => {
+      imgEl.addEventListener('click', () => {
+        if (Math.abs(lastSwipeDx) < 10) openZoom(imgEl.src, imgEl.alt);
+      });
+    });
     goToSlide(0);
   }
 
@@ -86,9 +91,11 @@
   }
 
   let touchStartX = 0;
-  galleryStage.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  let lastSwipeDx = 0;
+  galleryStage.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; lastSwipeDx = 0; }, { passive: true });
   galleryStage.addEventListener('touchend', (e) => {
     const dx = e.changedTouches[0].clientX - touchStartX;
+    lastSwipeDx = dx;
     if (Math.abs(dx) > 40 && activeGallery.length > 1) goToSlide(dx < 0 ? slideIndex + 1 : slideIndex - 1);
   });
 
@@ -348,14 +355,39 @@
     pdpCoSuccess.hidden = false;
   });
 
-  // Overlays
+  // Overlays + High-Resolution Zoom Lightbox
   const menuDrawer = document.getElementById('menuDrawer');
   const cartDrawer = document.getElementById('cartDrawer');
   const guideModal = document.getElementById('guideModal');
+  const zoomModal = document.getElementById('pdpZoomModal');
+  const zoomStage = document.getElementById('zoomStage');
+  const zoomImg = document.getElementById('zoomImg');
+  const zoomCaption = document.getElementById('zoomCaption');
+  const zoomScaleBtn = document.getElementById('zoomScaleBtn');
 
   function openOverlay(el) { if (el) { el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); } }
   function closeOverlay(el) { if (el) { el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); } }
 
+  function toggleZoomScale(forceState) {
+    if (!zoomStage || !zoomScaleBtn) return;
+    const zoomed = typeof forceState === 'boolean' ? forceState : !zoomStage.classList.contains('is-zoomed');
+    zoomStage.classList.toggle('is-zoomed', zoomed);
+    zoomScaleBtn.setAttribute('aria-pressed', String(zoomed));
+    zoomScaleBtn.textContent = zoomed ? 'Fit View' : 'Zoom 2×';
+  }
+
+  function openZoom(src, alt) {
+    if (!zoomModal || !zoomImg) return;
+    zoomImg.src = src;
+    zoomImg.alt = alt || displayName;
+    if (zoomCaption) zoomCaption.textContent = displayName;
+    toggleZoomScale(false);
+    openOverlay(zoomModal);
+  }
+
+  zoomScaleBtn?.addEventListener('click', () => toggleZoomScale());
+  zoomImg?.addEventListener('click', () => toggleZoomScale());
+  document.getElementById('closeZoomBtn')?.addEventListener('click', () => closeOverlay(zoomModal));
   document.getElementById('menuBtn').addEventListener('click', () => openOverlay(menuDrawer));
   document.getElementById('closeMenuBtn').addEventListener('click', () => closeOverlay(menuDrawer));
   document.getElementById('cartBtn').addEventListener('click', () => openOverlay(cartDrawer));
@@ -363,8 +395,8 @@
   document.getElementById('openGuideBtn').addEventListener('click', () => openOverlay(guideModal));
   document.getElementById('closeGuideBtn').addEventListener('click', () => closeOverlay(guideModal));
   document.getElementById('pdpCloseCoBtn')?.addEventListener('click', () => closeOverlay(pdpCheckoutModal));
-  [menuDrawer, cartDrawer, guideModal, pdpCheckoutModal].forEach((ov) => ov?.addEventListener('click', (e) => { if (e.target === ov) closeOverlay(ov); }));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') [menuDrawer, cartDrawer, guideModal, pdpCheckoutModal].forEach(closeOverlay); });
+  [menuDrawer, cartDrawer, guideModal, pdpCheckoutModal, zoomModal].forEach((ov) => ov?.addEventListener('click', (e) => { if (e.target === ov) closeOverlay(ov); }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') [menuDrawer, cartDrawer, guideModal, pdpCheckoutModal, zoomModal].forEach(closeOverlay); });
 
   buildGallery(selectedVariant?.image || product.image);
   renderCart();

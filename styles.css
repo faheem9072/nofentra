@@ -388,21 +388,21 @@ button { cursor: pointer; background: none; border: 0; }
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  -webkit-mask: url('assets/images/hero-knife-cutout-2x.webp') no-repeat center / contain;
-  mask: url('assets/images/hero-knife-cutout-2x.webp') no-repeat center / contain;
+  -webkit-mask: url('assets/images/hero-knife-cutout-2x.webp?v=20') no-repeat center / contain;
+  mask: url('assets/images/hero-knife-cutout-2x.webp?v=20') no-repeat center / contain;
 }
 
 .hero-glint-beam {
   position: absolute;
   top: -25%;
   left: 0;
-  width: 28%;
+  width: 30%;
   height: 150%;
-  background: linear-gradient(90deg, transparent 0%, rgba(30, 91, 255, 0.16) 32%, rgba(255, 255, 255, 0.78) 50%, rgba(30, 91, 255, 0.16) 68%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.25) 28%, rgba(255, 255, 255, 0.94) 50%, rgba(191, 219, 254, 0.35) 72%, transparent 100%);
   transform: translate3d(-160%, 0, 0) skewX(-24deg);
   opacity: 0;
   will-change: transform, opacity;
-  animation: heroBladeGlint 1.35s 0.45s var(--ease) forwards;
+  animation: heroBladeGlint 1.45s 0.35s var(--ease) forwards;
 }
 
 @keyframes heroBladeGlint {
@@ -1752,7 +1752,7 @@ button { cursor: pointer; background: none; border: 0; }
     letter-spacing: 0.05em;
   }
   .nav { height: 60px; }
-  .brand-logo-img { height: 34px; }
+  .brand-logo-img { height: 38px; }
   .icon-circle { width: 38px; height: 38px; }
   .cart-btn { height: 38px; padding: 0 10px; gap: 6px; }
   .cart-label { display: none; }
