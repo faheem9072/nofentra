@@ -7,103 +7,83 @@
   if (!product) return;
 
   const formatInr = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
-  document.title = `${product.shortTitle || product.title} — Nofentra`;
-  document.getElementById('crumbCurrent').textContent = product.shortTitle || product.title;
+  const displayName = product.shortTitle || product.title;
+  document.title = `${displayName} — ${cfg.brandName || 'Nofentra'}`;
 
-  // Dynamic SEO Schema (no ratings/reviews)
+  const wordmark = document.getElementById('brandWordmark');
+  if (wordmark && cfg.brandName) wordmark.textContent = cfg.brandName;
+
+  // Product JSON-LD (no review/rating schema)
   const schemaEl = document.getElementById('productJsonLd');
   if (schemaEl) {
     schemaEl.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Product',
-      name: product.title,
+      name: displayName,
       image: product.image,
-      description: product.desc,
-      brand: { '@type': 'Brand', name: 'Nofentra' },
+      description: product.desc || product.title,
+      brand: { '@type': 'Brand', name: cfg.brandName || 'Nofentra' },
       offers: { '@type': 'Offer', priceCurrency: 'INR', price: product.price, availability: 'https://schema.org/InStock' }
     });
   }
 
-  let selectedVariant = product.variants && product.variants.length ? product.variants[0] : null;
+  let selectedVariant = Array.isArray(product.variants) && product.variants.length ? product.variants[0] : null;
   const hasMultipleSizes = Array.isArray(product.sizes) && product.sizes.length > 1;
   let selectedSize = Array.isArray(product.sizes) && product.sizes.length === 1 ? product.sizes[0] : null;
   let slideIndex = 0;
   let activeGallery = [];
-  let zoomed = false;
 
   const galleryStage = document.getElementById('galleryStage');
   const galleryTrack = document.getElementById('galleryTrack');
   const galleryDots = document.getElementById('galleryDots');
-  const zoomToggleBtn = document.getElementById('zoomToggleBtn');
   const sizeError = document.getElementById('sizeError');
-  const pdpEngraving = document.getElementById('pdpEngraving');
 
-  if (pdpEngraving) {
-    pdpEngraving.value = window.NofentraCart.getSavedEngraving();
+  // 3 & 4. Short 1-line serif name & single clear price
+  document.getElementById('pdpTitle').textContent = displayName;
+  document.getElementById('pdpPrice').textContent = formatInr(product.price);
+
+  // 8. Editable Config Delivery Note & Subtle Underlined Consultation Link
+  const deliveryEl = document.getElementById('deliveryNote');
+  const consultEl = document.getElementById('consultLink');
+  if (cfg.deliveryNote) deliveryEl.textContent = cfg.deliveryNote;
+  else deliveryEl.hidden = true;
+
+  if (cfg.consultationText) {
+    consultEl.textContent = cfg.consultationText;
+    consultEl.href = `https://wa.me/910000000000?text=${encodeURIComponent(`Hello Nofentra Team, I would like advice on ${displayName}.`)}`;
+  } else {
+    consultEl.hidden = true;
   }
 
-  document.getElementById('pdpSeries').textContent = product.series;
-  document.getElementById('pdpTitle').textContent = product.shortTitle || product.title;
-  document.getElementById('pdpPrice').textContent = formatInr(product.price);
-  document.getElementById('specSteel').textContent = product.steelType || 'DIN High-Carbon Steel';
-  document.getElementById('specLength').textContent = product.bladeLength || product.spec;
-  document.getElementById('specHandle').textContent = product.handleMaterial || 'Riveted';
-  document.getElementById('specWeight').textContent = product.weight || 'Balanced';
-
-  document.getElementById('stickyTitle').textContent = product.shortTitle || product.title;
-  document.getElementById('stickyPrice').textContent = formatInr(product.price);
-  document.getElementById('deliveryNote').textContent = cfg.deliveryNote || '';
-
-  const consultLink = document.getElementById('consultLink');
-  consultLink.textContent = cfg.consultationText || '';
-  consultLink.href = `https://wa.me/910000000000?text=${encodeURIComponent(`Hello Nofentra Team, I need help with ${product.title}.`)}`;
-
+  // 2. Clean Swipeable Gallery (Whole Product, Dots Below, Nothing On Image)
   function buildGallery(primary) {
     const base = Array.isArray(product.gallery) && product.gallery.length ? product.gallery : [product.image];
     const dedup = [];
     if (primary) dedup.push(primary);
     base.forEach((s) => { if (s && !dedup.includes(s)) dedup.push(s); });
-    activeGallery = dedup;
+    activeGallery = dedup.filter(Boolean);
 
     galleryTrack.innerHTML = activeGallery.map((src, i) => `
-      <div class="gallery-slide ${product.studio ? 'is-studio' : ''}">
-        <img src="${src}" alt="${product.shortTitle || product.title} view ${i + 1}" decoding="async">
+      <div class="gallery-slide">
+        <img src="${src}" alt="${displayName} view ${i + 1}" ${i > 0 ? 'loading="lazy"' : ''} decoding="async">
       </div>`).join('');
 
     galleryDots.innerHTML = activeGallery.length > 1
-      ? activeGallery.map((_, i) => `<button class="gallery-dot" type="button" aria-label="View image ${i + 1}" aria-current="${i === 0}" data-slide="${i}"></button>`).join('')
+      ? activeGallery.map((_, i) => `<button class="gallery-dot" type="button" aria-label="Show image ${i + 1}" aria-current="${i === 0}" data-slide="${i}"></button>`).join('')
       : '';
 
-    galleryDots.querySelectorAll('.gallery-dot').forEach((d) => d.addEventListener('click', () => goToSlide(Number(d.dataset.slide))));
+    galleryDots.querySelectorAll('.gallery-dot').forEach((d) => {
+      d.addEventListener('click', () => goToSlide(Number(d.dataset.slide)));
+    });
     goToSlide(0);
   }
 
   function goToSlide(index) {
+    if (!activeGallery.length) return;
     slideIndex = ((index % activeGallery.length) + activeGallery.length) % activeGallery.length;
-    galleryTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+    galleryTrack.style.transform = `translate3d(-${slideIndex * 100}%, 0, 0)`;
     galleryDots.querySelectorAll('.gallery-dot').forEach((d, i) => d.setAttribute('aria-current', String(i === slideIndex)));
-    setZoom(false);
   }
-
-  function setZoom(on) {
-    zoomed = on;
-    zoomToggleBtn.setAttribute('aria-pressed', String(zoomed));
-    zoomToggleBtn.textContent = zoomed ? 'Reset 1×' : '2× HD Zoom';
-    galleryTrack.querySelectorAll('img').forEach((img) => img.style.setProperty('--zscale', zoomed ? '2' : '1'));
-  }
-
-  zoomToggleBtn.addEventListener('click', () => setZoom(!zoomed));
-  galleryStage.addEventListener('pointermove', (e) => {
-    if (!zoomed) return;
-    const r = galleryStage.getBoundingClientRect();
-    galleryTrack.querySelectorAll('img').forEach((img) => {
-      img.style.setProperty('--zx', `${((e.clientX - r.left) / r.width) * 100}%`);
-      img.style.setProperty('--zy', `${((e.clientY - r.top) / r.height) * 100}%`);
-    });
-  });
-
-  document.getElementById('prevSlide').addEventListener('click', () => goToSlide(slideIndex - 1));
-  document.getElementById('nextSlide').addEventListener('click', () => goToSlide(slideIndex + 1));
 
   let touchStartX = 0;
   galleryStage.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
@@ -112,12 +92,12 @@
     if (Math.abs(dx) > 40 && activeGallery.length > 1) goToSlide(dx < 0 ? slideIndex + 1 : slideIndex - 1);
   });
 
-  // Variants & Sizes
+  // 5. Metal / Colour Round Swatches (hide cleanly if missing)
   const variantBlock = document.getElementById('variantBlock');
   const variantLabel = document.getElementById('variantLabel');
   const swatchRow = document.getElementById('swatchRow');
   if (Array.isArray(product.variants) && product.variants.length) {
-    const lbl = product.variantLabel || 'Finish';
+    const lbl = product.variantLabel || 'Metal';
     const syncLbl = () => { variantLabel.innerHTML = `${lbl}: <strong>${selectedVariant.label}</strong>`; };
     syncLbl();
     swatchRow.innerHTML = product.variants.map((v, i) => `
@@ -134,14 +114,15 @@
     variantBlock.hidden = true;
   }
 
+  // 6. Size Pills + Guide Link (hide cleanly if missing)
   const sizeBlock = document.getElementById('sizeBlock');
   const selectedSizeText = document.getElementById('selectedSizeText');
   const sizeRow = document.getElementById('sizeRow');
   if (Array.isArray(product.sizes) && product.sizes.length) {
     selectedSizeText.textContent = selectedSize || 'Select';
-    sizeRow.innerHTML = product.sizes.map((s) => `<button class="size-pill" type="button" aria-pressed="${s === selectedSize}" data-sz="${s}">${s}</button>`).join('');
+    sizeRow.innerHTML = product.sizes.map((s, idx) => `<button class="size-pill" type="button" aria-pressed="${s === selectedSize}" data-sz-idx="${idx}">${s}</button>`).join('');
     sizeRow.querySelectorAll('.size-pill').forEach((btn) => btn.addEventListener('click', () => {
-      selectedSize = btn.dataset.sz;
+      selectedSize = product.sizes[Number(btn.dataset.szIdx)];
       selectedSizeText.textContent = selectedSize;
       sizeError.hidden = true;
       sizeRow.querySelectorAll('.size-pill').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
@@ -150,18 +131,35 @@
     sizeBlock.hidden = true;
   }
 
-  // Box contents & Accordions
-  const boxList = document.getElementById('boxContentsList');
-  if (Array.isArray(product.boxContents) && product.boxContents.length) {
-    boxList.innerHTML = product.boxContents.map((b) => `<li>${b}</li>`).join('');
+  // 9. Accordions (hide cleanly when data is missing; all collapsed by default)
+  const detailsItem = document.getElementById('accDetailsItem');
+  const detailsText = [product.title, product.desc].filter(Boolean).join('. ');
+  const specLines = [
+    product.steelType ? `Steel: ${product.steelType}` : '',
+    product.bladeLength ? `Blade Length: ${product.bladeLength}` : '',
+    product.handleMaterial ? `Handle: ${product.handleMaterial}` : '',
+    product.weight ? `Weight: ${product.weight}` : '',
+    ...(Array.isArray(product.boxContents) ? product.boxContents.map((b) => `Included: ${b}`) : [])
+  ].filter(Boolean);
+
+  if (detailsText || specLines.length) {
+    document.getElementById('accDetailsDesc').textContent = detailsText;
+    document.getElementById('accDetailsSpecs').innerHTML = specLines.map((line) => `<li>${line}</li>`).join('');
   } else {
-    document.getElementById('boxContentsWrap').hidden = true;
+    detailsItem.hidden = true;
   }
 
-  document.getElementById('accDetailsDesc').textContent = `${product.title}. ${product.desc || ''}`.trim();
-  document.getElementById('accWarrantyText').textContent = product.warranty || '';
-  document.getElementById('accShippingText').textContent = cfg.shippingPolicy || '';
-  document.getElementById('accCareText').textContent = product.care || '';
+  const warrantyItem = document.getElementById('accWarrantyItem');
+  if (product.warranty) document.getElementById('accWarrantyText').textContent = product.warranty;
+  else warrantyItem.hidden = true;
+
+  const shippingItem = document.getElementById('accShippingItem');
+  if (cfg.shippingPolicy) document.getElementById('accShippingText').textContent = cfg.shippingPolicy;
+  else shippingItem.hidden = true;
+
+  const careItem = document.getElementById('accCareItem');
+  if (product.care) document.getElementById('accCareText').textContent = product.care;
+  else careItem.hidden = true;
 
   document.querySelectorAll('.acc-trigger').forEach((tr) => tr.addEventListener('click', () => {
     const exp = tr.getAttribute('aria-expanded') === 'true';
@@ -169,65 +167,25 @@
     tr.nextElementSibling.hidden = exp;
   }));
 
-  // Complete the Set Upsells
-  const upsellGrid = document.getElementById('pdpUpsellsGrid');
-  const upsellList = (product.upsells || []).map((uid) => products.find((p) => p.id === uid)).filter(Boolean);
-  if (upsellList.length) {
-    upsellGrid.innerHTML = upsellList.map((u) => `
-      <div class="upsell-card">
-        <img src="${u.image}" alt="${u.shortTitle}">
-        <div style="flex:1;min-width:0;">
-          <a href="product.html?id=${encodeURIComponent(u.id)}" style="font-family:var(--serif);font-size:20px;color:var(--navy);display:block;">${u.shortTitle}</a>
-          <span style="font-size:13px;color:var(--blue);font-weight:700;">${formatInr(u.price)}</span>
-        </div>
-        <button class="add-btn" style="margin-top:0;width:auto;padding:0 16px;min-height:38px;font-size:11px;" type="button" data-up-add="${u.id}">+ Add</button>
-      </div>`).join('');
-    upsellGrid.querySelectorAll('[data-up-add]').forEach((b) => b.addEventListener('click', () => {
-      const up = products.find((x) => x.id === b.dataset.upAdd);
-      if (up) {
-        window.NofentraCart.add({ product: up, variant: up.variants?.[0]?.label || '', size: up.sizes?.[0] || '' });
-        renderCart();
-        openOverlay(cartDrawer);
-      }
-    }));
-  } else {
-    document.getElementById('pdpUpsellWrap').hidden = true;
-  }
-
-  // Add to Cart + Buy Now + Sticky Bar
+  // 7. Solid Black Add to Cart Button + Inline Size Check
   const addToCartBtn = document.getElementById('addToCartBtn');
-  const buyNowBtn = document.getElementById('buyNowBtn');
-  const stickyAddBtn = document.getElementById('stickyAddBtn');
-  const stickyAtcBar = document.getElementById('stickyAtcBar');
-
-  function addCurrentPdpItem() {
+  addToCartBtn.addEventListener('click', () => {
     if (hasMultipleSizes && !selectedSize) {
       sizeError.textContent = cfg.selectSizePrompt || 'Please select a size';
       sizeError.hidden = false;
-      sizeBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return false;
+      return;
     }
-    const eng = pdpEngraving ? window.NofentraCart.setSavedEngraving(pdpEngraving.value) : '';
     window.NofentraCart.add({
       product,
       variant: selectedVariant ? selectedVariant.label : '',
       size: selectedSize || '',
-      engraving: eng
+      engraving: window.NofentraCart.getSavedEngraving ? window.NofentraCart.getSavedEngraving() : ''
     });
     renderCart();
-    return true;
-  }
-  addToCartBtn.addEventListener('click', () => { if (addCurrentPdpItem()) openOverlay(cartDrawer); });
-  stickyAddBtn.addEventListener('click', () => { if (addCurrentPdpItem()) openOverlay(cartDrawer); });
-  buyNowBtn?.addEventListener('click', () => {
-    if (addCurrentPdpItem()) openPdpCheckout();
+    openOverlay(cartDrawer);
   });
 
-  window.addEventListener('scroll', () => {
-    stickyAtcBar.classList.toggle('is-visible', addToCartBtn.getBoundingClientRect().bottom < 0);
-  }, { passive: true });
-
-  // Cart Drawer & Express Checkout
+  // Cart Drawer & Existing Checkout Flow
   const cartBadge = document.getElementById('cartBadge');
   const cartList = document.getElementById('cartList');
   const cartSubtotal = document.getElementById('cartSubtotal');
@@ -235,10 +193,6 @@
   const pdpDiscRow = document.getElementById('pdpDiscRow');
   const pdpDiscVal = document.getElementById('pdpDiscVal');
   const checkoutWaBtn = document.getElementById('checkoutWaBtn');
-  const pdpShipMsg = document.getElementById('pdpShipMsg');
-  const pdpShipFill = document.getElementById('pdpShipFill');
-  const pdpCouponInput = document.getElementById('pdpCouponInput');
-  const pdpCouponMsg = document.getElementById('pdpCouponMsg');
 
   function renderCart() {
     const items = window.NofentraCart.get();
@@ -246,28 +200,23 @@
     cartBadge.textContent = String(totalCount);
     cartBadge.hidden = totalCount === 0;
     const totals = window.NofentraCart.totals();
-    const pct = Math.min(100, Math.round((totals.subtotal / totals.threshold) * 100));
-    if (pdpShipFill) pdpShipFill.style.width = `${pct}%`;
-    pdpShipMsg.textContent = totals.freeRemaining === 0 && totals.subtotal > 0
-      ? 'Unlocked: Complimentary insured shipping!'
-      : `Add ${formatInr(totals.freeRemaining || totals.threshold)} for complimentary shipping.`;
 
     if (!items.length) {
       cartList.innerHTML = '<p style="font-size:13px;color:var(--muted);padding:24px 0;">Your cart is empty.</p>';
       cartSubtotal.textContent = '₹0';
-      if (cartTotalVal) cartTotalVal.textContent = '₹0';
-      if (pdpDiscRow) pdpDiscRow.style.display = 'none';
+      cartTotalVal.textContent = '₹0';
+      pdpDiscRow.style.display = 'none';
       checkoutWaBtn.href = 'https://wa.me/910000000000';
       return;
     }
 
     cartList.innerHTML = items.map((item) => `
       <div class="cart-row">
-        <img src="${item.image}" alt="${item.title}">
+        <img src="${item.image}" alt="${item.title}" loading="lazy">
         <div class="cart-row-info">
           <strong>${item.title}</strong>
-          <span>${[item.variant, item.size, item.engraving ? `Engrave: "${item.engraving}"` : ''].filter(Boolean).join(' • ')}</span>
-          <span style="color:var(--blue);font-weight:700;">${formatInr((item.price || 0) * (item.qty || 1))}</span>
+          <span>${[item.variant, item.size].filter(Boolean).join(' • ')}</span>
+          <span style="color:var(--ink);font-weight:500;">${formatInr((item.price || 0) * (item.qty || 1))}</span>
           <div class="cart-qty">
             <button type="button" data-pqty="${item.key}" data-delta="-1">−</button>
             <span>${item.qty || 1}</span>
@@ -287,32 +236,23 @@
     }));
 
     cartSubtotal.textContent = formatInr(totals.subtotal);
-    if (pdpDiscRow) {
-      pdpDiscRow.style.display = totals.discount > 0 ? 'flex' : 'none';
-      if (pdpDiscVal) pdpDiscVal.textContent = `-${formatInr(totals.discount)}`;
+    if (totals.discount > 0) {
+      pdpDiscRow.style.display = 'flex';
+      pdpDiscVal.textContent = `-${formatInr(totals.discount)}`;
+    } else {
+      pdpDiscRow.style.display = 'none';
     }
-    if (cartTotalVal) cartTotalVal.textContent = formatInr(totals.total);
-    const summary = items.map((i, idx) => `${idx + 1}. ${i.title} (${[i.variant, i.size, i.engraving].filter(Boolean).join(', ')}) x${i.qty}`).join('\n');
+    cartTotalVal.textContent = formatInr(totals.total);
+    const summary = items.map((i, idx) => `${idx + 1}. ${i.title} (${[i.variant, i.size].filter(Boolean).join(', ')}) x${i.qty}`).join('\n');
     checkoutWaBtn.href = `https://wa.me/910000000000?text=${encodeURIComponent(`Hello Nofentra Team, I would like to order:\n${summary}\nTotal: ${formatInr(totals.total)}`)}`;
   }
 
-  document.getElementById('pdpApplyCouponBtn')?.addEventListener('click', () => {
-    const res = window.NofentraCart.applyCoupon(pdpCouponInput?.value);
-    if (pdpCouponMsg) pdpCouponMsg.textContent = res.message;
-    renderCart();
-  });
+  // Size Guide Modal
+  document.getElementById('guideTitle').textContent = cfg.sizeGuideTitle || 'Size Guide';
+  document.getElementById('guideRows').innerHTML = (cfg.sizeGuideRows || [])
+    .map((r) => `<div class="guide-row"><strong>${r.size}</strong><span>${r.ideal}</span></div>`).join('');
 
-  document.querySelectorAll('[data-pdp-promo]').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const code = chip.dataset.pdpPromo;
-      if (pdpCouponInput) pdpCouponInput.value = code;
-      const res = window.NofentraCart.applyCoupon(code);
-      if (pdpCouponMsg) pdpCouponMsg.textContent = res.message;
-      document.querySelectorAll('[data-pdp-promo]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip && res.ok)));
-      renderCart();
-    });
-  });
-
+  // Shared Checkout Modal
   const pdpCheckoutModal = document.getElementById('pdpCheckoutModal');
   const pdpCheckoutForm = document.getElementById('pdpCheckoutForm');
   const pdpCoSuccess = document.getElementById('pdpCoSuccess');
@@ -321,32 +261,24 @@
   document.querySelectorAll('[data-pdp-pay]').forEach((b) => b.addEventListener('click', () => {
     pdpPay = b.dataset.pdpPay;
     document.querySelectorAll('[data-pdp-pay]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    const upi = document.getElementById('pdpCoUpiId');
-    if (upi) upi.hidden = pdpPay !== 'UPI';
   }));
 
-  function openPdpCheckout() {
+  document.getElementById('pdpOpenCheckoutBtn')?.addEventListener('click', () => {
     const items = window.NofentraCart.get();
-    if (!items.length || !pdpCheckoutModal) return;
+    if (!items.length) return;
     closeOverlay(cartDrawer);
     pdpCheckoutForm.hidden = false;
     pdpCoSuccess.hidden = true;
-    document.getElementById('pdpCoStep3')?.classList.remove('is-active');
     const totals = window.NofentraCart.totals();
     document.getElementById('pdpCoSummary').innerHTML = items.map((i) => `
       <div style="display:flex;justify-content:space-between;gap:8px;">
-        <span>${i.title} × ${i.qty}${i.engraving ? ` <em style="color:var(--blue);font-style:normal;">("${i.engraving}")</em>` : ''}</span>
+        <span>${i.title} × ${i.qty}</span>
         <strong>${formatInr((i.price || 0) * (i.qty || 1))}</strong>
       </div>`).join('');
     document.getElementById('pdpCoShip').textContent = totals.shipping === 0 ? 'Free' : formatInr(totals.shipping);
     document.getElementById('pdpCoTotal').textContent = formatInr(totals.total);
-    document.getElementById('pdpDeliveryEst').textContent = new Date(Date.now() + 4 * 86400000).toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' });
     openOverlay(pdpCheckoutModal);
-  }
-
-  document.getElementById('pdpOpenCheckoutBtn')?.addEventListener('click', openPdpCheckout);
-  document.getElementById('pdpCloseCoBtn')?.addEventListener('click', () => closeOverlay(pdpCheckoutModal));
-  document.getElementById('pdpCoDoneBtn')?.addEventListener('click', () => closeOverlay(pdpCheckoutModal));
+  });
 
   pdpCheckoutForm?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -356,26 +288,22 @@
     const phone = document.getElementById('pdpCoPhone').value.trim();
     const address = `${document.getElementById('pdpCoAddress').value.trim()} (${document.getElementById('pdpCoPin').value.trim()})`;
     const ref = `NOF-${Math.floor(100000 + Math.random() * 900000)}`;
-    const lines = items.map((i, idx) => `${idx + 1}. ${i.title} (${[i.variant, i.size, i.engraving].filter(Boolean).join(', ')}) x${i.qty}`).join('\n');
-    document.getElementById('pdpCoReceiptText').textContent = `Order ${ref} for ${name} via ${pdpPay} (${formatInr(totals.total)}). Your Brazilian blades dispatch within 48 hours in insured archival packaging.`;
+    const lines = items.map((i, idx) => `${idx + 1}. ${i.title} (${[i.variant, i.size].filter(Boolean).join(', ')}) x${i.qty}`).join('\n');
+    document.getElementById('pdpCoReceiptText').textContent = `Order ${ref} for ${name} via ${pdpPay} (${formatInr(totals.total)}).`;
     document.getElementById('pdpCoWaReceipt').href = `https://wa.me/910000000000?text=${encodeURIComponent(`New Nofentra Order (${ref})\nCustomer: ${name} (${phone})\nShip to: ${address}\nPayment: ${pdpPay}\nTotal: ${formatInr(totals.total)}\n\n${lines}`)}`;
     window.NofentraCart.clear();
     renderCart();
-    document.getElementById('pdpCoStep3')?.classList.add('is-active');
     pdpCheckoutForm.hidden = true;
     pdpCoSuccess.hidden = false;
   });
 
-  document.getElementById('guideTitle').textContent = cfg.sizeGuideTitle || 'Size Guide';
-  document.getElementById('guideRows').innerHTML = (cfg.sizeGuideRows || [])
-    .map((r) => `<div class="guide-row"><strong>${r.size}</strong><span>${r.ideal}</span></div>`).join('');
-
+  // Overlays
   const menuDrawer = document.getElementById('menuDrawer');
   const cartDrawer = document.getElementById('cartDrawer');
   const guideModal = document.getElementById('guideModal');
 
-  function openOverlay(el) { el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); }
-  function closeOverlay(el) { el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); }
+  function openOverlay(el) { if (el) { el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); } }
+  function closeOverlay(el) { if (el) { el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); } }
 
   document.getElementById('menuBtn').addEventListener('click', () => openOverlay(menuDrawer));
   document.getElementById('closeMenuBtn').addEventListener('click', () => closeOverlay(menuDrawer));
@@ -383,6 +311,7 @@
   document.getElementById('closeCartBtn').addEventListener('click', () => closeOverlay(cartDrawer));
   document.getElementById('openGuideBtn').addEventListener('click', () => openOverlay(guideModal));
   document.getElementById('closeGuideBtn').addEventListener('click', () => closeOverlay(guideModal));
+  document.getElementById('pdpCloseCoBtn')?.addEventListener('click', () => closeOverlay(pdpCheckoutModal));
   [menuDrawer, cartDrawer, guideModal, pdpCheckoutModal].forEach((ov) => ov?.addEventListener('click', (e) => { if (e.target === ov) closeOverlay(ov); }));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') [menuDrawer, cartDrawer, guideModal, pdpCheckoutModal].forEach(closeOverlay); });
 

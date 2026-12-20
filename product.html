@@ -3,79 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Nofentra — Brazilian Forged Knife</title>
-  <meta name="description" content="Brazilian forged chef knife details, specifications, free blade engraving, and care guide.">
-  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=15">
+  <title>Nofentra — Product</title>
+  <meta name="description" content="Precision culinary knives imported from Brazil.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=16">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="product.css?v=15">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap">
+  <link rel="stylesheet" href="product.css?v=16">
   <script id="productJsonLd" type="application/ld+json">{}</script>
 </head>
 <body>
-  <div class="announce-bar">
-    Complimentary Insured Shipping Over ₹2,500 &nbsp;•&nbsp; Free Custom Blade Engraving
-  </div>
-
+  <!-- 1. Slim Header Only (Nothing Above It) -->
   <header class="pdp-header">
     <div class="pdp-header-in">
-      <button class="icon-trigger" id="menuBtn" type="button" aria-label="Open menu">
-        <svg viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      <button class="icon-trigger" id="menuBtn" type="button" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
 
-      <a class="brand-logo-link" href="index.html" aria-label="Nofentra Home">
-        <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=11" alt="nofentra — Premium Kitchenware">
-      </a>
+      <a class="brand-serif" href="index.html" id="brandWordmark">nofentra</a>
 
-      <button class="icon-trigger" id="cartBtn" type="button" aria-label="Open cart">
-        <svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <button class="icon-trigger" id="cartBtn" type="button" aria-label="Open shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="cart-badge" id="cartBadge" hidden>0</span>
       </button>
     </div>
   </header>
 
-  <main class="pdp-main">
-    <div class="pdp-breadcrumb">
-      <a href="index.html">Home</a> <span>/</span>
-      <a href="index.html#catalog">Shop Knives</a> <span>/</span>
-      <span id="crumbCurrent">Cutlery</span>
-    </div>
-
-    <div class="pdp-grid">
-      <!-- Zoomable Rounded Gallery -->
-      <div class="gallery-wrap">
+  <main class="pdp-main fade-in">
+    <div class="pdp-layout">
+      <!-- 2. Clean Swipeable Product Gallery (Whole Product, Soft Light Grey, Nothing On Top) -->
+      <section class="gallery-col" aria-label="Product gallery">
         <div class="gallery-stage" id="galleryStage">
           <div class="gallery-track" id="galleryTrack"></div>
-          <button class="gallery-nav gallery-nav--prev" id="prevSlide" type="button" aria-label="Previous image">‹</button>
-          <button class="gallery-nav gallery-nav--next" id="nextSlide" type="button" aria-label="Next image">›</button>
-          <button class="zoom-toggle-pill" id="zoomToggleBtn" type="button">2× HD Zoom</button>
         </div>
-        <div class="gallery-dots" id="galleryDots" aria-label="Gallery images"></div>
-      </div>
+        <div class="gallery-dots" id="galleryDots" aria-label="Slide indicators"></div>
+      </section>
 
-      <!-- Product Details -->
-      <div class="pdp-info">
-        <p class="pdp-eyebrow" id="pdpSeries"></p>
+      <!-- 3–9. Calm Editorial Product Information -->
+      <section class="info-col" aria-label="Product options and specifications">
+        <!-- 3. Short Elegant Serif Name (1 Line) -->
         <h1 class="pdp-title" id="pdpTitle"></h1>
+
+        <!-- 4. Single Clear Price -->
         <p class="pdp-price" id="pdpPrice"></p>
 
-        <div class="pdp-key-specs">
-          <div><span>Steel</span><strong id="specSteel"></strong></div>
-          <div><span>Blade</span><strong id="specLength"></strong></div>
-          <div><span>Handle</span><strong id="specHandle"></strong></div>
-          <div><span>Weight</span><strong id="specWeight"></strong></div>
+        <!-- 5. Metal / Colour Round Swatches -->
+        <div class="option-group" id="variantBlock">
+          <p class="option-label" id="variantLabel"></p>
+          <div class="swatch-row" id="swatchRow" role="group" aria-label="Select finish"></div>
         </div>
 
-        <!-- Finish / Handle Swatches -->
-        <div class="option-block" id="variantBlock">
-          <div class="option-head">
-            <span class="option-label" id="variantLabel"></span>
-          </div>
-          <div class="swatch-row" id="swatchRow" role="group" aria-label="Select finish or handle"></div>
-        </div>
-
-        <!-- Size Pills -->
-        <div class="option-block" id="sizeBlock">
+        <!-- 6. Size Pills + Underlined Size Guide Link -->
+        <div class="option-group" id="sizeBlock">
           <div class="option-head">
             <span class="option-label">Size: <strong id="selectedSizeText">Select</strong></span>
             <button class="guide-link" id="openGuideBtn" type="button">Size Guide</button>
@@ -83,48 +62,33 @@
           <div class="size-row" id="sizeRow" role="group" aria-label="Select size"></div>
         </div>
 
-        <!-- Free Blade Engraving Option -->
-        <div class="option-block engraving-box">
-          <div class="option-head" style="margin-bottom:6px;">
-            <span class="option-label" style="color:var(--navy);font-weight:600;">Free Blade Personalization (Optional)</span>
-            <span style="font-size:11px;font-weight:700;color:var(--blue);">FREE</span>
-          </div>
-          <input class="engraving-input" id="pdpEngraving" type="text" maxlength="18" placeholder="Add engraved name or initials (max 18 chars)">
-        </div>
-
         <p class="inline-error" id="sizeError" role="status" hidden></p>
 
-        <div class="buy-cta-row">
-          <button class="add-btn" id="addToCartBtn" type="button">Add to Cart</button>
-          <button class="buy-now-btn" id="buyNowBtn" type="button">Buy Now</button>
-        </div>
+        <!-- 7. Single Full-Width Solid Black Add to Cart Button -->
+        <button class="add-btn" id="addToCartBtn" type="button">Add to Cart</button>
 
-        <div class="below-cta">
+        <!-- 8. Editable Config Delivery Note & Consultation Link -->
+        <div class="below-cta" id="belowCta">
           <p class="delivery-note" id="deliveryNote"></p>
           <a class="consult-link" id="consultLink" href="#contact" target="_blank" rel="noopener"></a>
         </div>
 
-        <!-- What's in the Box -->
-        <div class="box-contents" id="boxContentsWrap">
-          <h3>What’s in the Box</h3>
-          <ul id="boxContentsList"></ul>
-        </div>
-
-        <!-- Accordions -->
+        <!-- 9. Simple Accordions (+ icon, collapsed by default) -->
         <div class="accordions" id="accordions">
-          <div class="acc-item">
+          <div class="acc-item" id="accDetailsItem">
             <button class="acc-trigger" type="button" aria-expanded="false">
-              <span>Details &amp; Specifications</span>
+              <span>Details</span>
               <span class="acc-icon" aria-hidden="true">+</span>
             </button>
             <div class="acc-panel" hidden>
               <p id="accDetailsDesc"></p>
+              <ul class="acc-specs" id="accDetailsSpecs"></ul>
             </div>
           </div>
 
-          <div class="acc-item">
+          <div class="acc-item" id="accWarrantyItem">
             <button class="acc-trigger" type="button" aria-expanded="false">
-              <span>Lifetime Warranty &amp; Certificate</span>
+              <span>Certificate / Warranty</span>
               <span class="acc-icon" aria-hidden="true">+</span>
             </button>
             <div class="acc-panel" hidden>
@@ -132,9 +96,9 @@
             </div>
           </div>
 
-          <div class="acc-item">
+          <div class="acc-item" id="accShippingItem">
             <button class="acc-trigger" type="button" aria-expanded="false">
-              <span>Shipping &amp; Easy Returns</span>
+              <span>Shipping &amp; Returns</span>
               <span class="acc-icon" aria-hidden="true">+</span>
             </button>
             <div class="acc-panel" hidden>
@@ -142,9 +106,9 @@
             </div>
           </div>
 
-          <div class="acc-item">
+          <div class="acc-item" id="accCareItem">
             <button class="acc-trigger" type="button" aria-expanded="false">
-              <span>Blade Care Guide</span>
+              <span>Care</span>
               <span class="acc-icon" aria-hidden="true">+</span>
             </button>
             <div class="acc-panel" hidden>
@@ -152,149 +116,104 @@
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
-
-    <!-- Complete the Set Upsells -->
-    <section class="pdp-subsec" id="pdpUpsellWrap">
-      <h2>Complete the Set</h2>
-      <div class="pdp-upsells-grid" id="pdpUpsellsGrid"></div>
-    </section>
   </main>
 
-  <!-- Sticky Add to Cart Bottom Bar -->
-  <div class="sticky-atc-bar" id="stickyAtcBar">
-    <div class="sticky-atc-in">
-      <div>
-        <strong id="stickyTitle"></strong>
-        <span id="stickyPrice"></span>
-      </div>
-      <button class="add-btn" style="margin-top:0;width:auto;padding:0 24px;min-height:42px;" id="stickyAddBtn" type="button">Add to Cart</button>
-    </div>
-  </div>
-
-  <!-- Minimal Menu Drawer -->
+  <!-- Minimal Left Menu Drawer -->
   <div class="overlay overlay--left" id="menuDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="sheet">
       <div>
         <div class="sheet-head">
-          <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=11" alt="Nofentra">
+          <span class="brand-serif" style="font-size:20px;">nofentra</span>
           <button class="sheet-close" id="closeMenuBtn" type="button" aria-label="Close menu">×</button>
         </div>
         <ul class="nav-drawer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="index.html#catalog">Shop All Knives</a></li>
-          <li><a href="index.html#matcher">Compare &amp; Quiz</a></li>
-          <li><a href="index.html#crafted">Brazilian Craft</a></li>
+          <li><a href="index.html#matcher">Knife Finder</a></li>
+          <li><a href="index.html#craft">Brazilian Craft</a></li>
         </ul>
       </div>
-      <p style="font-size:12px;color:var(--muted);">Forged in Brazil. Made for the world.</p>
+      <p class="sheet-foot">Forged in Brazil.</p>
     </div>
   </div>
 
-  <!-- Slide-In Cart Drawer -->
+  <!-- Clean Slide-In Cart Drawer -->
   <div class="overlay overlay--right" id="cartDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping cart">
     <div class="sheet">
-      <div>
-        <div class="sheet-head">
-          <span class="sheet-title">Your Cart</span>
-          <button class="sheet-close" id="closeCartBtn" type="button" aria-label="Close cart">×</button>
-        </div>
-        <div class="pdp-ship-box">
-          <span id="pdpShipMsg" style="font-weight:600;">Add ₹2,500 for complimentary shipping</span>
-          <div class="pdp-ship-track"><span class="pdp-ship-fill" id="pdpShipFill"></span></div>
-        </div>
+      <div class="sheet-head">
+        <span class="sheet-title">Cart</span>
+        <button class="sheet-close" id="closeCartBtn" type="button" aria-label="Close cart">×</button>
       </div>
       <div class="cart-list" id="cartList"></div>
-      <div style="display:grid;gap:8px;border-top:1px solid var(--border);padding-top:12px;">
-        <div class="pdp-promo-chips">
-          <button class="pdp-promo-chip" type="button" data-pdp-promo="BRAZIL10">BRAZIL10 • 10% Off</button>
-          <button class="pdp-promo-chip" type="button" data-pdp-promo="CHEF15">CHEF15 • 15% Off ₹5k+</button>
+      <div class="cart-foot">
+        <div class="cart-row-line">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">₹0</strong>
         </div>
-        <div class="pdp-coupon-row">
-          <input id="pdpCouponInput" type="text" placeholder="Promo code (e.g. BRAZIL10)">
-          <button id="pdpApplyCouponBtn" type="button">Apply</button>
-        </div>
-        <div id="pdpCouponMsg" style="font-size:11.5px;color:var(--blue);"></div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;">
-          <span style="color:var(--muted);">Subtotal</span>
-          <span id="cartSubtotal" style="color:var(--navy);">₹0</span>
-        </div>
-        <div id="pdpDiscRow" style="display:none;justify-content:space-between;font-size:13px;color:var(--blue);">
-          <span>Promo Discount</span>
+        <div class="cart-row-line" id="pdpDiscRow" style="display:none;">
+          <span>Discount</span>
           <strong id="pdpDiscVal">-₹0</strong>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;color:var(--navy);border-top:1px solid var(--border);padding-top:6px;">
+        <div class="cart-row-line cart-row-line--total">
           <span>Total</span>
           <strong id="cartTotalVal">₹0</strong>
         </div>
-        <button class="buy-now-btn" style="min-height:46px;" id="pdpOpenCheckoutBtn" type="button">Proceed to Checkout</button>
-        <a style="text-align:center;font-size:12px;color:var(--blue);text-decoration:underline;" id="checkoutWaBtn" href="https://wa.me/910000000000" target="_blank" rel="noopener">Or Order via WhatsApp</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Express Checkout Modal -->
-  <div class="overlay overlay--center" id="pdpCheckoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pdpCoTitle">
-    <div class="co-modal-box">
-      <div class="sheet-head">
-        <span class="sheet-title" id="pdpCoTitle">Express Guest Checkout</span>
-        <button class="sheet-close" id="pdpCloseCoBtn" type="button" aria-label="Close checkout">×</button>
-      </div>
-      <div class="co-steps-bar">
-        <div class="co-step-item is-active"><span class="co-step-dot">1</span><span>Shipping</span></div>
-        <div class="co-step-item is-active"><span class="co-step-dot">2</span><span>Payment</span></div>
-        <div class="co-step-item" id="pdpCoStep3"><span class="co-step-dot">3</span><span>Confirmed</span></div>
-      </div>
-      <form id="pdpCheckoutForm" class="checkout-grid">
-        <div style="display:grid;gap:10px;">
-          <input class="field-input" id="pdpCoName" type="text" placeholder="Full Name" required>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <input class="field-input" id="pdpCoPhone" type="tel" placeholder="Mobile / WhatsApp (+91)" required>
-            <input class="field-input" id="pdpCoPin" type="text" placeholder="PIN Code" required>
-          </div>
-          <input class="field-input" id="pdpCoAddress" type="text" placeholder="House / Flat, Street Address, City &amp; State" required>
-          <div class="pay-tabs" role="group" aria-label="Payment method">
-            <button class="pay-tab" type="button" aria-pressed="true" data-pdp-pay="UPI"><span>UPI</span><small>GPay / PhonePe</small></button>
-            <button class="pay-tab" type="button" aria-pressed="false" data-pdp-pay="Card"><span>Card</span><small>Visa / RuPay</small></button>
-            <button class="pay-tab" type="button" aria-pressed="false" data-pdp-pay="COD"><span>COD</span><small>Pay at Door</small></button>
-          </div>
-          <input class="field-input" id="pdpCoUpiId" type="text" placeholder="UPI ID (optional, e.g. name@okicici)">
-          <p style="font-size:11.5px;color:var(--muted);">Est. Delivery: <strong id="pdpDeliveryEst" style="color:var(--navy);"></strong> • Blade Sheath Included • Lifetime Warranty</p>
-        </div>
-        <div style="background:var(--surface);padding:16px;border-radius:14px;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
-          <div id="pdpCoSummary" style="display:grid;gap:6px;font-size:12.5px;max-height:170px;overflow-y:auto;"></div>
-          <div style="border-top:1px solid var(--border);padding-top:10px;display:grid;gap:5px;font-size:13px;">
-            <div style="display:flex;justify-content:space-between;"><span>Shipping</span><span id="pdpCoShip">Free</span></div>
-            <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;color:var(--navy);"><span>Payable Total</span><span id="pdpCoTotal">₹0</span></div>
-            <button class="add-btn" style="margin-top:6px;min-height:46px;" type="submit">Complete Order</button>
-          </div>
-        </div>
-      </form>
-      <div id="pdpCoSuccess" hidden style="padding:26px 10px;text-align:center;">
-        <div class="co-check-circle">✓</div>
-        <h3 style="font-family:var(--serif);font-size:28px;color:var(--navy);">Order Confirmed!</h3>
-        <p id="pdpCoReceiptText" style="margin:10px auto 18px;max-width:440px;font-size:13.5px;"></p>
-        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-          <a class="buy-now-btn" style="width:auto;padding:0 22px;display:inline-grid;place-items:center;" id="pdpCoWaReceipt" href="https://wa.me/910000000000" target="_blank" rel="noopener">Confirm via WhatsApp</a>
-          <button class="add-btn" style="width:auto;padding:0 22px;margin:0;background:var(--surface);color:var(--navy);border:1px solid var(--border);" id="pdpCoDoneBtn" type="button">Continue Shopping</button>
-        </div>
+        <button class="add-btn" style="margin-top:8px;" id="pdpOpenCheckoutBtn" type="button">Checkout</button>
+        <a class="consult-link" style="text-align:center;margin-top:8px;display:block;" id="checkoutWaBtn" href="https://wa.me/910000000000" target="_blank" rel="noopener">Order via WhatsApp</a>
       </div>
     </div>
   </div>
 
   <!-- Size Guide Modal -->
   <div class="overlay overlay--center" id="guideModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
-    <div class="guide-modal">
+    <div class="simple-modal">
       <div class="sheet-head">
-        <span class="sheet-title" id="guideTitle">Blade Size Guide</span>
+        <span class="sheet-title" id="guideTitle">Size Guide</span>
         <button class="sheet-close" id="closeGuideBtn" type="button" aria-label="Close size guide">×</button>
       </div>
       <div class="guide-rows" id="guideRows"></div>
     </div>
   </div>
 
-  <script src="products-data.js?v=15"></script>
-  <script src="product.js?v=15"></script>
+  <!-- Shared Guest Checkout Modal (keeps existing checkout working from cart drawer) -->
+  <div class="overlay overlay--center" id="pdpCheckoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pdpCoTitle">
+    <div class="simple-modal simple-modal--wide">
+      <div class="sheet-head">
+        <span class="sheet-title" id="pdpCoTitle">Checkout</span>
+        <button class="sheet-close" id="pdpCloseCoBtn" type="button" aria-label="Close checkout">×</button>
+      </div>
+      <form id="pdpCheckoutForm" class="co-form">
+        <div class="co-fields">
+          <input class="field-input" id="pdpCoName" type="text" placeholder="Full Name" required>
+          <div class="co-split">
+            <input class="field-input" id="pdpCoPhone" type="tel" placeholder="Mobile / WhatsApp" required>
+            <input class="field-input" id="pdpCoPin" type="text" placeholder="PIN Code" required>
+          </div>
+          <input class="field-input" id="pdpCoAddress" type="text" placeholder="Street Address, City &amp; State" required>
+          <div class="pay-tabs" role="group" aria-label="Payment method">
+            <button class="pay-tab" type="button" aria-pressed="true" data-pdp-pay="UPI">UPI</button>
+            <button class="pay-tab" type="button" aria-pressed="false" data-pdp-pay="Card">Card</button>
+            <button class="pay-tab" type="button" aria-pressed="false" data-pdp-pay="COD">COD</button>
+          </div>
+        </div>
+        <div class="co-summary">
+          <div id="pdpCoSummary" class="co-summary-list"></div>
+          <div class="cart-row-line"><span>Shipping</span><span id="pdpCoShip">Free</span></div>
+          <div class="cart-row-line cart-row-line--total"><span>Total</span><strong id="pdpCoTotal">₹0</strong></div>
+          <button class="add-btn" style="margin-top:8px;" type="submit">Complete Order</button>
+        </div>
+      </form>
+      <div id="pdpCoSuccess" hidden class="co-success">
+        <h3 class="sheet-title" style="font-size:24px;">Order Confirmed</h3>
+        <p id="pdpCoReceiptText" style="margin:12px 0 18px;font-size:14px;color:var(--muted);"></p>
+        <a class="add-btn" style="display:inline-grid;place-items:center;padding:0 24px;width:auto;" id="pdpCoWaReceipt" href="https://wa.me/910000000000" target="_blank" rel="noopener">Confirm via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="products-data.js?v=16"></script>
+  <script src="product.js?v=16"></script>
 </body>
 </html>
