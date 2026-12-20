@@ -63,55 +63,6 @@ button { cursor: pointer; background: none; border: 0; }
   padding: 0 32px;
 }
 
-/* ---------- Premium Loading Screen ---------- */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: #ffffff;
-  display: grid;
-  place-items: center;
-  transition: opacity 0.45s var(--ease), visibility 0.45s;
-}
-
-.preloader.is-done {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.preloader-inner {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-}
-
-.preloader-inner img {
-  height: 50px;
-  width: auto;
-}
-
-.preloader-bar {
-  width: 140px;
-  height: 2px;
-  background: var(--line);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.preloader-bar span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--navy), var(--blue));
-  animation: sweepBlue 0.65s var(--ease) forwards;
-}
-
-@keyframes sweepBlue {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(0); }
-}
-
 /* ---------- 1. Announcement Bar & Header ---------- */
 .top-shell {
   position: sticky;
@@ -1831,7 +1782,7 @@ button { cursor: pointer; background: none; border: 0; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .preloader, .hero-glint-mask, .hero-glint-beam { display: none !important; }
+  .hero-glint-mask, .hero-glint-beam { display: none !important; }
   .anatomy-section { height: auto !important; padding: 48px 0; }
   .anatomy-sticky { position: static; height: auto; }
   .anatomy-buy-card { position: static; opacity: 1 !important; transform: none !important; pointer-events: auto !important; margin: 18px auto 0; }

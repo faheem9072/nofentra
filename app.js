@@ -2,15 +2,9 @@
   const PRODUCTS = window.PRODUCTS || [];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const formatInr = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
-
-  // Preloader
-  const preloader = document.getElementById('preloader');
-  const hidePre = () => preloader && preloader.classList.add('is-done');
-  if (reducedMotion) hidePre();
-  else {
-    window.addEventListener('load', () => setTimeout(hidePre, 350));
-    setTimeout(hidePre, 1000);
-  }
+  const cardThumb = (p) => (p && p.startsWith('assets/images/') && !p.includes('/cards/'))
+    ? p.replace('assets/images/', 'assets/images/cards/')
+    : p;
 
   // Hero Desktop Mouse Tilt Parallax (60fps transform-only)
   const heroTilt = document.getElementById('heroKnifeTilt');
@@ -36,9 +30,11 @@
     }, { passive: true });
   }
 
-  // Card Renderer (supports secondary hover image swap + zero star ratings)
+  // Card Renderer (lightweight lazy thumbs + on-hover secondary image prefetch + zero star ratings)
   function buildProductCard(p) {
     const secondImg = (Array.isArray(p.gallery) && p.gallery[1]) ? p.gallery[1] : p.image;
+    const primarySrc = cardThumb(p.image);
+    const secondarySrc = cardThumb(secondImg);
     const card = document.createElement('article');
     card.className = 'product-card';
     card.innerHTML = `
@@ -46,8 +42,8 @@
         <span class="badge-blue">${p.badge}</span>
         <button class="qv-trigger" type="button" data-qv="${p.id}">Quick View</button>
         <a href="product.html?id=${encodeURIComponent(p.id)}" aria-label="View ${p.shortTitle || p.title}">
-          <img class="img-primary" src="${p.image}" alt="${p.shortTitle || p.title}" decoding="async">
-          ${secondImg !== p.image ? `<img class="img-secondary" src="${secondImg}" alt="${p.shortTitle || p.title} alternate view" decoding="async">` : ''}
+          <img class="img-primary" src="${primarySrc}" alt="${p.shortTitle || p.title}" loading="lazy" decoding="async">
+          ${secondImg !== p.image ? `<img class="img-secondary" data-hover-src="${secondarySrc}" alt="${p.shortTitle || p.title} alternate view" decoding="async">` : ''}
         </a>
       </div>
       <div class="product-body">
@@ -60,6 +56,16 @@
         </div>
       </div>
     `;
+    const secEl = card.querySelector('.img-secondary');
+    if (secEl) {
+      const loadHover = () => {
+        if (!secEl.getAttribute('src') && secEl.dataset.hoverSrc) {
+          secEl.setAttribute('src', secEl.dataset.hoverSrc);
+        }
+      };
+      card.addEventListener('pointerenter', loadHover, { once: true });
+      card.addEventListener('focusin', loadHover, { once: true });
+    }
     card.querySelector('[data-add]').addEventListener('click', () => addToCart(p.id));
     card.querySelector('[data-qv]').addEventListener('click', () => openQuickView(p.id));
     return card;
@@ -134,7 +140,7 @@
 
     if (!match) return;
     quizMatchBox.innerHTML = `
-      <img src="${match.image}" alt="${match.shortTitle}">
+      <img src="${cardThumb(match.image)}" alt="${match.shortTitle}" loading="lazy" decoding="async">
       <div style="flex:1;min-width:0;">
         <span style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);">Recommended For You</span>
         <strong style="display:block;font-family:var(--serif);font-size:20px;color:var(--navy);">${match.shortTitle}</strong>
@@ -253,7 +259,7 @@
     } else {
       bagItems.innerHTML = items.map((item) => `
         <div class="bag-item">
-          <img src="${item.image}" alt="${item.title}">
+          <img src="${cardThumb(item.image)}" alt="${item.title}" loading="lazy" decoding="async">
           <div style="flex:1;min-width:0;">
             <strong style="display:block;font-size:13.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</strong>
             <span style="font-size:11.5px;color:var(--muted);display:block;">${[item.variant, item.size, item.engraving ? `Engrave: "${item.engraving}"` : ''].filter(Boolean).join(' • ')}</span>
@@ -631,6 +637,33 @@
       window.addEventListener('scroll', onScrollFallback, { passive: true });
       window.addEventListener('resize', onScrollFallback, { passive: true });
       onScrollFallback();
+
+      // Upgrade silently to Lenis + GSAP ScrollTrigger after initial fast paint (never blocks load)
+      const loadScript = (src) => new Promise((res, rej) => {
+        const sc = document.createElement('script');
+        sc.src = src;
+        sc.async = true;
+        sc.onload = res;
+        sc.onerror = rej;
+        document.body.appendChild(sc);
+      });
+      setTimeout(() => {
+        Promise.all([
+          loadScript('https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js'),
+          loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js').then(() =>
+            loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js')
+          )
+        ]).then(() => {
+          if (window.Lenis) {
+            lenis = new window.Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.92 });
+            if (window.gsap && window.ScrollTrigger) {
+              lenis.on('scroll', window.ScrollTrigger.update);
+              window.gsap.ticker.add((t) => lenis.raf(t * 1000));
+              window.gsap.ticker.lagSmoothing(0);
+            }
+          }
+        }).catch(() => {});
+      }, 250);
     }
   }
 
