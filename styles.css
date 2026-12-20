@@ -1067,147 +1067,6 @@ button { cursor: pointer; background: none; border: 0; }
   color: var(--muted);
 }
 
-/* ---------- 6. What Knife is Best For You? (Compare + Quiz) ---------- */
-.matcher-band {
-  background: #f6f9ff;
-  padding: 76px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.matcher-grid {
-  margin-top: 36px;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 28px;
-  align-items: start;
-}
-
-.matcher-grid > * {
-  min-width: 0;
-}
-
-.compare-card,
-.quiz-card {
-  background: var(--grey-card);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 28px;
-}
-
-.compare-card h3,
-.quiz-card h3 {
-  font-family: var(--serif);
-  font-size: 26px;
-  color: var(--navy);
-  margin-bottom: 6px;
-}
-
-.compare-selectors {
-  margin-top: 16px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.cmp-select {
-  width: 100%;
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: #ffffff;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--navy);
-}
-
-.compare-table-wrap {
-  margin-top: 18px;
-  overflow-x: auto;
-  background: #ffffff;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-}
-
-.compare-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12.5px;
-}
-
-.compare-table th,
-.compare-table td {
-  padding: 11px 12px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
-
-.compare-table th {
-  width: 96px;
-  color: var(--navy);
-  font-weight: 700;
-  background: var(--grey-soft);
-}
-
-.quiz-step {
-  margin-top: 16px;
-}
-
-.quiz-step label {
-  display: block;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--navy);
-  margin-bottom: 8px;
-}
-
-.quiz-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.quiz-pills button {
-  min-height: 36px;
-  padding: 0 13px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #ffffff;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--body);
-}
-
-.quiz-pills button[aria-pressed="true"] {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.quiz-match-box {
-  margin-top: 20px;
-  padding: 16px;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1.5px solid var(--blue);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.quiz-match-box img {
-  width: 78px;
-  height: 78px;
-  border-radius: 12px;
-  object-fit: cover;
-  background: var(--grey-card);
-  flex-shrink: 0;
-}
-
 /* ---------- Collection Catalog Explorer (#catalog) ---------- */
 .catalog-tools {
   margin-top: 28px;
@@ -1514,7 +1373,6 @@ button { cursor: pointer; background: none; border: 0; }
 /* Skip offscreen layout/paint while scrolling top sections */
 .band-pad,
 .trust-band,
-.matcher-band,
 .story-strip-band,
 .site-footer {
   content-visibility: auto;
@@ -1877,7 +1735,6 @@ button { cursor: pointer; background: none; border: 0; }
   .nav-links { display: none; }
   .mobile-menu-btn { display: inline-flex; }
   .story-strip,
-  .matcher-grid,
   .checkout-grid { grid-template-columns: 1fr; }
   .story-strip::before { display: none; }
   .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1885,64 +1742,319 @@ button { cursor: pointer; background: none; border: 0; }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
-  body { padding-bottom: 68px; }
-  .announce-bar { font-size: 10.5px; padding: 6px 10px; line-height: 1.35; }
-  .nav { height: 64px; }
-  .brand-logo-img { height: 36px; }
+  body { padding-bottom: 66px; }
+
+  /* Crisp Mobile Header */
+  .announce-bar {
+    font-size: 10.5px;
+    padding: 6px 12px;
+    line-height: 1.35;
+    letter-spacing: 0.05em;
+  }
+  .nav { height: 60px; }
+  .brand-logo-img { height: 34px; }
+  .icon-circle { width: 38px; height: 38px; }
+  .cart-btn { height: 38px; padding: 0 10px; gap: 6px; }
   .cart-label { display: none; }
-  .hero-stage { padding: 26px 0 34px; }
+
+  /* Mobile Hero */
+  .hero-stage { padding: 24px 0 30px; }
+  .hero-stage::before {
+    width: 340px; height: 340px; top: 58%;
+    background: radial-gradient(circle, rgba(30, 91, 255, 0.1) 0%, transparent 66%);
+  }
+  .eyebrow { font-size: 10px; letter-spacing: 0.15em; }
+  .hero-headline {
+    margin-top: 8px;
+    font-size: clamp(32px, 9.2vw, 40px);
+    line-height: 1.06;
+  }
+  .hero-lead {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 330px;
+  }
+  .hero-actions {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    max-width: 360px;
+  }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-outline {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
   .hero-showcase { margin-top: 18px; }
+  .hero-knife-frame { width: min(360px, 95vw); }
+  .hero-floor-shadow { width: 80%; height: 22px; margin-top: -10px; }
+
+  /* Pinned Mobile Anatomy Showcase */
   .anatomy-section { height: 185vh; }
-  .anatomy-sticky { top: 64px; height: calc(100vh - 132px); padding: 10px 0 12px; }
-  .anatomy-title { font-size: 23px; }
-  .anatomy-steps-nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; padding-bottom: 2px; }
-  .anatomy-steps-nav::-webkit-scrollbar { display: none; }
-  .anat-tab { height: 30px; padding: 0 10px; font-size: 11px; white-space: nowrap; flex-shrink: 0; }
-  .anatomy-canvas { min-height: 260px; margin-bottom: 46px; }
-  .anatomy-camera { width: 90%; }
+  .anatomy-sticky {
+    top: 60px;
+    height: calc(100vh - 122px);
+    padding: 10px 0 8px;
+  }
+  .anatomy-inner { gap: 10px; }
+  .anatomy-top-row { gap: 8px; }
+  .anatomy-title { font-size: 22px; line-height: 1.12; }
+  .anatomy-steps-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .anat-tab {
+    height: 32px;
+    padding: 0 4px;
+    font-size: 11px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .anat-tab span { display: none; }
+  .anatomy-canvas {
+    min-height: 290px;
+    margin-bottom: 0;
+    border-radius: 18px;
+  }
+  .anatomy-camera { width: 88%; }
   .anat-callout,
   .anat-callout[data-callout="1"],
   .anat-callout[data-callout="2"],
   .anat-callout[data-callout="3"] {
-    left: 12px; right: 12px; top: auto; bottom: 12px;
-    max-width: none; flex-direction: column; align-items: flex-start; gap: 6px;
+    left: 10px; right: 10px; top: auto; bottom: 10px;
+    max-width: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
   }
-  .callout-line { width: 32px; }
-  .callout-card { width: 100%; padding: 12px 14px; }
+  .callout-line { width: 28px; }
+  .callout-card {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+  .callout-num { font-size: 9.5px; margin-bottom: 2px; }
   .callout-card h3 { font-size: 17px; }
-  .callout-card p { font-size: 12px; }
-  .anatomy-buy-card { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 14px; }
-  .anat-buy-head h3 { font-size: 20px; }
-  .band-pad, .matcher-band, .story-strip-band { padding: 48px 0; }
-  .collections-grid,
-  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .trust-grid, .footer-grid, .compare-selectors { grid-template-columns: 1fr; }
-  .fav-track .product-card { flex: 0 0 76%; min-width: 220px; }
-  .story-strip { padding: 22px 16px; gap: 22px; }
-  .compare-card, .quiz-card { padding: 18px; }
-  .personalize-float { bottom: 76px; left: 12px; height: 38px; padding: 0 12px; font-size: 11px; }
-  .wa-float { bottom: 76px; right: 12px; width: 44px; height: 44px; }
-  .product-body { padding: 12px; }
-  .product-title { font-size: 16px; }
-  .product-foot { flex-direction: column; align-items: stretch; }
-  .atc-pill { width: 100%; }
+  .callout-card p { font-size: 12px; line-height: 1.4; }
+  .anatomy-buy-card {
+    left: 10px; right: 10px; bottom: 10px;
+    width: auto;
+    padding: 13px 14px;
+    border-radius: 16px;
+  }
+  .anat-buy-head h3 { font-size: 19px; }
+  .anat-buy-head strong { font-size: 16px; }
+  .anat-buy-meta { font-size: 11px; }
+  .anat-size-row { margin-top: 9px; gap: 5px; }
+  .anat-size-pill { height: 32px; font-size: 11px; }
+  .anat-eng-input { height: 36px; margin-top: 8px; font-size: 12px; border-radius: 10px; }
+  .anat-buy-actions { margin-top: 10px; gap: 8px; }
+  .anat-buy-actions .btn-primary,
+  .anat-buy-actions .btn-accent { height: 40px; font-size: 12px; padding: 0 10px; }
+
+  /* Section Spacing & Typography */
+  .band-pad, .story-strip-band { padding: 42px 0; }
+  .section-head { gap: 8px; }
+  .section-heading { font-size: 27px; margin-top: 4px; }
+  .section-sub { font-size: 13.5px; line-height: 1.5; }
+
+  /* 2x2 Collections Grid with Stacked Title + Link */
+  .collections-grid {
+    margin-top: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .col-card { border-radius: 14px; }
+  .col-thumb { aspect-ratio: 4 / 3; }
+  .col-meta {
+    padding: 11px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .col-meta strong { font-size: 15.5px; line-height: 1.2; }
+  .col-meta span { font-size: 11.5px; }
+
+  /* Customer Favorites Swipe Carousel */
+  .carousel-arrows { gap: 6px; }
+  .arrow-btn { width: 36px; height: 36px; font-size: 15px; }
+  .fav-track { margin-top: 20px; gap: 12px; }
+  .fav-track .product-card { flex: 0 0 74%; min-width: 225px; }
+
+  /* 2x2 Compact Trust Grid */
+  .trust-band { padding: 26px 0; }
+  .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .trust-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 13px 12px;
+    border-radius: 14px;
+  }
+  .trust-icon { width: 34px; height: 34px; }
+  .trust-icon svg { width: 17px; height: 17px; }
+  .trust-item strong { font-size: 12.5px; line-height: 1.2; }
+  .trust-item span { font-size: 11px; line-height: 1.35; }
+
+  /* Catalog Filter Toolbar & 2-Column Product Cards */
+  .shop-filters-right {
+    width: 100%;
+    margin-top: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .shop-input {
+    grid-column: 1 / -1;
+    min-width: 0;
+    width: 100%;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+  .shop-select {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    padding: 0 8px;
+    border-radius: 10px;
+    font-size: 11.5px;
+  }
+  .catalog-tools {
+    margin-top: 16px;
+    padding-bottom: 14px;
+  }
+  .filter-pills {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+  .filter-pill {
+    flex-shrink: 0;
+    height: 34px;
+    padding: 0 13px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .catalog-grid {
+    margin-top: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .product-card { border-radius: 14px; }
+  .product-media { aspect-ratio: 1 / 1; }
+  .badge-blue { top: 8px; left: 8px; padding: 4px 8px; font-size: 9.5px; }
+  .quick-pill { top: 8px; right: 8px; height: 26px; padding: 0 9px; font-size: 10.5px; }
+  .product-body { padding: 11px; }
+  .product-series { font-size: 9.5px; margin-bottom: 3px; }
+  .product-title {
+    font-size: 14.5px;
+    line-height: 1.22;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .product-spec {
+    font-size: 11px;
+    margin-top: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .product-foot {
+    margin-top: 10px;
+    padding-top: 9px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .product-price { font-size: 14.5px; }
+  .atc-pill { width: 100%; height: 36px; font-size: 11.5px; }
+
+  /* Brazilian Craft Story Strip */
+  .story-strip { padding: 16px; gap: 18px; border-radius: 18px; }
+  .crafted-copy h2 { font-size: 25px; }
+  .crafted-copy p { font-size: 13.5px; margin-top: 10px; }
+  .crafted-actions {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .crafted-actions .btn-primary,
+  .crafted-actions .btn-outline {
+    width: 100%;
+    height: 42px;
+    padding: 0 8px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  /* Clean 2-Col Footer Layout on Mobile */
+  .site-footer { padding: 44px 0 84px; }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+    padding-bottom: 28px;
+  }
+  .footer-grid > .footer-col:first-child,
+  .footer-grid > .footer-col:nth-child(4),
+  .footer-grid > .footer-col:last-child {
+    grid-column: 1 / -1;
+  }
+  .footer-grid > .footer-col:nth-child(4) ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding-top: 20px;
+  }
+  .pay-badges { justify-content: center; }
+
+  /* Mobile Bottom App Dock (Replaces Floating Pills cleanly with zero content obstruction) */
+  .personalize-float,
+  .wa-float { display: none; }
 
   .mobile-bottom-bar {
     position: fixed;
     bottom: 0; left: 0; right: 0;
     z-index: 46;
-    height: 62px;
+    height: 60px;
     background: #ffffff;
     border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 24px rgba(11, 42, 91, 0.08);
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
   .mobile-bottom-bar a,
   .mobile-bottom-bar button {
-    display: grid;
-    place-items: center;
-    gap: 2px;
-    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10px;
     font-weight: 600;
     color: var(--navy);
   }

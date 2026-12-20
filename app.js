@@ -82,88 +82,6 @@
   document.getElementById('favPrev')?.addEventListener('click', () => favTrack?.scrollBy({ left: -320, behavior: 'smooth' }));
   document.getElementById('favNext')?.addEventListener('click', () => favTrack?.scrollBy({ left: 320, behavior: 'smooth' }));
 
-  // 6A. Side-by-Side Compare Tool (2-3 Knives)
-  const cmpSelects = [
-    document.getElementById('cmpSelect0'),
-    document.getElementById('cmpSelect1'),
-    document.getElementById('cmpSelect2')
-  ];
-  const compareTableWrap = document.getElementById('compareTableWrap');
-
-  cmpSelects.forEach((sel, idx) => {
-    if (!sel) return;
-    if (idx === 2) sel.innerHTML = '<option value="">+ Add 3rd Knife</option>';
-    PRODUCTS.forEach((p) => {
-      const opt = document.createElement('option');
-      opt.value = p.id;
-      opt.textContent = p.shortTitle || p.title;
-      sel.appendChild(opt);
-    });
-    if (idx === 0) sel.value = 'knife-century-block';
-    if (idx === 1) sel.value = 'knife-polywood-red';
-    sel.addEventListener('change', renderCompareTable);
-  });
-
-  function renderCompareTable() {
-    const chosen = cmpSelects
-      .map((s) => PRODUCTS.find((p) => p.id === s?.value))
-      .filter(Boolean);
-    if (!compareTableWrap || !chosen.length) return;
-    compareTableWrap.innerHTML = `
-      <table class="compare-table">
-        <tr><th>Blade</th>${chosen.map((p) => `<td><a href="product.html?id=${encodeURIComponent(p.id)}" style="color:var(--navy);font-weight:700;">${p.shortTitle}</a><div style="color:var(--blue);font-weight:700;">${formatInr(p.price)}</div></td>`).join('')}</tr>
-        <tr><th>Blade Steel</th>${chosen.map((p) => `<td>${p.steelType}</td>`).join('')}</tr>
-        <tr><th>Length</th>${chosen.map((p) => `<td>${p.bladeLength}</td>`).join('')}</tr>
-        <tr><th>Handle</th>${chosen.map((p) => `<td>${p.handleMaterial}</td>`).join('')}</tr>
-        <tr><th>Weight</th>${chosen.map((p) => `<td>${p.weight}</td>`).join('')}</tr>
-        <tr><th>Best Use</th>${chosen.map((p) => `<td>${p.bestUse}</td>`).join('')}</tr>
-        <tr><th>Action</th>${chosen.map((p) => `<td><button class="atc-pill" type="button" data-cmp-add="${p.id}">Add to Cart</button></td>`).join('')}</tr>
-      </table>
-    `;
-    compareTableWrap.querySelectorAll('[data-cmp-add]').forEach((b) => b.addEventListener('click', () => addToCart(b.dataset.cmpAdd)));
-  }
-  renderCompareTable();
-
-  // 6B. 3-Question Quiz
-  const quizState = { style: 'allround', budget: 'all', hand: 'medium' };
-  const quizMatchBox = document.getElementById('quizMatchBox');
-
-  function renderQuiz() {
-    if (!quizMatchBox) return;
-    const match = PRODUCTS.map((p) => {
-      let s = 0;
-      if (p.quizTags?.style?.includes(quizState.style)) s += 4;
-      if (p.quizTags?.hand?.includes(quizState.hand)) s += 2;
-      if (quizState.budget === 'under2500' && p.price <= 2500) s += 3;
-      else if (quizState.budget === '2500to8000' && p.price > 2500 && p.price <= 8000) s += 3;
-      else if (quizState.budget === 'over8000' && p.price > 8000) s += 3;
-      else if (quizState.budget === 'all') s += 1;
-      return { p, s };
-    }).sort((a, b) => b.s - a.s)[0]?.p;
-
-    if (!match) return;
-    quizMatchBox.innerHTML = `
-      <img src="${cardThumb(match.image)}" alt="${match.shortTitle}" loading="lazy" decoding="async">
-      <div style="flex:1;min-width:0;">
-        <span style="font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue);">Recommended For You</span>
-        <strong style="display:block;font-family:var(--serif);font-size:20px;color:var(--navy);">${match.shortTitle}</strong>
-        <span style="font-size:13px;color:var(--body);">${formatInr(match.price)} • ${match.bestUse}</span>
-      </div>
-      <button class="atc-pill" type="button" id="quizAddBtn">Add</button>
-    `;
-    document.getElementById('quizAddBtn').addEventListener('click', () => addToCart(match.id));
-  }
-
-  document.querySelectorAll('.quiz-pills').forEach((g) => {
-    const k = g.dataset.quiz;
-    g.querySelectorAll('button').forEach((btn) => btn.addEventListener('click', () => {
-      quizState[k] = btn.dataset.val;
-      g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      renderQuiz();
-    }));
-  });
-  renderQuiz();
-
   // Collection Catalog Filter + Sort + Search
   const catalogGrid = document.getElementById('catalogGrid');
   const catalogCount = document.getElementById('catalogCount');
@@ -462,6 +380,7 @@
   document.getElementById('mobBagBtn')?.addEventListener('click', () => openOverlay(bagDrawer));
   document.getElementById('closeBagBtn')?.addEventListener('click', () => closeOverlay(bagDrawer));
   document.getElementById('openPersonalizeBtn')?.addEventListener('click', () => openOverlay(personalizeModal));
+  document.getElementById('mobPersonalizeBtn')?.addEventListener('click', () => openOverlay(personalizeModal));
   document.getElementById('closePersonalizeBtn')?.addEventListener('click', () => closeOverlay(personalizeModal));
   document.getElementById('openCraftVideoBtn')?.addEventListener('click', () => openOverlay(craftVideoModal));
   document.getElementById('closeCraftVideoBtn')?.addEventListener('click', () => closeOverlay(craftVideoModal));
