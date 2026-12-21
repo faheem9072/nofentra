@@ -6,19 +6,20 @@
 
 :root {
   --bg: #ffffff;
-  --grey-card: #f4f6fa;
-  --grey-soft: #f8f9fc;
-  --navy: #0b2a5b;
-  --navy-deep: #071e42;
-  --blue: #1e5bff;
-  --blue-soft: rgba(30, 91, 255, 0.09);
-  --body: #3d4b63;
-  --muted: #6b7892;
+  --grey-card: #f3f5f9;
+  --grey-soft: #f7f9fc;
+  --navy: #0a1b47;
+  --navy-deep: #061233;
+  --blue: #155def;
+  --blue-2: #4d7af9;
+  --blue-soft: rgba(21, 93, 239, 0.09);
+  --body: #394661;
+  --muted: #657491;
   --line: #e3e8f2;
-  --serif: 'Playfair Display', Georgia, serif;
-  --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --shadow-sm: 0 6px 24px rgba(11, 42, 91, 0.06);
-  --shadow-md: 0 18px 44px rgba(11, 42, 91, 0.12);
+  --serif: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --shadow-sm: 0 6px 24px rgba(10, 27, 71, 0.06);
+  --shadow-md: 0 18px 44px rgba(10, 27, 71, 0.12);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -228,8 +229,9 @@ img { display: block; max-width: 100%; }
 
 .adm-heading {
   font-family: var(--serif);
-  font-size: clamp(26px, 3vw, 34px);
-  font-weight: 600;
+  font-size: clamp(25px, 3vw, 33px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--navy);
   line-height: 1.15;
   margin-top: 4px;
@@ -370,7 +372,7 @@ img { display: block; max-width: 100%; }
 .adm-bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--navy), var(--blue));
+  background: linear-gradient(90deg, var(--blue), var(--blue-2));
 }
 
 /* Recent Orders Mini List */
