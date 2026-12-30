@@ -220,7 +220,7 @@
     }
 
     if (!items.length) {
-      cartList.innerHTML = '<p style="font-size:13px;color:var(--muted);padding:24px 0;">Your cart is empty.</p>';
+      cartList.innerHTML = '<p style="font-size:13px;color:var(--text-muted);padding:24px 0;">Your cart is empty.</p>';
       cartSubtotal.textContent = '₹0';
       cartTotalVal.textContent = '₹0';
       pdpDiscRow.style.display = 'none';
@@ -234,7 +234,7 @@
         <div class="cart-row-info">
           <strong>${item.title}</strong>
           <span>${[item.variant, item.size, item.engraving ? `Engraved: ${item.engraving}` : ''].filter(Boolean).join(' • ')}</span>
-          <span style="color:var(--ink);font-weight:500;">${formatInr((item.price || 0) * (item.qty || 1))}</span>
+          <span style="color:var(--text);font-weight:500;">${formatInr((item.price || 0) * (item.qty || 1))}</span>
           <div class="cart-qty">
             <button type="button" data-pqty="${item.key}" data-delta="-1">−</button>
             <span>${item.qty || 1}</span>

@@ -1,6 +1,6 @@
 // ==========================================================================
 // Nofentra — Brazilian Cutlery Catalog, Engraving, Cart, Compare & Config
-// Theme: Pure White, Deep Navy (#0B2A5B), Electric Blue (#1E5BFF)
+// Theme: White (#FFFFFF), Surface (#EEF3EF), Primary (#195DEE), Secondary (#5A7DFF), Text (#000000)
 // ==========================================================================
 
 window.PDP_CONFIG = {

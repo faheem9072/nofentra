@@ -122,7 +122,7 @@
     if (catalogCount) catalogCount.textContent = `(${list.length})`;
     catalogGrid.innerHTML = '';
     if (!list.length) {
-      catalogGrid.innerHTML = '<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);border:1px solid var(--line);border-radius:16px;">No knives match those filters.</div>';
+      catalogGrid.innerHTML = '<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--text-muted);border:1px solid var(--line);border-radius:16px;">No knives match those filters.</div>';
       return;
     }
     list.forEach((p) => catalogGrid.appendChild(buildProductCard(p)));
@@ -171,27 +171,27 @@
     if (shippingFill) shippingFill.style.width = `${pct}%`;
     if (shippingMsg) {
       shippingMsg.innerHTML = totals.freeRemaining === 0 && totals.subtotal > 0
-        ? `<strong style="color:var(--blue);">Unlocked!</strong> Free insured express shipping`
-        : `Add <strong style="color:var(--blue);">${formatInr(totals.freeRemaining || totals.threshold)}</strong> for free insured shipping`;
+        ? `<strong style="color:var(--primary);font-weight:700;">Unlocked!</strong> Free insured express shipping`
+        : `Add <strong style="color:var(--primary);font-weight:700;">${formatInr(totals.freeRemaining || totals.threshold)}</strong> for free insured shipping`;
     }
 
     if (!items.length) {
-      bagItems.innerHTML = '<div style="padding:36px 14px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;">Your cart is empty.</div>';
+      bagItems.innerHTML = '<div style="padding:36px 14px;text-align:center;color:var(--text-muted);border:1px dashed var(--line);border-radius:14px;">Your cart is empty.</div>';
     } else {
       bagItems.innerHTML = items.map((item) => `
         <div class="bag-item">
           <img src="${cardThumb(item.image)}" alt="${item.title}" loading="lazy" decoding="async">
           <div style="flex:1;min-width:0;">
-            <strong style="display:block;font-size:13.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</strong>
-            <span style="font-size:11.5px;color:var(--muted);display:block;">${[item.variant, item.size, item.engraving ? `Engrave: "${item.engraving}"` : ''].filter(Boolean).join(' • ')}</span>
+            <strong style="display:block;font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</strong>
+            <span style="font-size:11.5px;color:var(--text-muted);display:block;">${[item.variant, item.size, item.engraving ? `Engrave: "${item.engraving}"` : ''].filter(Boolean).join(' • ')}</span>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
               <div class="qty-pill">
                 <button type="button" data-qty="${item.key}" data-d="-1">−</button>
                 <span>${item.qty || 1}</span>
                 <button type="button" data-qty="${item.key}" data-d="1">+</button>
               </div>
-              <span style="font-size:13px;font-weight:700;color:var(--navy);">${formatInr((item.price || 0) * (item.qty || 1))}</span>
-              <button style="font-size:11.5px;color:var(--muted);text-decoration:underline;" type="button" data-rm="${item.key}">Remove</button>
+              <span style="font-size:13px;font-weight:700;color:var(--text);">${formatInr((item.price || 0) * (item.qty || 1))}</span>
+              <button style="font-size:11.5px;font-weight:500;color:var(--text-muted);text-decoration:underline;" type="button" data-rm="${item.key}">Remove</button>
             </div>
           </div>
         </div>
@@ -210,7 +210,7 @@
     const inIds = new Set(items.map((i) => i.id));
     const upsells = PRODUCTS.filter((p) => !inIds.has(p.id) && p.price <= 2500).slice(0, 2);
     bagUpsells.innerHTML = upsells.length
-      ? `<span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--navy);">Complete Your Set</span>` +
+      ? `<span style="font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text);">Complete Your Set</span>` +
         upsells.map((u) => `
           <div class="upsell-row">
             <span>${u.shortTitle} • <strong>${formatInr(u.price)}</strong></span>
@@ -280,15 +280,15 @@
     if (!p || !qvContent) return;
     qvContent.innerHTML = `
       <div class="checkout-grid" style="margin-top:0;align-items:center;">
-        <div style="border-radius:16px;overflow:hidden;background:var(--grey-card);aspect-ratio:4/3;">
-          <img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:${p.studio ? 'contain' : 'cover'};padding:${p.studio ? '16px' : '0'};background:${p.studio ? '#fff' : 'transparent'};">
+        <div style="border-radius:16px;overflow:hidden;background:var(--surface);aspect-ratio:4/3;">
+          <img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:${p.studio ? 'contain' : 'cover'};padding:${p.studio ? '16px' : '0'};background:${p.studio ? 'var(--background)' : 'transparent'};">
         </div>
         <div>
           <span class="eyebrow">${p.series}</span>
-          <h3 id="qvTitle" style="font-family:var(--serif);font-size:30px;color:var(--navy);line-height:1.1;">${p.title}</h3>
-          <p style="font-size:20px;font-weight:700;color:var(--blue);margin:10px 0;">${formatInr(p.price)}</p>
+          <h3 id="qvTitle" style="font-family:var(--font);font-weight:700;letter-spacing:-0.02em;font-weight:700;letter-spacing:-0.02em;font-size:30px;color:var(--text);line-height:1.1;">${p.title}</h3>
+          <p style="font-size:20px;font-weight:700;color:var(--primary);margin:10px 0;">${formatInr(p.price)}</p>
           <p style="font-size:14px;margin-bottom:14px;">${p.desc}</p>
-          <p style="font-size:12.5px;color:var(--muted);margin-bottom:18px;">Steel: ${p.steelType} • Weight: ${p.weight}</p>
+          <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:18px;">Steel: ${p.steelType} • Weight: ${p.weight}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn-primary" type="button" id="qvAddBtn">Add to Cart</button>
             <a class="btn-outline" href="product.html?id=${encodeURIComponent(p.id)}">Product Page →</a>
@@ -322,7 +322,7 @@
     const totals = window.NofentraCart.totals();
     document.getElementById('coSummaryList').innerHTML = items.map((i) => `
       <div style="display:flex;justify-content:space-between;gap:8px;">
-        <span>${i.title} × ${i.qty}${i.engraving ? ` <em style="color:var(--blue);font-style:normal;">("${i.engraving}")</em>` : ''}</span>
+        <span>${i.title} × ${i.qty}${i.engraving ? ` <em style="color:var(--primary);font-style:normal;">("${i.engraving}")</em>` : ''}</span>
         <strong>${formatInr((i.price || 0) * (i.qty || 1))}</strong>
       </div>`).join('');
     const coDiscRow = document.getElementById('coDiscountRow');

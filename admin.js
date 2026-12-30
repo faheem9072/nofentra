@@ -109,7 +109,7 @@
         </div>
         <span class="adm-status-pill ${o.status === 'Delivered' ? 'is-done' : ''}">${o.status}</span>
       </div>
-    `).join('') || '<p style="font-size:13px;color:var(--muted);">No orders recorded yet.</p>';
+    `).join('') || '<p style="font-size:13px;color:var(--text-muted);">No orders recorded yet.</p>';
 
     syncRailCounts();
   }
@@ -140,7 +140,7 @@
     const wrap = document.getElementById('adminCatalogList');
 
     if (!list.length) {
-      wrap.innerHTML = '<div class="adm-card" style="text-align:center;color:var(--muted);">No blades match your filter.</div>';
+      wrap.innerHTML = '<div class="adm-card" style="text-align:center;color:var(--text-muted);">No blades match your filter.</div>';
       return;
     }
 
@@ -284,7 +284,7 @@
         price: Number(document.getElementById('kfPrice').value),
         bestSeller: document.getElementById('kfBestSeller').checked,
         variantLabel: 'Finish',
-        variants: [{ label: document.getElementById('kfHandle').value.trim(), color: '#1e293b', image: imgPath }],
+        variants: [{ label: document.getElementById('kfHandle').value.trim(), color: '#000000', image: imgPath }],
         sizes: sizesArr.length ? sizesArr : ['Standard'],
         gallery: [imgPath],
         desc: document.getElementById('kfDesc').value.trim(),
@@ -318,7 +318,7 @@
     const wrap = document.getElementById('adminOrdersList');
 
     if (!list.length) {
-      wrap.innerHTML = '<div class="adm-card" style="text-align:center;color:var(--muted);">No orders in this status queue.</div>';
+      wrap.innerHTML = '<div class="adm-card" style="text-align:center;color:var(--text-muted);">No orders in this status queue.</div>';
       return;
     }
 
@@ -333,7 +333,7 @@
               <p class="adm-order-meta">${o.name} • ${o.phone} • ${dateStr}</p>
               <p class="adm-order-meta">${o.address}</p>
             </div>
-            <strong style="font-family:var(--serif);font-size:22px;color:var(--navy);">${formatInr(o.total)}</strong>
+            <strong style="font-family:var(--font);font-weight:700;letter-spacing:-0.02em;font-size:22px;color:var(--text);">${formatInr(o.total)}</strong>
           </div>
 
           <div class="adm-order-items">
@@ -341,7 +341,7 @@
               <div class="adm-order-item">
                 <div>
                   <strong>${i.title}</strong> × ${i.qty}
-                  <span style="color:var(--muted);">(${[i.variant, i.size].filter(Boolean).join(', ') || 'Standard'})</span>
+                  <span style="color:var(--text-muted);">(${[i.variant, i.size].filter(Boolean).join(', ') || 'Standard'})</span>
                   ${i.engraving ? `<span class="adm-engrave-chip">✦ Engrave: "${i.engraving}"</span>` : ''}
                 </div>
                 <span>${formatInr((i.price || 0) * (i.qty || 1))}</span>
@@ -350,7 +350,7 @@
 
           <div class="adm-order-foot">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <label style="font-size:12px;font-weight:700;color:var(--navy);">Status:
+              <label style="font-size:12px;font-weight:500;color:var(--text);">Status:
                 <select class="adm-status-select" data-order-status="${o.ref}">
                   ${['Pending', 'Engraving', 'Shipped', 'Delivered'].map((st) => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
                 </select>
