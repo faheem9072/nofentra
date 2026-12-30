@@ -1,0 +1,21 @@
+{
+  "name": "Nofentra — Brazilian Forged Cutlery & Premium Kitchenware",
+  "short_name": "Nofentra",
+  "description": "Precision forged DIN 1.4110 chef knives and Brazilian hardwood cutlery sets.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#195DEE",
+  "icons": [
+    {
+      "src": "assets/images/nofentra-mark.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}

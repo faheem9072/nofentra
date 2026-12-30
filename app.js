@@ -92,6 +92,10 @@
   const catBtns = [...document.querySelectorAll('#categoryFilterBar button')];
   let activeCat = 'all';
 
+  // Read optional ?q= SearchAction parameter on initial load
+  const initialQ = new URLSearchParams(window.location.search).get('q');
+  if (initialQ && catalogSearch) catalogSearch.value = initialQ;
+
   function renderCatalog() {
     if (!catalogGrid) return;
     const q = (catalogSearch?.value || '').trim().toLowerCase();

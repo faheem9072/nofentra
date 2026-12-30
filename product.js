@@ -8,22 +8,64 @@
 
   const formatInr = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
   const displayName = product.shortTitle || product.title;
-  document.title = `${displayName} — ${cfg.brandName || 'Nofentra'}`;
+  const pageTitle = `${displayName} — Forged Brazilian Knife | Nofentra`;
+  const metaDescText = `${product.title} (${product.steelType || 'Stainless Steel'}, ${product.bladeLength || product.spec || ''}). ${product.desc || ''}`.slice(0, 160);
+  const baseOrigin = 'https://nofentra.com';
+  const canonUrl = `${baseOrigin}/product.html?id=${encodeURIComponent(product.id)}`;
+  const absImg = `${baseOrigin}/${product.image}`;
+
+  document.title = pageTitle;
+  document.getElementById('metaDesc')?.setAttribute('content', metaDescText);
+  document.getElementById('canonicalLink')?.setAttribute('href', canonUrl);
+  document.getElementById('ogUrl')?.setAttribute('content', canonUrl);
+  document.getElementById('ogTitle')?.setAttribute('content', pageTitle);
+  document.getElementById('ogDesc')?.setAttribute('content', metaDescText);
+  document.getElementById('ogImage')?.setAttribute('content', absImg);
+  document.getElementById('ogPriceAmount')?.setAttribute('content', String(product.price || 0));
+  document.getElementById('twTitle')?.setAttribute('content', pageTitle);
+  document.getElementById('twDesc')?.setAttribute('content', metaDescText);
+  document.getElementById('twImage')?.setAttribute('content', absImg);
 
   const wordmark = document.getElementById('brandWordmark');
   if (wordmark && cfg.brandName) wordmark.textContent = cfg.brandName;
 
-  // Product JSON-LD (no review/rating schema)
+  // Product + BreadcrumbList JSON-LD (no review/rating schema)
   const schemaEl = document.getElementById('productJsonLd');
   if (schemaEl) {
+    const galleryAbs = (Array.isArray(product.gallery) && product.gallery.length ? product.gallery : [product.image])
+      .map((u) => (u.startsWith('http') ? u : `${baseOrigin}/${u}`));
     schemaEl.textContent = JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: displayName,
-      image: product.image,
-      description: product.desc || product.title,
-      brand: { '@type': 'Brand', name: cfg.brandName || 'Nofentra' },
-      offers: { '@type': 'Offer', priceCurrency: 'INR', price: product.price, availability: 'https://schema.org/InStock' }
+      '@graph': [
+        {
+          '@type': 'Product',
+          '@id': `${canonUrl}#product`,
+          name: product.title || displayName,
+          sku: product.id,
+          category: product.series || 'Kitchen Knives',
+          material: product.steelType || 'DIN 1.4110 Stainless Steel',
+          image: galleryAbs,
+          description: product.desc || product.title,
+          url: canonUrl,
+          brand: { '@type': 'Brand', name: 'Nofentra' },
+          offers: {
+            '@type': 'Offer',
+            url: canonUrl,
+            priceCurrency: 'INR',
+            price: product.price,
+            availability: 'https://schema.org/InStock',
+            seller: { '@type': 'Organization', name: 'Nofentra' }
+          }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseOrigin}/` },
+            { '@type': 'ListItem', position: 2, name: product.series || 'Collection', item: `${baseOrigin}/#catalog` },
+            { '@type': 'ListItem', position: 3, name: displayName, item: canonUrl }
+          ]
+        }
+      ]
     });
   }
 
