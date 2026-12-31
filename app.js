@@ -1,5 +1,5 @@
 (async () => {
-  const LAUNCH_MS = Date.parse('2027-01-01T14:00:00+05:30'); // 1798792200000
+  const LAUNCH_MS = Date.parse('2027-01-01T13:30:00+05:30'); // 1798790400000
   const NY_END_MS = Date.parse('2027-01-08T00:00:00+05:30'); // 1799346600000
   const HERO_INTERVAL_MS = 5000;
   const NY_CARD_INTERVAL_MS = 4500;
@@ -32,7 +32,7 @@
   function getNowMs() {
     if (isTeamPreview && previewMode) {
       const elapsed = Date.now() - previewBaseRealMs;
-      if (previewMode === 'before') return (LAUNCH_MS - (4 * 3600 + 25 * 60 + 18) * 1000) + elapsed;
+      if (previewMode === 'before') return Date.now() + serverOffsetMs;
       if (previewMode === 'cut') return (LAUNCH_MS - 3500) + elapsed;
       if (previewMode === 'ny') return LAUNCH_MS + 60000 + elapsed;
       if (previewMode === 'normal') return NY_END_MS + 60000 + elapsed;
@@ -41,10 +41,10 @@
   }
 
   async function syncServerTime() {
-    if (isTeamPreview) return;
+    if (isTeamPreview && previewMode !== 'before') return;
     try {
       const t0 = Date.now();
-      const res = await fetch(`/api/public-config?t=${t0}`, { cache: 'no-store' });
+      const res = await fetch('/api/public-config', { cache: 'no-store' });
       const t1 = Date.now();
       const mid = (t0 + t1) / 2;
       let serverMs = NaN;
@@ -327,7 +327,7 @@
     launchClock?.classList.remove('is-done');
     if (launchSkipBtn) launchSkipBtn.hidden = true;
     if (launchHeadline) launchHeadline.textContent = 'Something sharp is coming';
-    if (launchKicker) launchKicker.textContent = 'Official Store Opening • Jan 1 • 2:00 PM IST';
+    if (launchKicker) launchKicker.textContent = 'Official Store Opening • Jan 1 • 1:30 PM IST';
     if (nextStage === 'before' || nextStage === 'cut') {
       root.classList.add('launch-locked');
       root.classList.remove('ny-active');
@@ -456,15 +456,27 @@
     nyIo.observe(nySection);
   }
 
-  // Kick off live server sync + stage ticker immediately (no wait on catalog JSON)
+  // Kick off live server sync + stage ticker immediately (edge-cached to stay fast under launch traffic)
   await syncServerTime();
   evaluateLaunchStage();
   stageTickTimer = setInterval(evaluateLaunchStage, 250);
-  setInterval(() => {
-    if (!isTeamPreview && root.classList.contains('launch-locked') && !cutStarted) {
-      syncServerTime();
+
+  // Schedule one jittered pre-launch clock verification ~20-40s before 1:30 PM IST (avoids unnecessary polling load)
+  const preCutRem = LAUNCH_MS - getNowMs();
+  if (!isTeamPreview && preCutRem > 45000 && preCutRem < 24 * 3600 * 1000) {
+    const jitterWait = preCutRem - (20000 + Math.floor(Math.random() * 20000));
+    if (jitterWait > 0) {
+      setTimeout(() => {
+        if (!document.hidden && root.classList.contains('launch-locked') && !cutStarted) {
+          syncServerTime().then(evaluateLaunchStage);
+        }
+      }, jitterWait);
     }
-  }, 60000);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) evaluateLaunchStage();
+  });
 
   // Load catalog & inject shared chrome cleanly
   const { products } = await window.NofentraCatalog.load();

@@ -4560,3 +4560,30 @@ html.ny-active .ny-section {
   }
 }
 
+/* ==========================================================================
+   V39 INSTAGRAM SOCIAL PILL (FOOTER)
+   ========================================================================== */
+.social-row {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.social-icon.social-pill {
+  width: auto;
+  height: 40px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.social-icon.social-pill:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+

@@ -79,7 +79,7 @@
         cloudPillEl.className = 'adm-cloud-pill is-preview';
       }
       if (signOutBtn) signOutBtn.hidden = true;
-      if (syncNoteEl) syncNoteEl.textContent = 'Local preview mode. Set Firebase env vars in Vercel for permanent Firestore sync & Admin Auth.';
+      if (syncNoteEl) syncNoteEl.textContent = 'Local browser preview active. Add Firebase env vars in Cloudflare Workers Settings so remote customer orders appear here live across devices.';
       if (syncFirestoreBtn) syncFirestoreBtn.hidden = true;
       return;
     }
@@ -146,7 +146,7 @@
     const orders = getOrdersList();
     const cfg = window.PDP_CONFIG || {};
     const grossRev = orders.reduce((s, o) => s + (Number(o.total) || 0), 0);
-    const pendingCount = orders.filter((o) => o.status === 'Pending' || o.status === 'Pending Payment' || o.status === 'Quote Requested' || o.status === 'Engraving').length;
+    const pendingCount = orders.filter((o) => o.status === 'Pending' || o.status === 'Pending Payment' || o.status === 'Pending UPI Verification' || o.status === 'Quote Requested' || o.status === 'Engraving').length;
     const withSerial = prods.filter((p) => (p.serialNumber || '').trim().length > 0).length;
     const pricedCount = prods.filter((p) => typeof p.price === 'number' && p.price > 0).length;
 
@@ -536,10 +536,13 @@
       const waMsg = encodeURIComponent(`Hello ${o.name}, your Nofentra order/quote ${o.ref} status is: ${o.status}.`);
       const payBadgeClass = o.paymentStatus === 'paid' || o.status === 'Paid'
         ? 'is-paid'
-        : (o.paymentStatus === 'pending' || o.status === 'Pending Payment' ? 'is-pending' : '');
+        : (o.paymentStatus === 'pending' || o.paymentStatus === 'upi_qr_pending' || o.status === 'Pending Payment' || o.status === 'Pending UPI Verification' ? 'is-pending' : '');
+      const payRef = o.razorpayPaymentId || o.upiRef || '';
       const payBadgeLabel = o.paymentStatus === 'paid'
-        ? `Paid Online${o.razorpayPaymentId ? ` (${o.razorpayPaymentId})` : ''}`
-        : (o.paymentStatus === 'pending' ? 'Awaiting Payment' : (o.payment || 'Order'));
+        ? `Paid Online${payRef ? ` (${payRef})` : ''}`
+        : (o.paymentStatus === 'upi_qr_pending' || o.status === 'Pending UPI Verification'
+          ? `UPI QR Pending${payRef ? ` (Ref: ${payRef})` : ''}`
+          : (o.paymentStatus === 'pending' ? 'Awaiting Payment' : (o.payment || 'Order')));
       return `
         <article class="adm-order-card">
           <div class="adm-order-top">
@@ -567,7 +570,7 @@
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <label style="font-size:12px;font-weight:500;color:var(--text);">Status:
                 <select class="adm-status-select" data-order-status="${esc(o.ref)}">
-                  ${['Pending Payment', 'Paid', 'Pending', 'Quote Requested', 'Engraving', 'Shipped', 'Delivered'].map((st) => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  ${['Pending UPI Verification', 'Pending Payment', 'Paid', 'Pending', 'Quote Requested', 'Engraving', 'Shipped', 'Delivered'].map((st) => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
                 </select>
               </label>
             </div>

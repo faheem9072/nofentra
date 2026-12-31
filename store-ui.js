@@ -250,8 +250,9 @@ window.NofentraUI = (() => {
                   <a href="tel:+917902777500">+91 79027 77500</a> &bull; <a href="mailto:md@almaedha.com">md@almaedha.com</a>
                 </p>
                 <div class="social-row">
-                  <a class="social-icon" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+                  <a class="social-icon social-pill" href="https://www.instagram.com/nofentra?fqnt=MXFmOWtjcXk5bWFrYQ==" target="_blank" rel="noopener" aria-label="Follow @nofentra on Instagram">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                    <span>@nofentra</span>
                   </a>
                   <a class="social-icon" href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>
@@ -792,7 +793,7 @@ window.NofentraUI = (() => {
           : 'Cash on Delivery');
       const statusDisplay = paymentMode === 'Quote'
         ? 'Quote Requested'
-        : (paymentMode === 'UPI QR' ? 'Paid via UPI QR (Pending Verification)' : 'Pending');
+        : (paymentMode === 'UPI QR' ? 'Pending UPI Verification' : 'Pending');
 
       setBusy(true, 'Submitting order...');
       try {

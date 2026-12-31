@@ -31,6 +31,6 @@ export async function onRequest(context) {
       razorpayKeyId: razorpayReady ? razorpayKeyId : ''
     },
     200,
-    { 'Cache-Control': 'no-store, no-cache, must-revalidate' }
+    { 'Cache-Control': 'public, max-age=2, s-maxage=2' }
   );
 }
