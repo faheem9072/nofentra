@@ -153,17 +153,38 @@
     renderFeatured();
   }));
   renderFeatured();
+  window.addEventListener('nofentra:catalog-updated', () => {
+    products.splice(0, products.length, ...(window.PRODUCTS || []));
+    renderFeatured();
+  });
 
-  // Subtle Intersection Observer reveal
-  const revEls = document.querySelectorAll('.reveal');
+  // Reveal sections cleanly on scroll (both classes + fallback safety guarantee)
+  const revEls = [...document.querySelectorAll('.reveal')];
+  const revealEl = (el) => {
+    el.classList.add('is-visible', 'is-revealed');
+  };
   if ('IntersectionObserver' in window && !reducedMotion) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        if (e.isIntersecting) {
+          revealEl(e.target);
+          io.unobserve(e.target);
+        }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.01, rootMargin: '120px 0px' });
     revEls.forEach((el) => io.observe(el));
+    // Safety net: reveal any visible or scrolled-past elements and after short paint
+    const revealVisibleOrPassed = () => {
+      const vh = window.innerHeight || 900;
+      revEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 140) revealEl(el);
+      });
+    };
+    window.addEventListener('scroll', revealVisibleOrPassed, { passive: true });
+    setTimeout(() => revEls.forEach(revealEl), 1200);
+    revealVisibleOrPassed();
   } else {
-    revEls.forEach((el) => el.classList.add('is-visible'));
+    revEls.forEach(revealEl);
   }
 })();

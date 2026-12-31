@@ -736,10 +736,11 @@ button { cursor: pointer; background: none; border: 0; }
 .reveal {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
-  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
 }
 
-.reveal.is-revealed {
+.reveal.is-revealed,
+.reveal.is-visible {
   opacity: 1;
   transform: none;
 }

@@ -86,9 +86,35 @@
   // Info Headers
   document.getElementById('pdpSeriesEyebrow').textContent = product.series || product.subcategory || 'Nofentra Collection';
   document.getElementById('pdpTitle').textContent = product.title || displayName;
+  const serialEl = document.getElementById('pdpSerial');
+  if (serialEl) {
+    if ((product.serialNumber || '').trim()) {
+      serialEl.textContent = `Serial No: ${product.serialNumber.trim()}`;
+      serialEl.hidden = false;
+    } else {
+      serialEl.hidden = true;
+    }
+  }
   const priceEl = document.getElementById('pdpPrice');
   priceEl.textContent = window.NofentraFormat.price(product.price);
   if (!isPriced) priceEl.classList.add('is-quote');
+
+  window.addEventListener('nofentra:catalog-updated', () => {
+    const fresh = (window.PRODUCTS || []).find((p) => p.id === product.id);
+    if (!fresh) return;
+    document.getElementById('pdpTitle').textContent = fresh.title || fresh.shortTitle;
+    if (serialEl) {
+      if ((fresh.serialNumber || '').trim()) {
+        serialEl.textContent = `Serial No: ${fresh.serialNumber.trim()}`;
+        serialEl.hidden = false;
+      } else {
+        serialEl.hidden = true;
+      }
+    }
+    const freshPriced = window.NofentraFormat.isPriced(fresh.price);
+    priceEl.textContent = window.NofentraFormat.price(fresh.price);
+    priceEl.classList.toggle('is-quote', !freshPriced);
+  });
 
   // Delivery note & Consultation link
   const deliveryEl = document.getElementById('deliveryNote');
@@ -249,6 +275,7 @@
 
   // Accordions (hide missing fields cleanly)
   const specLines = [
+    product.serialNumber ? `Serial Number: ${product.serialNumber}` : '',
     product.series ? `Series: ${product.series}` : '',
     product.steelType ? `Material / Steel: ${product.steelType}` : '',
     product.bladeLength ? `Scale / Length: ${product.bladeLength}` : '',

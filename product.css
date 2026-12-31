@@ -891,6 +891,7 @@ a {
    V30 PDP UPGRADES — Shared Chrome, Gallery Thumbnails, Zoom Chip & Related Products
    ========================================================================== */
 .pdp-crumbs { margin-bottom: 18px; }
+.pdp-serial { margin-top: 6px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
 .pdp-price.is-quote { color: var(--primary); font-weight: 700; }
 
 .gallery-stage { position: relative; }

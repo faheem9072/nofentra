@@ -66,7 +66,7 @@ window.NofentraUI = (() => {
           ${swatches}
         </div>
         <h3 class="product-title"><a href="product.html?id=${encodeURIComponent(p.id)}">${escHtml(p.shortTitle || p.title)}</a></h3>
-        <p class="product-spec">${escHtml(Array.isArray(p.sizes) && p.sizes.length ? p.sizes.join(' • ') : (p.spec || p.series || ''))}</p>
+        <p class="product-spec">${escHtml([Array.isArray(p.sizes) && p.sizes.length ? p.sizes.join(' • ') : (p.spec || p.series || ''), p.serialNumber ? `Serial: ${p.serialNumber}` : ''].filter(Boolean).join(' • '))}</p>
         <div class="product-foot">
           <span class="product-price ${isPriced ? '' : 'is-quote'}">${escHtml(formatPrice(p.price))}</span>
           <button class="atc-pill" type="button" data-add="${escHtml(p.id)}">${isPriced ? 'Add to Cart' : 'Add to Bag'}</button>
@@ -552,6 +552,15 @@ window.NofentraUI = (() => {
       ov?.addEventListener('click', (e) => { if (e.target === ov) closeOverlay(ov); });
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === window.NofentraStore?.CATALOG_KEY || e.key === window.NofentraStore?.CONFIG_KEY) {
+        window.NofentraStore.init();
+        window.NofentraStore.applySavedOverrides();
+        syncBag();
+        window.dispatchEvent(new CustomEvent('nofentra:catalog-updated'));
+      }
+    });
   }
 
   function renderSearchResults(q) {
@@ -561,7 +570,7 @@ window.NofentraUI = (() => {
     const term = q.trim().toLowerCase();
     const matches = term
       ? products.filter((p) =>
-          `${p.title} ${p.shortTitle} ${p.category} ${p.subcategory} ${p.series} ${p.id} ${p.desc || ''}`.toLowerCase().includes(term)
+          `${p.title} ${p.shortTitle} ${p.serialNumber || ''} ${p.category} ${p.subcategory} ${p.series} ${p.id} ${p.desc || ''}`.toLowerCase().includes(term)
         ).slice(0, 12)
       : products.filter((p) => p.featured).slice(0, 8);
 

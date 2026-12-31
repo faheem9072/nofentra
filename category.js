@@ -114,7 +114,7 @@
       if (pr === 'quote' && isPriced) return false;
       if (vr === 'variants' && !(Array.isArray(p.variants) && p.variants.length > 1)) return false;
       if (q) {
-        const hay = `${p.title} ${p.shortTitle} ${p.category} ${p.subcategory} ${p.series} ${p.id} ${p.desc || ''} ${(p.sizes || []).join(' ')}`.toLowerCase();
+        const hay = `${p.title} ${p.shortTitle} ${p.serialNumber || ''} ${p.category} ${p.subcategory} ${p.series} ${p.id} ${p.desc || ''} ${(p.sizes || []).join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -184,4 +184,9 @@
 
   renderHeadersAndPills();
   renderGrid();
+  window.addEventListener('nofentra:catalog-updated', () => {
+    products.splice(0, products.length, ...(window.PRODUCTS || []));
+    renderHeadersAndPills();
+    renderGrid();
+  });
 })();
