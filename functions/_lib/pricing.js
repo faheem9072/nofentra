@@ -1,6 +1,23 @@
-const { loadAuthoritativeProduct, loadAuthoritativeConfig } = require('./firebase-admin');
+import {
+  hasAdminEnv,
+  loadAuthoritativeCatalogMap,
+  loadAuthoritativeConfig,
+  loadAuthoritativeProduct
+} from './firebase-admin.js';
 
-async function computeAuthoritativeOrder({ items, couponCode }) {
+export function jsonResponse(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store, no-cache, must-revalidate',
+      'X-Content-Type-Options': 'nosniff',
+      ...extraHeaders
+    }
+  });
+}
+
+export async function computeAuthoritativeOrder({ env, request, items, couponCode }) {
   if (!Array.isArray(items) || items.length === 0) {
     throw new Error('Cart is empty.');
   }
@@ -8,7 +25,12 @@ async function computeAuthoritativeOrder({ items, couponCode }) {
     throw new Error('Too many distinct line items in a single order.');
   }
 
-  const config = await loadAuthoritativeConfig();
+  const config = await loadAuthoritativeConfig(env);
+  let fallbackMap = null;
+  if (!hasAdminEnv(env)) {
+    fallbackMap = await loadAuthoritativeCatalogMap(env, request);
+  }
+
   const verifiedItems = [];
   let pricedSubtotal = 0;
   let hasQuoteItems = false;
@@ -22,7 +44,11 @@ async function computeAuthoritativeOrder({ items, couponCode }) {
       throw new Error(`Invalid quantity for product ${id}.`);
     }
 
-    const dbProd = await loadAuthoritativeProduct(id);
+    let dbProd = await loadAuthoritativeProduct(env, request, id, fallbackMap);
+    if (!dbProd && !fallbackMap) {
+      fallbackMap = await loadAuthoritativeCatalogMap(env, request);
+      dbProd = fallbackMap.get(id) || null;
+    }
     if (!dbProd) {
       throw new Error(`Product "${id}" does not exist in catalog.`);
     }
@@ -84,7 +110,7 @@ async function computeAuthoritativeOrder({ items, couponCode }) {
   };
 }
 
-function validateCustomer(customer) {
+export function validateCustomer(customer) {
   const name = String(customer?.name || '').trim().slice(0, 100);
   const phone = String(customer?.phone || '').trim().slice(0, 30);
   const address = String(customer?.address || '').trim().slice(0, 250);
@@ -96,5 +122,3 @@ function validateCustomer(customer) {
   }
   return { name, phone, address, pin, email };
 }
-
-module.exports = { computeAuthoritativeOrder, validateCustomer };

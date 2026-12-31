@@ -6,5 +6,7 @@ desktop.ini
 .env
 .env.local
 .env.*.local
+.dev.vars
+.wrangler/
 .vercel
 node_modules/

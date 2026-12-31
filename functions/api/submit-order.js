@@ -1,32 +1,34 @@
-const crypto = require('node:crypto');
-const { hasAdminEnv, fsSetDoc } = require('./_lib/firebase-admin');
-const { computeAuthoritativeOrder, validateCustomer } = require('./_lib/pricing');
+import { fsSetDoc, hasAdminEnv, randomRefHex } from '../_lib/firebase-admin.js';
+import { computeAuthoritativeOrder, jsonResponse, validateCustomer } from '../_lib/pricing.js';
 
-module.exports = async function handler(req, res) {
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
+export async function onRequest(context) {
+  const { request, env } = context;
+  if (request.method !== 'POST') {
+    return jsonResponse({ error: 'Method not allowed' }, 405);
   }
 
-  if (!hasAdminEnv()) {
-    return res.status(503).json({
-      error: 'Firebase Admin database credentials are not configured on the server.'
-    });
+  if (!hasAdminEnv(env)) {
+    return jsonResponse(
+      { error: 'Firebase Admin database credentials are not configured on Cloudflare Pages.' },
+      503
+    );
   }
 
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    const customer = validateCustomer(body.customer || body);
-    const mode = String(body.paymentMode || 'COD').trim();
+    const body = await request.json();
+    const customer = validateCustomer(body?.customer || body);
+    const mode = String(body?.paymentMode || 'COD').trim();
     const calc = await computeAuthoritativeOrder({
-      items: body.items,
-      couponCode: body.couponCode
+      env,
+      request,
+      items: body?.items,
+      couponCode: body?.couponCode
     });
 
     const isQuote = calc.hasQuoteItems || mode.toLowerCase().includes('quote');
-    const orderRef = `NOF-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
+    const orderRef = `NOF-${Date.now().toString(36).toUpperCase()}-${randomRefHex(2)}`;
 
-    await fsSetDoc('orders', orderRef, {
+    await fsSetDoc(env, 'orders', orderRef, {
       ref: orderRef,
       createdAt: new Date().toISOString(),
       name: customer.name,
@@ -49,7 +51,7 @@ module.exports = async function handler(req, res) {
       items: calc.items
     });
 
-    return res.status(200).json({
+    return jsonResponse({
       ok: true,
       orderRef,
       status: isQuote ? 'Quote Requested' : 'Pending',
@@ -62,6 +64,6 @@ module.exports = async function handler(req, res) {
       }
     });
   } catch (err) {
-    return res.status(400).json({ error: err.message || 'Invalid order request.' });
+    return jsonResponse({ error: err.message || 'Invalid order request.' }, 400);
   }
-};
+}

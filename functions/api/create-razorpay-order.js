@@ -1,40 +1,44 @@
-const crypto = require('node:crypto');
-const { hasAdminEnv, fsSetDoc } = require('./_lib/firebase-admin');
-const { computeAuthoritativeOrder, validateCustomer } = require('./_lib/pricing');
+import { fsSetDoc, hasAdminEnv, randomRefHex } from '../_lib/firebase-admin.js';
+import { computeAuthoritativeOrder, jsonResponse, validateCustomer } from '../_lib/pricing.js';
 
-module.exports = async function handler(req, res) {
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
+export async function onRequest(context) {
+  const { request, env } = context;
+  if (request.method !== 'POST') {
+    return jsonResponse({ error: 'Method not allowed' }, 405);
   }
 
-  if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
-    return res.status(503).json({
-      error: 'Razorpay server keys (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) are not configured.'
-    });
+  if (!env?.RAZORPAY_KEY_ID || !env?.RAZORPAY_KEY_SECRET) {
+    return jsonResponse(
+      { error: 'Razorpay server keys (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET) are not configured.' },
+      503
+    );
   }
-  if (!hasAdminEnv()) {
-    return res.status(503).json({
-      error: 'Firebase Admin database credentials are not configured on the server.'
-    });
+  if (!hasAdminEnv(env)) {
+    return jsonResponse(
+      { error: 'Firebase Admin database credentials are not configured on Cloudflare Pages.' },
+      503
+    );
   }
 
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    const customer = validateCustomer(body.customer || body);
+    const body = await request.json();
+    const customer = validateCustomer(body?.customer || body);
     const calc = await computeAuthoritativeOrder({
-      items: body.items,
-      couponCode: body.couponCode
+      env,
+      request,
+      items: body?.items,
+      couponCode: body?.couponCode
     });
 
     if (calc.hasQuoteItems || calc.amountPaise <= 0) {
-      return res.status(400).json({
-        error: 'Cart includes "Price on request" items. Submit a Quote Request instead of direct payment.'
-      });
+      return jsonResponse(
+        { error: 'Cart includes "Price on request" items. Submit a Quote Request instead of direct payment.' },
+        400
+      );
     }
 
-    const orderRef = `NOF-${Date.now().toString(36).toUpperCase()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
-    const authHeader = Buffer.from(`${process.env.RAZORPAY_KEY_ID}:${process.env.RAZORPAY_KEY_SECRET}`).toString('base64');
+    const orderRef = `NOF-${Date.now().toString(36).toUpperCase()}-${randomRefHex(2)}`;
+    const authHeader = btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`);
 
     const rzpResp = await fetch('https://api.razorpay.com/v1/orders', {
       method: 'POST',
@@ -56,13 +60,14 @@ module.exports = async function handler(req, res) {
 
     const rzpData = await rzpResp.json();
     if (!rzpResp.ok || !rzpData.id) {
-      return res.status(502).json({
-        error: rzpData?.error?.description || 'Failed to create Razorpay order.'
-      });
+      return jsonResponse(
+        { error: rzpData?.error?.description || 'Failed to create Razorpay order.' },
+        502
+      );
     }
 
     // Store server-verified pending order in Firestore
-    await fsSetDoc('orders', orderRef, {
+    await fsSetDoc(env, 'orders', orderRef, {
       ref: orderRef,
       createdAt: new Date().toISOString(),
       name: customer.name,
@@ -85,11 +90,11 @@ module.exports = async function handler(req, res) {
       items: calc.items
     });
 
-    return res.status(200).json({
+    return jsonResponse({
       ok: true,
       orderRef,
       razorpayOrderId: rzpData.id,
-      keyId: process.env.RAZORPAY_KEY_ID,
+      keyId: env.RAZORPAY_KEY_ID,
       amount: calc.amountPaise,
       currency: 'INR',
       breakdown: {
@@ -100,6 +105,6 @@ module.exports = async function handler(req, res) {
       }
     });
   } catch (err) {
-    return res.status(400).json({ error: err.message || 'Invalid order request.' });
+    return jsonResponse({ error: err.message || 'Invalid order request.' }, 400);
   }
-};
+}

@@ -2,7 +2,8 @@
   "name": "nofentra-storefront",
   "version": "2.0.0",
   "private": true,
-  "description": "Nofentra Kitchenware E-Commerce Storefront with Firebase Firestore/Auth and Razorpay Server Verification",
+  "type": "module",
+  "description": "Nofentra Kitchenware E-Commerce Storefront with Cloudflare Pages Functions, Firebase Firestore/Auth, and Razorpay Server Verification",
   "engines": {
     "node": ">=20.0.0"
   }
