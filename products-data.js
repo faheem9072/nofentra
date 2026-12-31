@@ -45,7 +45,11 @@ window.NofentraFormat = {
   },
   thumb(product) {
     if (!product) return '';
-    return product.thumb || product.image || '';
+    return product.image || product.thumb || '';
+  },
+  hdImage(product) {
+    if (!product) return '';
+    return product.image || product.thumb || '';
   }
 };
 

@@ -2695,3 +2695,366 @@ button { cursor: pointer; background: none; border: 0; }
   z-index: 999 !important;
 }
 
+/* ==========================================================================
+   V33 NEW YEAR 2027 LAUNCH — Circular Range Medallions & Launch Card Strip
+   ========================================================================== */
+.ny-launch-section {
+  background: #FFFFFF;
+  padding: 18px 0 6px;
+}
+.ny-launch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(25, 93, 238, 0.22);
+  background: linear-gradient(90deg, #F3F7FF 0%, #FFFFFF 55%, #EFF4FF 100%);
+}
+.ny-launch-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.ny-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.ny-launch-left p {
+  font-size: 13.5px;
+  color: var(--text-body);
+}
+.ny-launch-left code {
+  background: rgba(25, 93, 238, 0.1);
+  color: var(--primary);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+.ny-launch-cta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+.ny-launch-cta:hover { text-decoration: underline; }
+
+.range-band {
+  padding: 46px 0 26px;
+  background: #FFFFFF;
+}
+.range-band-tight {
+  padding: 18px 0 54px;
+}
+.range-heading {
+  text-align: center;
+  font-family: var(--font);
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 32px;
+}
+.range-blue { color: var(--primary); }
+
+.range-grid {
+  display: grid;
+  gap: 20px 16px;
+  align-items: start;
+}
+.range-grid-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.range-grid-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+
+.medallion-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.medallion-circle {
+  width: 100%;
+  max-width: 146px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #ECEFF4;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s ease;
+}
+.medallion-circle img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  transition: transform 0.35s var(--ease);
+}
+.medallion-circle.is-studio img {
+  mix-blend-mode: multiply;
+}
+.medallion-circle.is-cover {
+  padding: 0;
+}
+.medallion-circle.is-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.medallion-card:hover .medallion-circle {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-sm);
+  border-color: rgba(25, 93, 238, 0.35);
+}
+.medallion-card:hover .medallion-circle img {
+  transform: scale(1.06);
+}
+.medallion-title {
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.28;
+}
+.medallion-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.medallion-card:hover .medallion-sub { color: var(--primary); }
+
+/* Horizontal Best Selling New Launches Track + Clean Studio Card Layout */
+.launches-head {
+  align-items: flex-end;
+  gap: 16px;
+}
+.launches-heading {
+  text-align: left;
+  margin-bottom: 0;
+  margin-top: 4px;
+}
+.launches-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.carousel-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  color: var(--text);
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.arrow-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #F4F7FF;
+}
+
+.launches-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding: 6px 2px 16px;
+  margin-top: 22px;
+}
+.launches-track .product-card {
+  flex: 0 0 calc(25% - 14px);
+  min-width: 265px;
+  scroll-snap-align: start;
+}
+
+/* Studio Product Card Styling Matching Clean Light E-Commerce Spec */
+.product-card {
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  background: #FFFFFF;
+}
+.product-media.is-studio {
+  background: #FFFFFF;
+  aspect-ratio: 1 / 1;
+  padding: 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+.product-media.is-studio img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  padding: 0;
+}
+.product-media.is-studio img.img-secondary {
+  position: absolute;
+  inset: 18px;
+  width: calc(100% - 36px);
+  height: calc(100% - 36px);
+  background: #FFFFFF;
+}
+.product-card:hover .product-media.is-studio img.img-primary {
+  transform: scale(1.04);
+}
+.product-body {
+  padding: 14px 16px 16px;
+  gap: 4px;
+}
+.product-meta-top {
+  margin-bottom: 2px;
+}
+.card-swatch-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 3px;
+}
+.product-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.product-spec {
+  margin-top: 2px;
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0;
+}
+.product-price-row {
+  margin-top: 8px;
+}
+.product-price {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.product-launch-row {
+  margin-top: 6px;
+}
+.launch-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(25, 93, 238, 0.1);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.product-card-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 10px;
+}
+.btn-quick-view {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: background 0.18s ease;
+}
+.btn-quick-view:hover { background: var(--secondary); }
+.product-card .atc-pill {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(25, 93, 238, 0.25);
+  background: #FFFFFF;
+  color: var(--primary);
+  font-size: 18px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.product-card .atc-pill:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+@media (max-width: 1120px) {
+  .range-grid-7,
+  .range-grid-8 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .launches-track .product-card {
+    flex: 0 0 calc(40% - 10px);
+  }
+}
+
+@media (max-width: 640px) {
+  .ny-launch-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px;
+  }
+  .range-band { padding: 30px 0 14px; }
+  .range-band-tight { padding: 12px 0 34px; }
+  .range-heading {
+    font-size: 21px;
+    margin-bottom: 18px;
+  }
+  .range-grid-7,
+  .range-grid-8 {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 14px;
+    padding-bottom: 6px;
+  }
+  .range-grid-7::-webkit-scrollbar,
+  .range-grid-8::-webkit-scrollbar { display: none; }
+  .medallion-card {
+    flex: 0 0 118px;
+    scroll-snap-align: start;
+  }
+  .medallion-circle { max-width: 112px; padding: 10px; }
+  .medallion-title { font-size: 12px; }
+  .medallion-sub { font-size: 11px; }
+
+  .launches-head { flex-direction: column; align-items: flex-start; }
+  .launches-right-controls { width: 100%; justify-content: space-between; }
+  .launches-track .product-card {
+    flex: 0 0 74%;
+    min-width: 225px;
+  }
+  .btn-quick-view,
+  .product-card .atc-pill { height: 44px; }
+  .product-card .atc-pill { width: 44px; }
+  .product-title { white-space: normal; }
+}
+

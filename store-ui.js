@@ -33,43 +33,53 @@ window.NofentraUI = (() => {
   }
 
   function buildProductCard(p) {
-    const thumbSrc = window.NofentraFormat.thumb(p);
-    const secondImg = (Array.isArray(p.gallery) && p.gallery[1]) ? p.gallery[1] : '';
-    const secondThumb = secondImg
-      ? (secondImg.startsWith('product-images/')
-          ? secondImg.replace('product-images/', 'assets/thumbs/')
-          : (secondImg.startsWith('assets/images/') && !secondImg.includes('/cards/') ? secondImg.replace('assets/images/', 'assets/images/cards/') : secondImg))
-      : '';
+    const thumbSrc = window.NofentraFormat.hdImage(p);
+    const secondThumb = (Array.isArray(p.gallery) && p.gallery[1]) ? p.gallery[1] : '';
     const isPriced = window.NofentraFormat.isPriced(p.price);
     const wishSet = new Set(window.NofentraAccount.getWishlist());
     const inWish = wishSet.has(p.id);
-    const swatches = Array.isArray(p.variants) && p.variants.length > 1
-      ? `<div class="card-swatches">${p.variants.slice(0, 5).map((v) => `<span class="card-swatch" style="background:${escHtml(v.color)};" title="${escHtml(v.label)}"></span>`).join('')}${p.variants.length > 5 ? `<span class="card-swatch-more">+${p.variants.length - 5}</span>` : ''}</div>`
-      : '';
+    const variantList = Array.isArray(p.variants) && p.variants.length ? p.variants : null;
+    const colourMeta = variantList
+      ? `<div class="card-swatches">${variantList.slice(0, 3).map((v) => `<span class="card-swatch" style="background:${escHtml(v.color)};" title="${escHtml(v.label)}"></span>`).join('')}<span class="card-swatch-label">${variantList.length} ${variantList.length === 1 ? 'colour' : 'colours'}</span></div>`
+      : `<div class="card-swatches"><span class="card-swatch" style="background:#195DEE;"></span><span class="card-swatch-label">Signature</span></div>`;
+    const catTagMap = {
+      'cookware': 'COOKWARE',
+      'knives-tools': 'KNIVES & TOOLS',
+      'pressure-cookers': 'PRESSURE COOKER',
+      'home-organisation': 'STEP BIN',
+      'hospitality-horeca': 'HORECA'
+    };
+    const catTag = catTagMap[p.category] || (p.subcategory || 'COLLECTION').toUpperCase();
+    const specLine = [p.series ? `Nofentra ${p.series.replace(/^The\s+/i, '')}` : '', Array.isArray(p.sizes) && p.sizes.length ? p.sizes.slice(0, 2).join(' • ') : '', p.serialNumber ? `SKU: ${p.serialNumber}` : ''].filter(Boolean).join(' • ');
+    const pillLabel = p.featured ? 'NEW 2027 LAUNCH' : (p.badge || p.subcategory || 'NOFENTRA');
 
     const card = document.createElement('article');
     card.className = 'product-card';
     card.innerHTML = `
-      <div class="product-media">
-        <span class="badge-blue">${escHtml(p.badge || p.subcategory)}</span>
+      <div class="product-media is-studio">
         <button class="wish-trigger ${inWish ? 'is-active' : ''}" type="button" data-wish="${escHtml(p.id)}" aria-label="${inWish ? 'Remove from saved' : 'Save item'}">
           <svg viewBox="0 0 24 24" fill="${inWish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-9.5-8.5C.6 9.4 2.2 5 6.3 5c2.2 0 3.7 1.2 4.7 2.6C12 6.2 13.5 5 15.7 5 19.8 5 21.4 9.4 19.5 12.5 17 16.5 12 21 12 21z"/></svg>
         </button>
-        <button class="qv-trigger" type="button" data-qv="${escHtml(p.id)}">Quick View</button>
         <a href="product.html?id=${encodeURIComponent(p.id)}" aria-label="View ${escHtml(p.shortTitle || p.title)}">
           <img class="img-primary" src="${escHtml(thumbSrc)}" alt="${escHtml(p.shortTitle || p.title)}" loading="lazy" decoding="async">
         </a>
       </div>
       <div class="product-body">
         <div class="product-meta-top">
-          <span class="product-series">${escHtml(p.subcategory || p.series)}</span>
-          ${swatches}
+          <span class="product-series">${escHtml(catTag)}</span>
+          ${colourMeta}
         </div>
         <h3 class="product-title"><a href="product.html?id=${encodeURIComponent(p.id)}">${escHtml(p.shortTitle || p.title)}</a></h3>
-        <p class="product-spec">${escHtml([Array.isArray(p.sizes) && p.sizes.length ? p.sizes.join(' • ') : (p.spec || p.series || ''), p.serialNumber ? `Serial: ${p.serialNumber}` : ''].filter(Boolean).join(' • '))}</p>
-        <div class="product-foot">
+        <p class="product-spec">${escHtml(specLine || 'Nofentra Signature Culinary Collection')}</p>
+        <div class="product-price-row">
           <span class="product-price ${isPriced ? '' : 'is-quote'}">${escHtml(formatPrice(p.price))}</span>
-          <button class="atc-pill" type="button" data-add="${escHtml(p.id)}">${isPriced ? 'Add to Cart' : 'Add to Bag'}</button>
+        </div>
+        <div class="product-launch-row">
+          <span class="launch-badge">${escHtml(pillLabel)}</span>
+        </div>
+        <div class="product-card-actions">
+          <button class="btn-quick-view" type="button" data-qv="${escHtml(p.id)}">QUICK VIEW</button>
+          <button class="atc-pill" type="button" data-add="${escHtml(p.id)}" title="${isPriced ? 'Add to Cart' : 'Add to Quote Bag'}" aria-label="${isPriced ? 'Add to Cart' : 'Add to Quote Bag'}">+</button>
         </div>
       </div>
     `;
@@ -143,7 +153,7 @@ window.NofentraUI = (() => {
         <div id="nofentraSharedShell">
           <div class="utility-bar">
             <div class="wrap utility-inner">
-              <span class="utility-welcome">Welcome to our Official Nofentra Store.</span>
+              <span class="utility-welcome">Welcome to Nofentra — New Year 2027 Flagship Store</span>
               <div class="utility-links">
                 <a href="category.html?cat=hospitality-horeca">Hospitality &amp; HORECA</a>
                 <a href="category.html">All Categories</a>
@@ -183,7 +193,7 @@ window.NofentraUI = (() => {
               </div>
             </header>
             <div class="announce-bar">
-              Complimentary Insured Delivery on Priced Orders Over ₹2,500 &nbsp;•&nbsp; Global Hospitality &amp; Kitchen Supply
+              New Year 2027 Launch Edition • Code <strong>BRAZIL10</strong> for 10% Off Priced Cutlery &nbsp;•&nbsp; Complimentary Insured Delivery Over ₹2,500
             </div>
           </div>
         </div>
@@ -254,7 +264,7 @@ window.NofentraUI = (() => {
             </div>
 
             <div class="footer-bottom">
-              <span>© 2026 Nofentra — Premium Kitchenware. All rights reserved.</span>
+              <span>© 2027 Nofentra — Premium Kitchenware. All rights reserved.</span>
               <div class="pay-badges">
                 <span class="pay-badge">UPI</span>
                 <span class="pay-badge">VISA</span>

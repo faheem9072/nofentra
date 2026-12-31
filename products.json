@@ -8,7 +8,7 @@
       "name": "Cookware",
       "shortName": "Cookware",
       "tagline": "Tri-ply stainless, ceramic-clad, cast iron, heritage alloy, and enameled Dutch ovens.",
-      "heroImage": "assets/thumbs/Bestow/Ecom shots/Red/Copy of LAH-08184.webp",
+      "heroImage": "product-images/Bestow/Full Range/LAH--3.webp",
       "subcategories": [
         "Aeion",
         "All-in-One Plus",
@@ -29,7 +29,7 @@
       "name": "Pressure Cookers",
       "shortName": "Pressure Cookers",
       "tagline": "Precision-sealed Aeion+ and Aero stainless steel pressure cookers from 1.5 L to 5.5 L.",
-      "heroImage": "assets/thumbs/Aero/India_Pressure_Cooker_Family_26073.webp",
+      "heroImage": "product-images/Aero/India_Pressure_Cooker_Family_26073.webp",
       "subcategories": [
         "Aeion+ Tri-Ply",
         "Aero Series"
@@ -40,7 +40,7 @@
       "name": "Knives & Kitchen Tools",
       "shortName": "Knives & Tools",
       "tagline": "Century forged blades, cured Polywood, Profissional Master butcher cutlery & Softta utensils.",
-      "heroImage": "assets/images/cards/knives-range.webp",
+      "heroImage": "assets/images/knives-range.webp",
       "subcategories": [
         "Carving & Tableware",
         "Chef & Forged",
@@ -55,7 +55,7 @@
       "name": "Home & Organisation",
       "shortName": "Home & Organisation",
       "tagline": "Architectural fingerprint-resistant stainless steel pedal step bins & dual recycling cans.",
-      "heroImage": "assets/thumbs/Step bin/Trash bins/family2.webp",
+      "heroImage": "product-images/Step bin/Trash bins/Trash_Bins_0649.webp",
       "subcategories": [
         "Stainless Step Bins"
       ]
@@ -65,7 +65,7 @@
       "name": "Hospitality & HORECA",
       "shortName": "Hospitality & HORECA",
       "tagline": "Commercial-grade triple-base stockpots, braziers, skillets, and cast iron for hotels & chefs.",
-      "heroImage": "assets/thumbs/HORECA/BDImg_26030402204131704351837/62625200PRMA004.webp",
+      "heroImage": "product-images/HORECA/61220091/61220091PRMA001.webp",
       "subcategories": [
         "Commercial Cookware"
       ]
@@ -73,11 +73,11 @@
   ],
   "heroSlides": [
     {
-      "badge": "Bestow • Enameled Cast Iron",
-      "eyebrow": "Heritage Slow Cooking",
-      "headline": "Built for the Hearth. Styled for the Table.",
-      "subtext": "Heavy enameled cast iron casseroles in Cobalt Blue, Forest Green & Crimson Red.",
-      "ctaText": "Shop Bestow Collection",
+      "badge": "New Year 2027 Launch • Cast Iron",
+      "eyebrow": "Nofentra 2027 Inaugural Edit",
+      "headline": "Begin 2027 With Precision Craft.",
+      "subtext": "Introducing Nofentra’s debut cookware & cutlery flagship — enameled cast iron, tri-ply steel, and balanced blades.",
+      "ctaText": "Explore Cast Iron",
       "ctaHref": "category.html?cat=cookware&sub=Bestow",
       "image": "product-images/Bestow/Full Range/LAH--3.webp"
     },
@@ -85,37 +85,37 @@
       "badge": "Heritage • Iron Alloy",
       "eyebrow": "Lightweight High-Heat Iron",
       "headline": "Crisp Searing. Effortless Control.",
-      "subtext": "Dosa tawas, paniyarakkal, square grill pans & deep kadais built for daily Indian kitchens.",
-      "ctaText": "Explore Heritage",
+      "subtext": "Naturally seasoned dosa tawas, grill pans & deep kadais engineered for everyday Indian & global kitchens.",
+      "ctaText": "Shop Heritage Iron",
       "ctaHref": "category.html?cat=cookware&sub=Heritage%20Iron%20Alloy",
       "image": "product-images/Heritage selected/Range shots - 7/LAH-09957.webp"
     },
     {
-      "badge": "Aeion & Fusao • Tri-Ply",
+      "badge": "Aeion & Fusao • Tri-Ply Steel",
       "eyebrow": "Multi-Layer Performance",
-      "headline": "Uniform Heat from Edge to Rim.",
-      "subtext": "Tri-ply stainless and ceramic-clad cookware across casserole, kadai, wok, and sauté profiles.",
-      "ctaText": "Shop Tri-Ply Cookware",
-      "ctaHref": "category.html?cat=cookware",
+      "headline": "Even Heat From Edge to Rim.",
+      "subtext": "Tri-ply stainless and ceramic-clad casseroles, kadais, woks, and sauce pans crafted for lifelong clarity.",
+      "ctaText": "Shop Tri-Ply Range",
+      "ctaHref": "category.html?cat=cookware&sub=Aeion",
       "image": "product-images/ambiente/Fusao/TPCC_Family_13245X.webp"
     },
     {
-      "badge": "Cutlery • Forged & Master Series",
-      "eyebrow": "Precision Kitchen Blades",
-      "headline": "Balanced Steel for Chef & Table.",
-      "subtext": "Century forged blocks, treated Polywood handles, Profissional Master blades & Softta silicone tools.",
+      "badge": "Cutlery • Century & Master Line",
+      "eyebrow": "Forged Kitchen Blades",
+      "headline": "Balanced Steel for Chef & Home.",
+      "subtext": "Sub-zero tempered chef knives, Polywood table sets, Profissional Master butcher blades & Softta tools.",
       "ctaText": "Shop Knives & Tools",
       "ctaHref": "category.html?cat=knives-tools",
       "image": "assets/images/knives-range.webp"
     },
     {
-      "badge": "Home & Hospitality",
-      "eyebrow": "Architectural Steel & HORECA",
-      "headline": "Engineered for Modern Spaces.",
-      "subtext": "Stainless steel pedal step bins (5 L – 49 L) & heavy-duty commercial HORECA cookware.",
-      "ctaText": "Browse Step Bins",
+      "badge": "2027 Modern Spaces • HORECA",
+      "eyebrow": "Architectural Steel & Commercial",
+      "headline": "Clean Form. Commercial Durability.",
+      "subtext": "Fingerprint-resistant stainless step bins (5 L – 49 L) & commercial HORECA cookware built for hotels and chefs.",
+      "ctaText": "Explore Step Bins & HORECA",
       "ctaHref": "category.html?cat=home-organisation",
-      "image": "product-images/Step bin/Trash bins/family2.webp"
+      "image": "product-images/Step bin/Trash bins/2.webp"
     }
   ],
   "products": [

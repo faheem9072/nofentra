@@ -71,26 +71,134 @@
     startAuto();
   }
 
-  // 2. Shop by Category Grid
-  const catGrid = document.getElementById('categoryCardsGrid');
-  if (catGrid) {
-    catGrid.innerHTML = (meta.categories || []).map((c) => {
-      const cnt = products.filter((p) => p.category === c.id).length;
-      return `
-        <a class="cat-card" href="category.html?cat=${encodeURIComponent(c.id)}">
-          <div class="cat-card-media">
-            <img src="${esc(c.heroImage)}" alt="${esc(c.name)}" loading="lazy" decoding="async">
-            <span class="cat-count-badge">${cnt} Products</span>
-          </div>
-          <div class="cat-card-body">
-            <h3>${esc(c.name)}</h3>
-            <p>${esc(c.tagline)}</p>
-            <span class="cat-explore-link">Shop Category →</span>
-          </div>
-        </a>
-      `;
-    }).join('');
+  // 2. Discover Our Cookware Range + Discover Our Knives, Kitchen Tools & Storage Range (Circular Medallions)
+  const COOKWARE_RANGES = [
+    {
+      title: 'Enamel Cast Iron Cookware',
+      sub: 'Explore Bestow Range',
+      href: 'category.html?cat=cookware&sub=Bestow',
+      img: 'product-images/Bestow/Full Range/LAH--3.webp',
+      fit: 'cover'
+    },
+    {
+      title: 'Premium Tri-Ply Cookware',
+      sub: 'Explore Aeion Range',
+      href: 'category.html?cat=cookware&sub=Aeion',
+      img: 'product-images/Aeion/Casserole/Copy of Casserole_20CM_ANGLED.webp',
+      fit: 'contain'
+    },
+    {
+      title: 'Natural Cast Iron Cookware',
+      sub: 'Explore Titanex Range',
+      href: 'category.html?cat=cookware&sub=Titanex',
+      img: 'product-images/Product imgs office/Titanex/Copy of IMG_2324.webp',
+      fit: 'cover'
+    },
+    {
+      title: 'Tri-Ply Ceramic Cookware',
+      sub: 'Explore Fusao Range',
+      href: 'category.html?cat=cookware&sub=Fusao',
+      img: 'product-images/ambiente/Fusao/TPCC_Family_13245X.webp',
+      fit: 'cover'
+    },
+    {
+      title: 'Advance Tri-Ply Pressure Cookers',
+      sub: 'Explore Aero & Aeion+',
+      href: 'category.html?cat=pressure-cookers',
+      img: 'product-images/Aero/India_Pressure_Cooker_Family_26073.webp',
+      fit: 'cover'
+    },
+    {
+      title: 'Heritage Iron Alloy Cookware',
+      sub: 'Explore Heritage Range',
+      href: 'category.html?cat=cookware&sub=Heritage%20Iron%20Alloy',
+      img: 'product-images/Heritage iron alloy/98052048.webp',
+      fit: 'contain'
+    },
+    {
+      title: 'Cold-Forged Non-Stick Pans',
+      sub: 'Explore Velo & Aura',
+      href: 'category.html?cat=cookware&sub=Velo',
+      img: 'product-images/Velo/CF_16CM_SAUCE_PAN_BLUE.webp',
+      fit: 'cover'
+    }
+  ];
+
+  const TOOLS_RANGES = [
+    {
+      title: 'Forged Chef Cutlery',
+      sub: 'Explore Century Series',
+      href: 'category.html?cat=knives-tools&sub=Chef%20%26%20Forged',
+      img: 'assets/images/hero-knife-cutout-2x.webp',
+      fit: 'contain-dark'
+    },
+    {
+      title: 'Polywood & Wood Knives',
+      sub: 'Explore Polywood Sets',
+      href: 'category.html?cat=knives-tools&sub=Polywood%20%26%20Natural%20Wood',
+      img: 'assets/images/knives-century.webp',
+      fit: 'cover'
+    },
+    {
+      title: 'Profissional Master Knives',
+      sub: 'Explore Butcher Line',
+      href: 'category.html?cat=knives-tools&sub=Profissional%20Master',
+      img: 'product-images/Knife Imgs/Profissional line/Product pictures/24609-000.webp',
+      fit: 'contain'
+    },
+    {
+      title: 'Chef Kits & Knife Rolls',
+      sub: 'Explore 5-Pc Roll Kit',
+      href: 'category.html?cat=knives-tools&sub=Profissional%20Master',
+      img: 'product-images/Knife Imgs/Profissional line/Product pictures/24699-816 Aberta.webp',
+      fit: 'contain'
+    },
+    {
+      title: 'Everyday Prep Cutlery',
+      sub: 'Explore Plenus Series',
+      href: 'category.html?cat=knives-tools&sub=Everyday%20Prep',
+      img: 'assets/images/knives-polywood.webp',
+      fit: 'cover'
+    },
+    {
+      title: 'Softta Kitchen Utensils',
+      sub: 'Explore Prep Gadgets',
+      href: 'category.html?cat=knives-tools&sub=Softta%20Utensils',
+      img: 'product-images/Softta/25850160PNMA001.webp',
+      fit: 'contain'
+    },
+    {
+      title: 'Stainless Steel Step Bins',
+      sub: 'Explore 5L–49L Range',
+      href: 'category.html?cat=home-organisation',
+      img: 'product-images/Step bin/Trash bins/Trash_Bins_0649.webp',
+      fit: 'contain'
+    },
+    {
+      title: 'Commercial HORECA Ware',
+      sub: 'Explore Hotel Supply',
+      href: 'category.html?cat=hospitality-horeca',
+      img: 'product-images/HORECA/61220091/61220091PRMA001.webp',
+      fit: 'cover'
+    }
+  ];
+
+  function renderRangeGrid(elId, items) {
+    const grid = document.getElementById(elId);
+    if (!grid) return;
+    grid.innerHTML = items.map((item) => `
+      <a class="medallion-card" href="${esc(item.href)}">
+        <div class="medallion-circle ${item.fit === 'cover' ? 'is-cover' : (item.fit === 'contain-dark' ? 'is-dark-cutout' : 'is-studio')}">
+          <img src="${esc(item.img)}" alt="${esc(item.title)}" loading="eager" decoding="async">
+        </div>
+        <h3 class="medallion-title">${esc(item.title)}</h3>
+        <span class="medallion-sub">${esc(item.sub)}</span>
+      </a>
+    `).join('');
   }
+
+  renderRangeGrid('cookwareRangeGrid', COOKWARE_RANGES);
+  renderRangeGrid('knivesRangeGrid', TOOLS_RANGES);
 
   // Series Quick Pills Strip
   const seriesWrap = document.getElementById('seriesQuickLinks');
@@ -123,17 +231,26 @@
     if (!featuredGrid) return;
     let list;
     if (activeFTab === 'all') {
-      const flagged = products.filter((p) => p.featured);
-      // Ensure broad representation across cookware, knives, pressure cookers, step bins, and HORECA
-      const seenCat = new Set();
-      const topPick = [];
-      flagged.forEach((p) => {
-        if (!seenCat.has(p.category) || topPick.length < 12) {
-          seenCat.add(p.category);
-          topPick.push(p);
-        }
-      });
-      list = topPick.slice(0, 12);
+      // Balanced showcase mix: flagship knives (with live pricing), cookware, cast iron, pressure cookers & step bins
+      const priorityIds = [
+        'knife-century-block',
+        'pro-24609',
+        'aeion-casserole',
+        'bestow-cobalt-blue',
+        'knife-churrasco-board',
+        'fusao-casserole',
+        'heritage-frypan-sm',
+        'aero-cooker-family',
+        'knife-polywood',
+        'softta-25859',
+        'stepbin-20l',
+        'horeca-61220091'
+      ];
+      const byId = new Map(products.map((p) => [p.id, p]));
+      const curated = priorityIds.map((id) => byId.get(id)).filter(Boolean);
+      const curatedIds = new Set(curated.map((p) => p.id));
+      const extras = products.filter((p) => p.featured && !curatedIds.has(p.id));
+      list = [...curated, ...extras].slice(0, 12);
     } else {
       const sub = products.filter((p) => p.category === activeFTab);
       const flagged = sub.filter((p) => p.featured);
@@ -151,7 +268,20 @@
     activeFTab = b.dataset.ftab;
     fTabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     renderFeatured();
+    if (featuredGrid) featuredGrid.scrollTo({ left: 0, behavior: 'smooth' });
   }));
+
+  document.getElementById('featPrevBtn')?.addEventListener('click', () => {
+    if (!featuredGrid) return;
+    const step = Math.max(290, Math.round(featuredGrid.clientWidth * 0.72));
+    featuredGrid.scrollBy({ left: -step, behavior: 'smooth' });
+  });
+  document.getElementById('featNextBtn')?.addEventListener('click', () => {
+    if (!featuredGrid) return;
+    const step = Math.max(290, Math.round(featuredGrid.clientWidth * 0.72));
+    featuredGrid.scrollBy({ left: step, behavior: 'smooth' });
+  });
+
   renderFeatured();
   window.addEventListener('nofentra:catalog-updated', () => {
     products.splice(0, products.length, ...(window.PRODUCTS || []));
