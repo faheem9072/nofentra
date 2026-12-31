@@ -18,6 +18,7 @@ export async function onRequest(context) {
     const body = await request.json();
     const customer = validateCustomer(body?.customer || body);
     const mode = String(body?.paymentMode || 'COD').trim();
+    const upiRef = String(body?.upiRef || '').trim().slice(0, 40);
     const calc = await computeAuthoritativeOrder({
       env,
       request,
@@ -26,6 +27,7 @@ export async function onRequest(context) {
     });
 
     const isQuote = calc.hasQuoteItems || mode.toLowerCase().includes('quote');
+    const isUpiQr = !isQuote && mode.toLowerCase().includes('upi');
     const orderRef = `NOF-${Date.now().toString(36).toUpperCase()}-${randomRefHex(2)}`;
 
     await fsSetDoc(env, 'orders', orderRef, {
@@ -36,11 +38,12 @@ export async function onRequest(context) {
       email: customer.email,
       address: `${customer.address} (${customer.pin})`,
       pin: customer.pin,
-      payment: isQuote ? 'Quote Request' : 'COD',
-      paymentStatus: isQuote ? 'quote_requested' : 'cod',
-      status: isQuote ? 'Quote Requested' : 'Pending',
+      payment: isQuote ? 'Quote Request' : (isUpiQr ? 'UPI QR — AL MAEDHA ENTERPRISES' : 'COD'),
+      paymentStatus: isQuote ? 'quote_requested' : (isUpiQr ? 'upi_qr_pending' : 'cod'),
+      status: isQuote ? 'Quote Requested' : (isUpiQr ? 'Pending UPI Verification' : 'Pending'),
       razorpayOrderId: '',
-      razorpayPaymentId: '',
+      razorpayPaymentId: isUpiQr ? upiRef : '',
+      upiRef: isUpiQr ? upiRef : '',
       amountPaise: calc.amountPaise,
       subtotal: calc.subtotalInr,
       discount: calc.discountInr,
@@ -54,7 +57,7 @@ export async function onRequest(context) {
     return jsonResponse({
       ok: true,
       orderRef,
-      status: isQuote ? 'Quote Requested' : 'Pending',
+      status: isQuote ? 'Quote Requested' : (isUpiQr ? 'Pending UPI Verification' : 'Pending'),
       breakdown: {
         subtotal: calc.subtotalInr,
         discount: calc.discountInr,
