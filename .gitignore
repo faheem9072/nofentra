@@ -10,3 +10,6 @@ desktop.ini
 .wrangler/
 .vercel
 node_modules/
+.backup-pre-launch-home/
+catelogue/
+catalogue-audit/

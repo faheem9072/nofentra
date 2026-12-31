@@ -24,12 +24,13 @@ export async function onRequest(context) {
 
   return jsonResponse(
     {
+      serverTime: Date.now(),
       firebaseReady,
       firebase: firebaseReady ? firebase : null,
       razorpayReady,
       razorpayKeyId: razorpayReady ? razorpayKeyId : ''
     },
     200,
-    { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300' }
+    { 'Cache-Control': 'no-store, no-cache, must-revalidate' }
   );
 }

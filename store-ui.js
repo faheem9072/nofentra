@@ -39,9 +39,31 @@ window.NofentraUI = (() => {
     const wishSet = new Set(window.NofentraAccount.getWishlist());
     const inWish = wishSet.has(p.id);
     const variantList = Array.isArray(p.variants) && p.variants.length ? p.variants : null;
+    const variantColorMap = {
+      'forest green': '#227B3D',
+      'crimson red': '#9E2121',
+      'cobalt blue': '#202E62',
+      'sand cream': '#E3D1B0',
+      'sea blue': '#9DC0D3',
+      'charcoal grey': '#545353',
+      'charcoal black': '#33332E',
+      'sage green': '#89A2A8',
+      'blue': '#3B82F6',
+      'red': '#C12733',
+      'green': '#15803D',
+      'grey': '#64748B',
+      'black': '#111827',
+      'white': '#E5E7EB',
+      'yellow': '#CA8A04',
+      'brown': '#78350F'
+    };
+    const singleVariantText = (!variantList && p.variant) ? String(p.variant).trim() : '';
+    const singleVarHex = singleVariantText ? (variantColorMap[singleVariantText.replace(/^Handle:\s*/i, '').toLowerCase()] || '#195DEE') : '#195DEE';
     const colourMeta = variantList
       ? `<div class="card-swatches">${variantList.slice(0, 3).map((v) => `<span class="card-swatch" style="background:${escHtml(v.color)};" title="${escHtml(v.label)}"></span>`).join('')}<span class="card-swatch-label">${variantList.length} ${variantList.length === 1 ? 'colour' : 'colours'}</span></div>`
-      : `<div class="card-swatches"><span class="card-swatch" style="background:#195DEE;"></span><span class="card-swatch-label">Signature</span></div>`;
+      : (singleVariantText
+          ? `<div class="card-swatches"><span class="card-swatch" style="background:${singleVarHex};" title="${escHtml(singleVariantText)}"></span><span class="card-swatch-label">${escHtml(singleVariantText)}</span></div>`
+          : `<div class="card-swatches"><span class="card-swatch" style="background:#195DEE;"></span><span class="card-swatch-label">Signature</span></div>`);
     const catTagMap = {
       'cookware': 'COOKWARE',
       'knives-tools': 'KNIVES & TOOLS',
@@ -50,8 +72,18 @@ window.NofentraUI = (() => {
       'hospitality-horeca': 'HORECA'
     };
     const catTag = catTagMap[p.category] || (p.subcategory || 'COLLECTION').toUpperCase();
-    const specLine = [p.series ? `Nofentra ${p.series.replace(/^The\s+/i, '')}` : '', Array.isArray(p.sizes) && p.sizes.length ? p.sizes.slice(0, 2).join(' • ') : '', p.serialNumber ? `SKU: ${p.serialNumber}` : ''].filter(Boolean).join(' • ');
-    const pillLabel = p.featured ? 'NEW 2027 LAUNCH' : (p.badge || p.subcategory || 'NOFENTRA');
+    const sizeBits = Array.isArray(p.sizes) && p.sizes.length ? p.sizes.slice(0, 2) : [];
+    if (p.capacity && !sizeBits.some((s) => s.toLowerCase() === String(p.capacity).toLowerCase())) {
+      sizeBits.push(p.capacity);
+    }
+    const specLine = [p.series ? `Nofentra ${p.series.replace(/^The\s+/i, '')}` : '', sizeBits.join(' • ')].filter(Boolean).join(' • ');
+    const skuLine = (p.serialNumber || '').trim()
+      ? `<div class="product-sku-line">SKU: <strong>${escHtml(p.serialNumber.trim())}</strong>${Array.isArray(p.sizeOptions) && p.sizeOptions.length > 1 ? ` <span>(${p.sizeOptions.length} sizes)</span>` : ''}</div>`
+      : '';
+    const cardPriceText = (isPriced && Array.isArray(p.sizeOptions) && p.sizeOptions.length > 1 && p.priceLabel && /^From\s/i.test(p.priceLabel))
+      ? window.NofentraFormat.mrp(p.price, p, p.priceLabel)
+      : window.NofentraFormat.mrp(p.price, p);
+    const pillLabel = p.featured ? 'BEST SELLER' : (p.badge || p.subcategory || 'NOFENTRA');
 
     const card = document.createElement('article');
     card.className = 'product-card';
@@ -71,8 +103,9 @@ window.NofentraUI = (() => {
         </div>
         <h3 class="product-title"><a href="product.html?id=${encodeURIComponent(p.id)}">${escHtml(p.shortTitle || p.title)}</a></h3>
         <p class="product-spec">${escHtml(specLine || 'Nofentra Signature Culinary Collection')}</p>
+        ${skuLine}
         <div class="product-price-row">
-          <span class="product-price ${isPriced ? '' : 'is-quote'}">${escHtml(formatPrice(p.price))}</span>
+          <span class="product-price ${isPriced ? '' : 'is-quote'}">${escHtml(cardPriceText)}</span>
         </div>
         <div class="product-launch-row">
           <span class="launch-badge">${escHtml(pillLabel)}</span>
@@ -153,7 +186,7 @@ window.NofentraUI = (() => {
         <div id="nofentraSharedShell">
           <div class="utility-bar">
             <div class="wrap utility-inner">
-              <span class="utility-welcome">Welcome to Nofentra — New Year 2027 Flagship Store</span>
+              <span class="utility-welcome">Welcome to Nofentra — Precision Kitchenware &amp; Forged Cutlery</span>
               <div class="utility-links">
                 <a href="category.html?cat=hospitality-horeca">Hospitality &amp; HORECA</a>
                 <a href="category.html">All Categories</a>
@@ -193,7 +226,7 @@ window.NofentraUI = (() => {
               </div>
             </header>
             <div class="announce-bar">
-              New Year 2027 Launch Edition • Code <strong>BRAZIL10</strong> for 10% Off Priced Cutlery &nbsp;•&nbsp; Complimentary Insured Delivery Over ₹2,500
+              Offer • Code <strong>LAUNCH10</strong> or <strong>BRAZIL10</strong> for 10% Off Priced Cutlery &nbsp;•&nbsp; Complimentary Insured Delivery Over ₹2,500
             </div>
           </div>
         </div>
@@ -370,6 +403,7 @@ window.NofentraUI = (() => {
 
           <div class="bag-footer">
             <div class="promo-chips" aria-label="Available promo codes">
+              <button class="promo-chip" type="button" data-promo-chip="LAUNCH10">LAUNCH10 • 10% Off</button>
               <button class="promo-chip" type="button" data-promo-chip="BRAZIL10">BRAZIL10 • 10% Off</button>
               <button class="promo-chip" type="button" data-promo-chip="CHEF15">CHEF15 • 15% Off ₹5k+</button>
             </div>
@@ -810,9 +844,11 @@ window.NofentraUI = (() => {
     const products = window.PRODUCTS || [];
     const term = q.trim().toLowerCase();
     const matches = term
-      ? products.filter((p) =>
-          `${p.title} ${p.shortTitle} ${p.serialNumber || ''} ${p.category} ${p.subcategory} ${p.series} ${p.id} ${p.desc || ''}`.toLowerCase().includes(term)
-        ).slice(0, 12)
+      ? products.filter((p) => {
+          const optSkus = (p.sizeOptions || []).map((o) => o.sku || '').join(' ');
+          const varSkus = (p.variants || []).map((v) => v.sku || '').join(' ');
+          return `${p.title} ${p.shortTitle} ${p.officialName || ''} ${p.serialNumber || ''} ${optSkus} ${varSkus} ${p.variant || ''} ${p.capacity || ''} ${p.category} ${p.subcategory} ${p.series} ${p.id} ${p.desc || ''}`.toLowerCase().includes(term);
+        }).slice(0, 12)
       : products.filter((p) => p.featured).slice(0, 8);
 
     if (!matches.length) {
@@ -820,15 +856,34 @@ window.NofentraUI = (() => {
       return;
     }
 
-    out.innerHTML = matches.map((p) => `
-      <a class="search-hit" href="product.html?id=${encodeURIComponent(p.id)}">
+    out.innerHTML = matches.map((p) => {
+      let dispSku = (p.serialNumber || '').trim();
+      let dispPrice = (isNaN(Number(p.price)) || !window.NofentraFormat.isPriced(p.price))
+        ? formatPrice(p.price)
+        : ((Array.isArray(p.sizeOptions) && p.sizeOptions.length > 1 && p.priceLabel)
+            ? window.NofentraFormat.mrp(p.price, p, p.priceLabel)
+            : window.NofentraFormat.mrp(p.price, p));
+      let dispHref = `product.html?id=${encodeURIComponent(p.id)}`;
+      if (term) {
+        const mv = (p.variants || []).find((v) => String(v.sku || '').toLowerCase().includes(term));
+        const mo = (p.sizeOptions || []).find((o) => String(o.sku || '').toLowerCase().includes(term));
+        const matched = mv || mo;
+        if (matched && matched.sku) {
+          dispSku = matched.sku;
+          if (window.NofentraFormat.isPriced(matched.price)) dispPrice = window.NofentraFormat.mrp(matched.price, p);
+          dispHref += `&sku=${encodeURIComponent(matched.sku)}`;
+        }
+      }
+      return `
+      <a class="search-hit" href="${dispHref}">
         <img src="${escHtml(window.NofentraFormat.thumb(p))}" alt="${escHtml(p.shortTitle)}" loading="lazy">
         <div>
           <strong>${escHtml(p.shortTitle || p.title)}</strong>
-          <span>${escHtml(p.subcategory)} • ${escHtml(formatPrice(p.price))}</span>
+          <span>${escHtml([p.subcategory, dispSku ? `SKU ${dispSku}` : '', dispPrice].filter(Boolean).join(' • '))}</span>
         </div>
       </a>
-    `).join('');
+    `;
+    }).join('');
   }
 
   function renderAccountDrawer() {
@@ -923,13 +978,13 @@ window.NofentraUI = (() => {
         bagItems.innerHTML = items.map((item) => {
           const unitPrice = window.NofentraFormat.isPriced(item.price)
             ? formatPrice(item.price * (item.qty || 1))
-            : 'Price on request';
+            : 'Price on Request';
           return `
             <div class="bag-item">
               <img src="${escHtml(item.image)}" alt="${escHtml(item.title)}" loading="lazy">
               <div style="flex:1;min-width:0;">
                 <strong style="display:block;font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(item.title)}</strong>
-                <span style="font-size:11.5px;color:var(--text-muted);display:block;">${[item.variant, item.size, item.engraving ? `Engrave: "${item.engraving}"` : ''].filter(Boolean).map(escHtml).join(' • ')}</span>
+                <span style="font-size:11.5px;color:var(--text-muted);display:block;">${[item.serialNumber ? `SKU ${item.serialNumber}` : '', item.variant, item.size, item.engraving ? `Engrave: "${item.engraving}"` : ''].filter(Boolean).map(escHtml).join(' • ')}</span>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:8px;">
                   <div class="qty-pill">
                     <button type="button" data-qty="${escHtml(item.key)}" data-d="-1">−</button>
@@ -961,7 +1016,7 @@ window.NofentraUI = (() => {
       document.getElementById('bagQuoteCount').textContent = `${totals.quoteCount} item(s)`;
     }
     const subEl = document.getElementById('bagSubtotal');
-    if (subEl) subEl.textContent = totals.subtotal > 0 ? formatPrice(totals.subtotal) : (totals.hasQuoteItems ? 'Price on request' : '₹0');
+    if (subEl) subEl.textContent = totals.subtotal > 0 ? formatPrice(totals.subtotal) : (totals.hasQuoteItems ? 'Price on Request' : '₹0');
 
     const discRow = document.getElementById('discountRow');
     if (discRow) {
@@ -978,13 +1033,13 @@ window.NofentraUI = (() => {
     window.dispatchEvent(badgeEvent);
   }
 
-  function addToCart(id) {
+  function addToCart(id, overrideOpts = {}) {
     const p = (window.PRODUCTS || []).find((x) => x.id === id);
     if (!p) return;
     window.NofentraCart.add({
       product: p,
-      variant: p.variants?.[0]?.label || '',
-      size: p.sizes?.[0] || ''
+      variant: overrideOpts.variant !== undefined ? overrideOpts.variant : (p.variants?.[0]?.label || ''),
+      size: overrideOpts.size !== undefined ? overrideOpts.size : (p.sizes?.[0] || '')
     });
     syncBag();
     openOverlay(document.getElementById('bagDrawer'));
@@ -994,28 +1049,105 @@ window.NofentraUI = (() => {
     const p = (window.PRODUCTS || []).find((x) => x.id === id);
     const qvContent = document.getElementById('qvContent');
     if (!p || !qvContent) return;
-    const isPriced = window.NofentraFormat.isPriced(p.price);
+    let qvVariant = Array.isArray(p.variants) && p.variants.length ? p.variants[0].label : '';
+    let qvSize = Array.isArray(p.sizes) && p.sizes.length ? p.sizes[0] : '';
+
+    const variantHtml = Array.isArray(p.variants) && p.variants.length
+      ? `<div class="qv-opt-group">
+           <span class="qv-opt-label">${escHtml(p.variantLabel || 'Finish')}: <strong id="qvVarText">${escHtml(qvVariant)}</strong></span>
+           <div class="qv-pill-row">${p.variants.map((v, i) =>
+             `<button class="qv-swatch" type="button" data-qv-var="${escHtml(v.label)}" aria-pressed="${i === 0}"><span class="qv-swatch-dot" style="background:${escHtml(v.color || '#195DEE')};"></span><span>${escHtml(v.label)}</span></button>`
+           ).join('')}</div>
+         </div>`
+      : (p.variant ? `<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">Variant: <strong>${escHtml(p.variant)}</strong></p>` : '');
+
+    const sizeHtml = Array.isArray(p.sizes) && p.sizes.length
+      ? `<div class="qv-opt-group">
+           <span class="qv-opt-label">Size / Option: <strong id="qvSizeText">${escHtml(qvSize)}</strong></span>
+           <div class="qv-pill-row">${p.sizes.map((s, i) =>
+             `<button class="qv-pill" type="button" data-qv-sz="${escHtml(s)}" aria-pressed="${i === 0}">${escHtml(s)}</button>`
+           ).join('')}</div>
+         </div>`
+      : '';
+
     qvContent.innerHTML = `
       <div class="checkout-grid" style="margin-top:0;align-items:center;">
         <div style="border-radius:16px;overflow:hidden;background:var(--surface);aspect-ratio:4/3;">
-          <img src="${escHtml(p.image)}" alt="${escHtml(p.title)}" style="width:100%;height:100%;object-fit:contain;padding:12px;">
+          <img id="qvImg" src="${escHtml(p.image)}" alt="${escHtml(p.title)}" style="width:100%;height:100%;object-fit:contain;padding:12px;">
         </div>
         <div>
           <span class="eyebrow">${escHtml(p.subcategory || p.series)}</span>
-          <h3 style="font-family:var(--font);font-weight:700;letter-spacing:-0.02em;font-size:28px;color:var(--text);line-height:1.15;">${escHtml(p.title)}</h3>
-          <p style="font-size:19px;font-weight:700;color:var(--primary);margin:10px 0;">${escHtml(formatPrice(p.price))}</p>
-          <p style="font-size:14px;color:var(--text-body);margin-bottom:14px;">${escHtml(p.desc || '')}</p>
-          ${Array.isArray(p.sizes) && p.sizes.length ? `<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:16px;">Sizes: ${escHtml(p.sizes.join(', '))}</p>` : ''}
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn-primary" type="button" id="qvAddBtn">${isPriced ? 'Add to Cart' : 'Add to Quote Bag'}</button>
-            <a class="btn-outline" href="product.html?id=${encodeURIComponent(p.id)}">Full Product Page →</a>
+          <h3 id="qvTitle" style="font-family:var(--font);font-weight:700;letter-spacing:-0.02em;font-size:26px;color:var(--text);line-height:1.18;">${escHtml(p.title)}</h3>
+          <p id="qvSku" style="font-size:12.5px;color:var(--text-muted);margin:6px 0 0;" hidden></p>
+          <p id="qvPrice" style="font-size:19px;font-weight:700;color:var(--primary);margin:10px 0;"></p>
+          <p style="font-size:14px;color:var(--text-body);margin-bottom:10px;">${escHtml(p.desc || '')}</p>
+          ${p.capacity ? `<p id="qvCapLine" style="font-size:12.5px;color:var(--text-muted);margin-bottom:6px;">Capacity: ${escHtml(p.capacity)}</p>` : ''}
+          ${variantHtml}
+          ${sizeHtml}
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <button class="btn-primary" type="button" id="qvAddBtn">Add to Cart</button>
+            <a id="qvFullLink" class="btn-outline" href="product.html?id=${encodeURIComponent(p.id)}">Full Product Page →</a>
           </div>
         </div>
       </div>
     `;
+
+    const syncQuickViewOption = () => {
+      const res = window.NofentraFormat.resolveOption(p, qvSize, qvVariant);
+      const activeSku = res.serialNumber || (p.serialNumber || '').trim();
+      const activePriced = window.NofentraFormat.isPriced(res.price);
+      const qvTitleEl = document.getElementById('qvTitle');
+      if (qvTitleEl) {
+        if (res.officialName && p.officialName && res.officialName !== p.officialName) {
+          const seriesPrefix = p.series && !res.officialName.toLowerCase().includes(p.series.toLowerCase().split(' ')[0]) ? `${p.series} ` : '';
+          qvTitleEl.textContent = `${seriesPrefix}${res.officialName}`;
+        } else {
+          qvTitleEl.textContent = p.title || p.shortTitle;
+        }
+      }
+      const skuEl = document.getElementById('qvSku');
+      if (skuEl) {
+        if (activeSku) {
+          skuEl.innerHTML = `SKU / Product Code: <strong>${escHtml(activeSku)}</strong>`;
+          skuEl.hidden = false;
+        } else {
+          skuEl.hidden = true;
+        }
+      }
+      const priceEl = document.getElementById('qvPrice');
+      if (priceEl) {
+        priceEl.textContent = window.NofentraFormat.mrp(res.price, p);
+        priceEl.classList.toggle('is-quote', !activePriced);
+      }
+      const imgEl = document.getElementById('qvImg');
+      if (imgEl && res.image) imgEl.src = res.image;
+      const addBtn = document.getElementById('qvAddBtn');
+      if (addBtn) addBtn.textContent = activePriced ? 'Add to Cart' : 'Add to Quote Bag';
+      const linkEl = document.getElementById('qvFullLink');
+      if (linkEl) linkEl.href = activeSku ? `product.html?id=${encodeURIComponent(p.id)}&sku=${encodeURIComponent(activeSku)}` : `product.html?id=${encodeURIComponent(p.id)}`;
+    };
+
+    qvContent.querySelectorAll('[data-qv-var]').forEach((btn) => btn.addEventListener('click', () => {
+      qvVariant = btn.dataset.qvVar;
+      qvContent.querySelectorAll('[data-qv-var]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const t = document.getElementById('qvVarText');
+      if (t) t.textContent = qvVariant;
+      syncQuickViewOption();
+    }));
+
+    qvContent.querySelectorAll('[data-qv-sz]').forEach((btn) => btn.addEventListener('click', () => {
+      qvSize = btn.dataset.qvSz;
+      qvContent.querySelectorAll('[data-qv-sz]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const t = document.getElementById('qvSizeText');
+      if (t) t.textContent = qvSize;
+      syncQuickViewOption();
+    }));
+
+    syncQuickViewOption();
+
     document.getElementById('qvAddBtn')?.addEventListener('click', () => {
       closeOverlay(document.getElementById('quickViewModal'));
-      addToCart(p.id);
+      addToCart(p.id, { variant: qvVariant, size: qvSize });
     });
     openOverlay(document.getElementById('quickViewModal'));
   }
@@ -1064,7 +1196,7 @@ window.NofentraUI = (() => {
       document.getElementById('coDiscountFee').textContent = `-${formatPrice(totals.discount)}`;
     }
     document.getElementById('coShipFee').textContent = totals.shipping === 0 ? 'Free / Quoted' : formatPrice(totals.shipping);
-    document.getElementById('coTotal').textContent = totals.total > 0 ? formatPrice(totals.total) : 'Price on request';
+    document.getElementById('coTotal').textContent = totals.total > 0 ? formatPrice(totals.total) : 'Price on Request';
     openOverlay(document.getElementById('checkoutModal'));
   }
 

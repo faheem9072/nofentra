@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Nofentra — New Year 2027 Kitchen Launch | Cookware, Forged Knives &amp; Home Essentials</title>
-  <meta name="description" content="Official Nofentra 2027 Store: Tri-ply cookware, enameled cast iron, Heritage iron alloy, pressure cookers, forged Brazilian knives, stainless step bins, and HORECA commercial ware.">
+  <title>Nofentra — Precision Cookware, Forged Knives &amp; Kitchen Essentials</title>
+  <meta name="description" content="Official Nofentra Store: Tri-ply stainless cookware, enameled cast iron, pressure cookers, forged chef knives, stainless step bins, and HORECA commercial ware.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#195DEE">
   <link rel="canonical" href="https://nofentra.com/">
@@ -14,14 +14,34 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nofentra">
   <meta property="og:url" content="https://nofentra.com/">
-  <meta property="og:title" content="Nofentra — Premium Cookware, Forged Knives &amp; Kitchen Essentials">
-  <meta property="og:description" content="Explore genuine Nofentra cookware collections, pressure cookers, forged Brazilian chef knives, Softta kitchen tools, step bins &amp; HORECA ware.">
-  <meta property="og:image" content="https://nofentra.com/assets/images/knives-range.webp">
+  <meta property="og:title" content="Nofentra — Precision Cookware, Forged Knives &amp; Kitchen Essentials">
+  <meta property="og:description" content="Explore genuine Nofentra cookware collections, pressure cookers, forged chef knives, kitchen utensils, step bins &amp; HORECA ware.">
+  <meta property="og:image" content="https://nofentra.com/assets/images/knives-century.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+  <script>
+    (function () {
+      var LAUNCH_MS = 1798792200000; // 2027-01-01T14:00:00+05:30
+      var NY_END_MS = 1799346600000; // 2027-01-08T00:00:00+05:30
+      var qs = new URLSearchParams(window.location.search);
+      var isTeam = qs.get('teamPreview') === 'nof2027';
+      var stage = isTeam ? (qs.get('stage') || 'cut') : '';
+      var root = document.documentElement;
+      if (isTeam) root.classList.add('is-team-preview');
+      if (stage === 'before' || stage === 'cut' || (!isTeam && Date.now() < LAUNCH_MS)) {
+        root.classList.add('launch-locked');
+        root.dataset.launchStage = stage || 'before';
+      } else if (stage === 'ny' || (!isTeam && Date.now() >= LAUNCH_MS && Date.now() < NY_END_MS)) {
+        root.classList.add('ny-active');
+        root.dataset.launchStage = 'ny';
+      } else {
+        root.dataset.launchStage = 'normal';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=37">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,12 +68,73 @@
   }
   </script>
 </head>
-<body>
-  <!-- Shared Utility Bar, Sticky Mega-Menu Header, Blue Announcement Ribbon -->
+<body class="home-page">
+  <!-- Automatic Launch Ceremony Curtain (Pre-Launch -> At Zero Knife Cut -> Hidden Forever After 2 PM IST) -->
+  <div class="launch-screen" id="launchScreen" role="dialog" aria-modal="true" aria-labelledby="launchHeadline">
+    <div class="launch-curtain launch-curtain-left" aria-hidden="true">
+      <div class="launch-spotlight launch-spotlight-left"></div>
+    </div>
+    <div class="launch-curtain launch-curtain-right" aria-hidden="true">
+      <div class="launch-spotlight launch-spotlight-right"></div>
+    </div>
+
+    <canvas class="launch-particles" id="launchParticles" aria-hidden="true"></canvas>
+    <canvas class="launch-confetti" id="launchConfetti" aria-hidden="true"></canvas>
+
+    <button class="launch-skip-btn" id="launchSkipBtn" type="button" hidden>Skip Intro →</button>
+
+    <div class="launch-stage-body" id="launchStageBody">
+      <div class="launch-logo-glow">
+        <img src="assets/images/nofentra-logo-light.png" alt="Nofentra" width="240" height="72" decoding="async">
+      </div>
+
+      <p class="launch-kicker" id="launchKicker">Official Store Opening • Jan 1 • 2:00 PM IST</p>
+      <h1 class="launch-headline" id="launchHeadline">Something sharp is coming</h1>
+
+      <div class="flip-clock" id="launchClock" role="timer" aria-label="Countdown to launch">
+        <div class="flip-unit">
+          <div class="flip-card" id="flipHours" data-val="00">
+            <span class="flip-half flip-top">00</span>
+            <span class="flip-half flip-bottom">00</span>
+          </div>
+          <span class="flip-label">Hours</span>
+        </div>
+        <span class="flip-sep" aria-hidden="true">:</span>
+        <div class="flip-unit">
+          <div class="flip-card" id="flipMinutes" data-val="00">
+            <span class="flip-half flip-top">00</span>
+            <span class="flip-half flip-bottom">00</span>
+          </div>
+          <span class="flip-label">Minutes</span>
+        </div>
+        <span class="flip-sep" aria-hidden="true">:</span>
+        <div class="flip-unit">
+          <div class="flip-card" id="flipSeconds" data-val="00">
+            <span class="flip-half flip-top">00</span>
+            <span class="flip-half flip-bottom">00</span>
+          </div>
+          <span class="flip-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="ribbon-stage" id="ribbonStage" aria-hidden="true">
+        <div class="ribbon-half ribbon-left"></div>
+        <div class="ribbon-knot"></div>
+        <div class="ribbon-half ribbon-right"></div>
+        <div class="ribbon-flash" id="ribbonFlash"></div>
+        <div class="launch-knife-wrap" id="launchKnife">
+          <span class="knife-slash-trail"></span>
+          <img src="assets/images/hero-knife-cutout-2x.webp" alt="" width="440" height="190">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Utility Bar, Sticky Mega-Menu Header, Offer Band -->
   <div id="siteChromeMount"></div>
 
   <main>
-    <!-- 1. Full-Width Hero Slider with Signature Right Blue Text Panel -->
+    <!-- 1. Hero Slider: Photo Left, Signature Blue Panel Right, Arrows, 5s Auto-Advance -->
     <section class="hero-slider-section" aria-label="Featured Collections Slider">
       <div class="hero-slider" id="heroSlider">
         <div class="hero-slides-track" id="heroSlidesTrack"></div>
@@ -66,127 +147,110 @@
         </button>
 
         <div class="hero-dots" id="heroDots" role="tablist" aria-label="Hero slide indicators"></div>
-
-        <a class="hero-float-pill" href="category.html">
-          <img src="assets/images/nofentra-mark.png" alt="" width="22" height="22">
-          <span>2027 Launch Collection • 222 Products →</span>
-        </a>
+        <div class="hero-progress-track" aria-hidden="true"><span class="hero-progress-fill" id="heroProgressFill"></span></div>
       </div>
     </section>
 
-    <!-- New Year 2027 Brand Debut Ribbon -->
-    <section class="ny-launch-section" aria-label="New Year 2027 Brand Launch">
-      <div class="wrap">
-        <div class="ny-launch-bar">
-          <div class="ny-launch-left">
-            <span class="ny-badge">NEW YEAR 2027 LAUNCH • JAN 1</span>
-            <p><strong>Welcome to Nofentra.</strong> Begin 2027 with inaugural cookware, forged blades &amp; stainless home essentials — save 10% on priced cutlery with code <code>BRAZIL10</code>.</p>
-          </div>
-          <a class="ny-launch-cta" href="#featured">Explore 2027 Launches →</a>
+    <!-- 2. New Year 2027 Section (Auto-visible Jan 1 2:00 PM IST through Jan 7; auto-hides Jan 8) -->
+    <section class="ny-section" id="nyLaunchSection" aria-label="New Year 2027 Highlights">
+      <canvas class="ny-fireworks-canvas" id="nyFireworksCanvas" aria-hidden="true"></canvas>
+      <div class="wrap ny-inner">
+        <div class="ny-header">
+          <h2 class="ny-heading">New Year. New Kitchen.</h2>
+          <span class="ny-year-badge">2027</span>
+        </div>
+
+        <div class="ny-cards-grid" id="nyCardsGrid">
+          <article class="ny-card is-active" data-ny-card="0">
+            <div class="ny-card-media">
+              <img src="assets/images/knives-century.webp" alt="Forged chef knives" loading="lazy" decoding="async">
+            </div>
+            <div class="ny-card-body">
+              <h3>Start sharp</h3>
+              <p>Forged chef knives &amp; precision blades. Save 10% on priced cutlery with code <strong>LAUNCH10</strong>.</p>
+              <a class="btn-primary ny-card-btn" href="category.html?cat=knives-tools" data-apply-promo="LAUNCH10">Shop Knives →</a>
+            </div>
+            <span class="ny-card-bar" aria-hidden="true"></span>
+          </article>
+
+          <article class="ny-card" data-ny-card="1">
+            <div class="ny-card-media">
+              <img src="product-images/Bestow/Full Range/LAH--3.webp" alt="Cookware collection" loading="lazy" decoding="async">
+            </div>
+            <div class="ny-card-body">
+              <h3>Cook something new</h3>
+              <p>Heavy tri-ply stainless steel, enameled cast iron, and non-stick vessels crafted for every stove.</p>
+              <a class="btn-primary ny-card-btn" href="category.html?cat=cookware">Explore Cookware →</a>
+            </div>
+            <span class="ny-card-bar" aria-hidden="true"></span>
+          </article>
+
+          <article class="ny-card" data-ny-card="2">
+            <div class="ny-card-media">
+              <img src="product-images/Step bin/Trash bins/family.webp" alt="Insured doorstep kitchenware delivery" loading="lazy" decoding="async">
+            </div>
+            <div class="ny-card-body">
+              <h3>Delivered to your door</h3>
+              <p>Free insured pan-India delivery on every order over ₹2,500, dispatched in protective packaging.</p>
+              <a class="btn-primary ny-card-btn" href="#featured">Shop Best Sellers →</a>
+            </div>
+            <span class="ny-card-bar" aria-hidden="true"></span>
+          </article>
+        </div>
+
+        <div class="ny-card-dots" id="nyCardDots" role="tablist" aria-label="New Year highlight cards">
+          <button class="ny-card-dot" type="button" role="tab" aria-selected="true" aria-label="Start sharp" data-ny-dot="0"></button>
+          <button class="ny-card-dot" type="button" role="tab" aria-selected="false" aria-label="Cook something new" data-ny-dot="1"></button>
+          <button class="ny-card-dot" type="button" role="tab" aria-selected="false" aria-label="Delivered to your door" data-ny-dot="2"></button>
         </div>
       </div>
     </section>
 
-    <!-- 2A. Discover Our Cookware Range (Circular Medallions Showcase) -->
-    <section class="range-band reveal" id="categories">
+    <!-- 3. Square Category Tiles -->
+    <section class="band-pad cat-tiles-band" id="categories">
       <div class="wrap">
-        <h1 class="range-heading">Discover Our Cookware <span class="range-blue">Range</span></h1>
-        <div class="range-grid range-grid-7" id="cookwareRangeGrid"></div>
+        <div class="section-head">
+          <h2 class="range-heading" style="margin-bottom:0;text-align:left;">Shop by <span class="range-blue">Category</span></h2>
+          <a class="btn-outline" href="category.html">All Categories →</a>
+        </div>
+        <div class="cat-tiles-grid" id="categoryTilesGrid"></div>
       </div>
     </section>
 
-    <!-- 2B. Discover Our Knives, Kitchen Tools & Essentials Range -->
-    <section class="range-band range-band-tight reveal" id="toolsRange">
-      <div class="wrap">
-        <h2 class="range-heading">Discover Our Knives, Kitchen Tools &amp; Storage <span class="range-blue">Range</span></h2>
-        <div class="range-grid range-grid-8" id="knivesRangeGrid"></div>
-        <div class="series-strip" id="seriesQuickLinks" aria-label="Browse product series"></div>
-      </div>
-    </section>
-
-    <!-- 3. New Year 2027 Best Selling Launches (Horizontal Scroll Carousel + Tabs) -->
-    <section class="band-pad band-surface reveal" id="featured">
+    <!-- 4. 8 Best Sellers -->
+    <section class="band-pad band-surface" id="featured">
       <div class="wrap">
         <div class="section-head launches-head">
-          <div>
-            <span class="eyebrow">Inaugural Edit • Launching Jan 1, 2027</span>
-            <h2 class="range-heading launches-heading">New Year Best Selling <span class="range-blue">New Launches</span></h2>
-          </div>
+          <h2 class="range-heading launches-heading">Best <span class="range-blue">Sellers</span></h2>
           <div class="launches-right-controls">
-            <div class="filter-pills" id="featuredTabs" role="tablist" aria-label="Filter featured products">
-              <button class="filter-pill" type="button" role="tab" aria-pressed="true" data-ftab="all">All</button>
-              <button class="filter-pill" type="button" role="tab" aria-pressed="false" data-ftab="cookware">Cookware</button>
-              <button class="filter-pill" type="button" role="tab" aria-pressed="false" data-ftab="knives-tools">Knives &amp; Tools</button>
-              <button class="filter-pill" type="button" role="tab" aria-pressed="false" data-ftab="pressure-cookers">Pressure Cookers</button>
-              <button class="filter-pill" type="button" role="tab" aria-pressed="false" data-ftab="home-organisation">Step Bins</button>
-              <button class="filter-pill" type="button" role="tab" aria-pressed="false" data-ftab="hospitality-horeca">HORECA</button>
+            <div class="carousel-arrows" id="featArrowsWrap" aria-label="Scroll best sellers">
+              <button class="arrow-btn" id="featPrevBtn" type="button" aria-label="Previous best sellers">←</button>
+              <button class="arrow-btn" id="featNextBtn" type="button" aria-label="Next best sellers">→</button>
             </div>
-            <div class="carousel-arrows" aria-label="Scroll launches">
-              <button class="arrow-btn" id="featPrevBtn" type="button" aria-label="Previous launch products">←</button>
-              <button class="arrow-btn" id="featNextBtn" type="button" aria-label="Next launch products">→</button>
-            </div>
+            <a class="btn-outline" id="featuredViewAllLink" href="category.html">View All →</a>
           </div>
         </div>
 
-        <div class="launches-track" id="featuredGrid"></div>
-
-        <div style="text-align:center;margin-top:30px;">
-          <a class="btn-primary" id="featuredViewAllLink" href="category.html">Explore Full 2027 Catalog →</a>
-        </div>
+        <div class="bestsellers-grid" id="featuredGrid"></div>
       </div>
     </section>
 
-    <!-- 4. New Brand Story & Craftsmanship -->
-    <section class="story-strip-band reveal" id="story">
+    <!-- 5. One Brand Story -->
+    <section class="story-strip-band" id="story">
       <div class="wrap">
         <div class="story-strip">
           <div class="crafted-video-box">
-            <img src="assets/images/forge-craft-anvil.webp" alt="Precision steel blade and culinary engineering" width="1344" height="756" loading="lazy" decoding="async">
+            <img src="assets/images/forge-craft-anvil.webp" alt="Forged steel chef blade on anvil" width="1344" height="756" loading="lazy" decoding="async">
           </div>
 
           <div class="crafted-copy">
-            <span class="eyebrow">A Brand Built for 2027 &amp; Beyond</span>
-            <h2 class="section-heading">New Name. Timeless Kitchen Craftsmanship.</h2>
-            <p>Nofentra launches this New Year with one clear promise: bring honest, heavy-gauge cookware, tri-ply stainless steel, sub-zero tempered chef blades, and architectural home steel into everyday kitchens — crafted cleanly without compromise.</p>
+            <span class="eyebrow">Built for Everyday Kitchens</span>
+            <h2 class="section-heading">Honest Steel. Balanced Craft.</h2>
+            <p>Nofentra brings heavy-gauge tri-ply cookware, enameled cast iron, sub-zero tempered chef blades, and architectural steel storage into Indian homes and professional kitchens — without shortcut materials.</p>
             <div class="crafted-actions">
-              <a class="btn-primary" href="category.html?cat=cookware">Explore Cookware</a>
-              <a class="btn-outline" href="category.html?cat=knives-tools">Explore Knives &amp; Tools</a>
+              <a class="btn-primary" href="category.html?cat=cookware">Shop Cookware</a>
+              <a class="btn-outline" href="category.html?cat=knives-tools">Shop Knives &amp; Tools</a>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Trust & Fulfillment Guarantees -->
-    <section class="trust-band reveal" aria-label="Nofentra guarantees">
-      <div class="wrap">
-        <div class="trust-grid">
-          <div class="trust-item">
-            <div class="trust-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <div><strong>Authentic Merchandise</strong><span>Real catalog photos &amp; genuine SKUs</span></div>
-          </div>
-
-          <div class="trust-item">
-            <div class="trust-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="14" height="11" rx="2"/><path d="M16 10h4l2 3v4h-6"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-            </div>
-            <div><strong>Fast Dispatch</strong><span>Protective packaging &amp; tracked transit</span></div>
-          </div>
-
-          <div class="trust-item">
-            <div class="trust-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13a5 5 0 0 1 0 10H9"/><path d="M7 6L3 10l4 4"/></svg>
-            </div>
-            <div><strong>Transparent Quotes</strong><span>Direct pricing &amp; HORECA support</span></div>
-          </div>
-
-          <div class="trust-item">
-            <div class="trust-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/></svg>
-            </div>
-            <div><strong>Specialist Support</strong><span>Direct WhatsApp order desk</span></div>
           </div>
         </div>
       </div>
@@ -196,10 +260,10 @@
   <!-- Shared Footer -->
   <div id="siteFooterMount"></div>
 
-  <script src="firebase-config.js?v=34"></script>
-  <script src="firebase-cloud.js?v=34"></script>
-  <script src="products-data.js?v=34"></script>
-  <script src="store-ui.js?v=34"></script>
-  <script src="app.js?v=34"></script>
+  <script src="firebase-config.js?v=37"></script>
+  <script src="firebase-cloud.js?v=37"></script>
+  <script src="products-data.js?v=37"></script>
+  <script src="store-ui.js?v=37"></script>
+  <script src="app.js?v=37"></script>
 </body>
 </html>

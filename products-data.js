@@ -24,6 +24,7 @@ window.PDP_CONFIG = {
     'Dispatched securely in protective packaging. Complimentary insured delivery on priced orders above ₹2,500. For "Price on request" cookware, commercial HORECA, or bulk orders, submit your cart or contact WhatsApp for an official quote.',
   coupons: {
     BRAZIL10: { code: 'BRAZIL10', percent: 10, minSubtotal: 0, label: '10% Welcome Offer' },
+    LAUNCH10: { code: 'LAUNCH10', percent: 10, minSubtotal: 0, label: '10% Launch Cutlery Offer' },
     CHEF15: { code: 'CHEF15', percent: 15, minSubtotal: 5000, label: '15% Suite Offer' }
   }
 };
@@ -38,7 +39,23 @@ window.NofentraFormat = {
     if (typeof p === 'number' && Number.isFinite(p) && p > 0) {
       return `₹${p.toLocaleString('en-IN')}`;
     }
-    return 'Price on request';
+    return 'Price on Request';
+  },
+  isCatalogueMrp(product) {
+    if (!product) return false;
+    return Boolean(
+      product.sourceCatalogue ||
+      (Array.isArray(product.sizeOptions) && product.sizeOptions.some((o) => typeof o.price === 'number' && o.price > 0)) ||
+      (Array.isArray(product.variants) && product.variants.some((v) => typeof v.price === 'number' && v.price > 0))
+    );
+  },
+  mrp(p, product = null, priceLabel = '') {
+    if (!(typeof p === 'number' && Number.isFinite(p) && p > 0)) return 'Price on Request';
+    const prefix = (!product || this.isCatalogueMrp(product)) ? 'MRP ' : '';
+    if (priceLabel && /^From\s/i.test(priceLabel)) {
+      return `${prefix}${priceLabel}`;
+    }
+    return `${prefix}₹${p.toLocaleString('en-IN')}`;
   },
   isPriced(p) {
     return typeof p === 'number' && Number.isFinite(p) && p > 0;
@@ -50,6 +67,34 @@ window.NofentraFormat = {
   hdImage(product) {
     if (!product) return '';
     return product.image || product.thumb || '';
+  },
+  resolveOption(product, size = '', variant = '') {
+    if (!product) return { price: null, serialNumber: '', image: '', capacity: '', officialName: '' };
+    let price = typeof product.price === 'number' && Number.isFinite(product.price) && product.price > 0 ? product.price : null;
+    let serialNumber = (product.serialNumber || '').trim();
+    let image = product.image || '';
+    let capacity = product.capacity || '';
+    let officialName = product.officialName || product.title || '';
+    if (size && Array.isArray(product.sizeOptions)) {
+      const opt = product.sizeOptions.find((o) => String(o.label || '').toLowerCase() === String(size).toLowerCase());
+      if (opt) {
+        if (typeof opt.price === 'number' && opt.price > 0) price = opt.price;
+        if (opt.sku) serialNumber = opt.sku;
+        if (opt.image) image = opt.image;
+        if (opt.capacity) capacity = opt.capacity;
+        if (opt.officialName) officialName = opt.officialName;
+      }
+    }
+    if (variant && Array.isArray(product.variants)) {
+      const v = product.variants.find((x) => String(x.label || '').toLowerCase() === String(variant).toLowerCase());
+      if (v) {
+        if (typeof v.price === 'number' && v.price > 0) price = v.price;
+        if (v.sku) serialNumber = v.sku;
+        if (v.image) image = v.image;
+        if (v.officialName) officialName = v.officialName;
+      }
+    }
+    return { price, serialNumber, image, capacity, officialName };
   }
 };
 
@@ -65,7 +110,7 @@ window.NofentraCatalog = {
 
     this._promise = (async () => {
       try {
-        const res = await fetch('products.json?v=32');
+        const res = await fetch('products.json?v=36');
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const baseProducts = Array.isArray(data.products) ? data.products : [];
@@ -77,15 +122,49 @@ window.NofentraCatalog = {
         };
         window.PRODUCTS = baseProducts;
 
-        // Connect to Firebase Firestore if configured
+        // Connect to Firebase Firestore if configured — merge carefully so stale cloud docs never wipe verified SKUs/MRPs
         if (window.NofentraCloud) {
           const cloudRes = await window.NofentraCloud.fetchProducts();
           if (cloudRes.source === 'firestore' && Array.isArray(cloudRes.products) && cloudRes.products.length) {
-            const orderMap = new Map(baseProducts.map((p, idx) => [p.id, idx]));
-            cloudRes.products.sort((a, b) => (orderMap.get(a.id) ?? 999999) - (orderMap.get(b.id) ?? 999999));
-            window.PRODUCTS = cloudRes.products;
+            const mergedMap = new Map(baseProducts.map((p) => [p.id, JSON.parse(JSON.stringify(p))]));
+            let missingInCloud = 0;
+            cloudRes.products.forEach((doc) => {
+              if (!doc || !doc.id) return;
+              const base = mergedMap.get(doc.id);
+              if (!base) {
+                mergedMap.set(doc.id, doc);
+              } else {
+                const next = { ...base, ...doc };
+                const isVerifiedPdfBase = Boolean(base.sourceCatalogue);
+                const docEditedAfterAudit = Boolean(doc.updatedAt && String(doc.updatedAt) > '2026-12-31T15:30:00Z');
+                if (isVerifiedPdfBase && !docEditedAfterAudit) {
+                  for (const key of ['officialName', 'title', 'shortTitle', 'serialNumber', 'price', 'priceLabel', 'sizeOptions', 'variants', 'variant', 'variantLabel', 'sizes', 'capacity', 'sourceCatalogue', 'availability']) {
+                    if (base[key] !== undefined) next[key] = base[key];
+                    else delete next[key];
+                  }
+                } else {
+                  if ((next.price === null || next.price === undefined) && typeof base.price === 'number' && base.price > 0) {
+                    next.price = base.price;
+                    next.priceLabel = base.priceLabel;
+                  }
+                  if (!(next.serialNumber || '').trim() && (base.serialNumber || '').trim()) {
+                    next.serialNumber = base.serialNumber;
+                  }
+                  if (!Array.isArray(next.sizeOptions) && Array.isArray(base.sizeOptions)) {
+                    next.sizeOptions = base.sizeOptions;
+                  }
+                  if (!Array.isArray(next.variants) && Array.isArray(base.variants)) {
+                    next.variants = base.variants;
+                  }
+                }
+                mergedMap.set(doc.id, next);
+              }
+            });
+            const cloudIds = new Set(cloudRes.products.map((d) => d?.id).filter(Boolean));
+            baseProducts.forEach((p) => { if (!cloudIds.has(p.id)) missingInCloud += 1; });
+            window.PRODUCTS = [...mergedMap.values()];
             this.source = 'firestore';
-            this.needsCloudSeed = false;
+            this.needsCloudSeed = missingInCloud > 0;
           } else if (cloudRes.source === 'empty_firestore') {
             this.source = 'json';
             this.needsCloudSeed = true;
@@ -95,8 +174,11 @@ window.NofentraCatalog = {
 
           const cloudCfg = await window.NofentraCloud.loadConfig();
           if (cloudCfg && typeof cloudCfg === 'object') {
+            const defaultCoupons = { ...window.PDP_CONFIG.coupons };
             Object.assign(window.PDP_CONFIG, cloudCfg);
-            if (cloudCfg.coupons) window.PDP_CONFIG.coupons = cloudCfg.coupons;
+            if (cloudCfg.coupons) {
+              window.PDP_CONFIG.coupons = { ...defaultCoupons, ...cloudCfg.coupons };
+            }
           }
         } else {
           window.NofentraStore.applySavedOverrides();
@@ -113,7 +195,7 @@ window.NofentraCatalog = {
 };
 
 window.NofentraStore = {
-  CATALOG_KEY: 'nofentra_catalog_v2',
+  CATALOG_KEY: 'nofentra_catalog_v4',
   CONFIG_KEY: 'nofentra_config_v1',
 
   init() {
@@ -123,8 +205,11 @@ window.NofentraStore = {
       if (savedCfg) {
         const parsed = JSON.parse(savedCfg);
         if (parsed && typeof parsed === 'object') {
+          const defaultCoupons = { ...window.PDP_CONFIG.coupons };
           Object.assign(window.PDP_CONFIG, parsed);
-          if (parsed.coupons) window.PDP_CONFIG.coupons = parsed.coupons;
+          if (parsed.coupons) {
+            window.PDP_CONFIG.coupons = { ...defaultCoupons, ...parsed.coupons };
+          }
         }
       }
     } catch {
@@ -338,7 +423,11 @@ window.NofentraCart = {
       if (!byId.size) return parsed;
       return parsed
         .filter((item) => byId.has(item.id))
-        .map((item) => ({ ...item, price: byId.get(item.id).price ?? null }));
+        .map((item) => {
+          const prod = byId.get(item.id);
+          const resolved = window.NofentraFormat.resolveOption(prod, item.size || '', item.variant || '');
+          return { ...item, price: resolved.price, serialNumber: resolved.serialNumber || item.serialNumber || '' };
+        });
     } catch {
       return [];
     }
@@ -357,17 +446,19 @@ window.NofentraCart = {
     if (existing) {
       existing.qty = (existing.qty || 1) + 1;
     } else {
+      const resolved = window.NofentraFormat.resolveOption(product, size, variant);
       const variantImg = product.variants?.find((v) => v.label === variant)?.image;
       items.push({
         key,
         id: product.id,
         title: product.shortTitle || product.title,
         series: product.series || product.subcategory,
-        image: product.thumb || variantImg || product.image,
+        image: resolved.image || product.thumb || variantImg || product.image,
         variant,
         size,
+        serialNumber: resolved.serialNumber,
         engraving: cleanEngraving,
-        price: typeof product.price === 'number' && product.price > 0 ? product.price : null,
+        price: resolved.price,
         qty: 1
       });
     }
@@ -421,7 +512,7 @@ window.NofentraCart = {
       return { ok: true, message: '' };
     }
     const cfg = window.PDP_CONFIG?.coupons?.[code];
-    if (!cfg) return { ok: false, message: 'Invalid code. Try BRAZIL10 or CHEF15.' };
+    if (!cfg) return { ok: false, message: 'Invalid code. Try LAUNCH10, BRAZIL10, or CHEF15.' };
     const sub = this.subtotal();
     if (cfg.minSubtotal && sub < cfg.minSubtotal) {
       return { ok: false, message: `${code} applies to priced subtotal of ₹${cfg.minSubtotal.toLocaleString('en-IN')}+.` };

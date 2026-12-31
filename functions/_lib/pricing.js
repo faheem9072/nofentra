@@ -53,9 +53,28 @@ export async function computeAuthoritativeOrder({ env, request, items, couponCod
       throw new Error(`Product "${id}" does not exist in catalog.`);
     }
 
-    // Strictly derive unit price from server database; ignore any frontend-sent price
-    const unitPrice = (typeof dbProd.price === 'number' && Number.isFinite(dbProd.price) && dbProd.price > 0)
-      ? Math.round(dbProd.price)
+    // Strictly derive unit price and SKU from server database (matching size/variant options when present)
+    let rawPrice = dbProd.price;
+    let resolvedSku = String(dbProd.serialNumber || '').trim();
+    const selSize = String(raw?.size || '').trim();
+    const selVariant = String(raw?.variant || '').trim();
+    if (selSize && Array.isArray(dbProd.sizeOptions)) {
+      const opt = dbProd.sizeOptions.find((o) => String(o.label || '').toLowerCase() === selSize.toLowerCase());
+      if (opt) {
+        if (typeof opt.price === 'number' && opt.price > 0) rawPrice = opt.price;
+        if (opt.sku) resolvedSku = String(opt.sku).trim();
+      }
+    }
+    if (selVariant && Array.isArray(dbProd.variants)) {
+      const v = dbProd.variants.find((x) => String(x.label || '').toLowerCase() === selVariant.toLowerCase());
+      if (v) {
+        if (typeof v.price === 'number' && v.price > 0) rawPrice = v.price;
+        if (v.sku) resolvedSku = String(v.sku).trim();
+      }
+    }
+
+    const unitPrice = (typeof rawPrice === 'number' && Number.isFinite(rawPrice) && rawPrice > 0)
+      ? Math.round(rawPrice)
       : null;
 
     if (unitPrice === null) {
@@ -67,7 +86,7 @@ export async function computeAuthoritativeOrder({ env, request, items, couponCod
     verifiedItems.push({
       id: dbProd.id || id,
       title: String(dbProd.shortTitle || dbProd.title || id).slice(0, 140),
-      serialNumber: String(dbProd.serialNumber || '').slice(0, 60),
+      serialNumber: resolvedSku.slice(0, 60),
       variant: String(raw?.variant || '').slice(0, 60),
       size: String(raw?.size || '').slice(0, 60),
       engraving: String(raw?.engraving || '').slice(0, 24),

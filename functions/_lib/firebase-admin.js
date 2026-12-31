@@ -293,16 +293,32 @@ async function loadAssetCatalogMap(env, request) {
 }
 
 export async function loadAuthoritativeProduct(env, request, productId, assetMapCache = null) {
+  const map = assetMapCache || (await loadAssetCatalogMap(env, request).catch(() => null));
+  const fallback = map ? (map.get(productId) || null) : null;
   if (hasAdminEnv(env)) {
     try {
       const doc = await fsGetDoc(env, 'products', productId);
-      if (doc) return doc;
+      if (doc) {
+        if (!fallback) return doc;
+        const isVerifiedPdfBase = Boolean(fallback.sourceCatalogue);
+        const docEditedAfterAudit = Boolean(doc.updatedAt && String(doc.updatedAt) > '2026-12-31T15:30:00Z');
+        if (isVerifiedPdfBase && !docEditedAfterAudit) {
+          return { ...doc, ...fallback };
+        }
+        return {
+          ...fallback,
+          ...doc,
+          price: (typeof doc.price === 'number' && doc.price > 0) ? doc.price : fallback.price,
+          serialNumber: (doc.serialNumber || '').trim() || fallback.serialNumber || '',
+          sizeOptions: Array.isArray(doc.sizeOptions) ? doc.sizeOptions : fallback.sizeOptions,
+          variants: Array.isArray(doc.variants) ? doc.variants : fallback.variants
+        };
+      }
     } catch {
       /* fall through only when product doc isn't seeded yet */
     }
   }
-  const map = assetMapCache || (await loadAssetCatalogMap(env, request));
-  return map.get(productId) || null;
+  return fallback;
 }
 
 export async function loadAuthoritativeCatalogMap(env, request) {
@@ -315,6 +331,7 @@ export async function loadAuthoritativeConfig(env) {
     shippingFlatFee: 199,
     coupons: {
       BRAZIL10: { code: 'BRAZIL10', percent: 10, minSubtotal: 0 },
+      LAUNCH10: { code: 'LAUNCH10', percent: 10, minSubtotal: 0 },
       CHEF15: { code: 'CHEF15', percent: 15, minSubtotal: 5000 }
     }
   };
@@ -322,10 +339,14 @@ export async function loadAuthoritativeConfig(env) {
     try {
       const cfg = await fsGetDoc(env, 'config', 'store');
       if (cfg) {
+        const mergedCoupons = { ...defaults.coupons, ...(cfg.coupons || {}) };
+        if (!mergedCoupons.LAUNCH10) {
+          mergedCoupons.LAUNCH10 = defaults.coupons.LAUNCH10;
+        }
         return {
           freeShippingThreshold: Number(cfg.freeShippingThreshold ?? defaults.freeShippingThreshold),
           shippingFlatFee: Number(cfg.shippingFlatFee ?? defaults.shippingFlatFee),
-          coupons: cfg.coupons || defaults.coupons
+          coupons: mergedCoupons
         };
       }
     } catch {

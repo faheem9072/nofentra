@@ -114,7 +114,9 @@
       if (pr === 'quote' && isPriced) return false;
       if (vr === 'variants' && !(Array.isArray(p.variants) && p.variants.length > 1)) return false;
       if (q) {
-        const hay = `${p.title} ${p.shortTitle} ${p.serialNumber || ''} ${p.category} ${p.subcategory} ${p.series} ${p.id} ${p.desc || ''} ${(p.sizes || []).join(' ')}`.toLowerCase();
+        const optSkus = (p.sizeOptions || []).map((o) => o.sku || '').join(' ');
+        const varSkus = (p.variants || []).map((v) => v.sku || '').join(' ');
+        const hay = `${p.title} ${p.shortTitle} ${p.officialName || ''} ${p.serialNumber || ''} ${optSkus} ${varSkus} ${p.variant || ''} ${p.capacity || ''} ${p.category} ${p.subcategory} ${p.series} ${p.id} ${p.desc || ''} ${(p.sizes || []).join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -127,7 +129,14 @@
     } else if (sort === 'price-desc') {
       list = [...list].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
     } else {
-      list = [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+      list = [...list].sort((a, b) => {
+        const featDiff = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+        if (featDiff !== 0) return featDiff;
+        const aVer = Number(Boolean((a.serialNumber || '').trim() && window.NofentraFormat.isPriced(a.price)));
+        const bVer = Number(Boolean((b.serialNumber || '').trim() && window.NofentraFormat.isPriced(b.price)));
+        if (bVer !== aVer) return bVer - aVer;
+        return Number(window.NofentraFormat.isPriced(b.price)) - Number(window.NofentraFormat.isPriced(a.price));
+      });
     }
     return list;
   }

@@ -39,7 +39,7 @@
       '@type': 'Product',
       '@id': `${canonUrl}#product`,
       name: product.title || displayName,
-      sku: product.id,
+      sku: product.serialNumber || product.id,
       category: product.subcategory || (catMeta ? catMeta.name : 'Kitchenware'),
       image: galleryAbs,
       description: product.desc || product.title,
@@ -89,40 +89,35 @@
   const serialEl = document.getElementById('pdpSerial');
   if (serialEl) {
     if ((product.serialNumber || '').trim()) {
-      serialEl.textContent = `Serial No: ${product.serialNumber.trim()}`;
+      serialEl.textContent = `SKU / Product Code: ${product.serialNumber.trim()}`;
       serialEl.hidden = false;
     } else {
       serialEl.hidden = true;
     }
   }
   const priceEl = document.getElementById('pdpPrice');
-  priceEl.textContent = window.NofentraFormat.price(product.price);
+  priceEl.textContent = window.NofentraFormat.mrp(product.price, product);
   if (!isPriced) priceEl.classList.add('is-quote');
 
   window.addEventListener('nofentra:catalog-updated', () => {
     const fresh = (window.PRODUCTS || []).find((p) => p.id === product.id);
     if (!fresh) return;
-    document.getElementById('pdpTitle').textContent = fresh.title || fresh.shortTitle;
-    if (serialEl) {
-      if ((fresh.serialNumber || '').trim()) {
-        serialEl.textContent = `Serial No: ${fresh.serialNumber.trim()}`;
-        serialEl.hidden = false;
-      } else {
-        serialEl.hidden = true;
-      }
-    }
-    const freshPriced = window.NofentraFormat.isPriced(fresh.price);
-    priceEl.textContent = window.NofentraFormat.price(fresh.price);
-    priceEl.classList.toggle('is-quote', !freshPriced);
+    Object.assign(product, fresh);
+    document.getElementById('pdpTitle').textContent = product.title || product.shortTitle;
+    if (typeof syncResolvedOption === 'function') syncResolvedOption();
   });
 
   // Delivery note & Consultation link
   const deliveryEl = document.getElementById('deliveryNote');
   const consultEl = document.getElementById('consultLink');
   if (deliveryEl) {
-    deliveryEl.textContent = isPriced
-      ? (cfg.deliveryNote || '')
-      : 'Available for individual orders & hospitality inquiries. Add to bag to request a quote or chat on WhatsApp.';
+    if (isPriced) {
+      deliveryEl.textContent = cfg.deliveryNote || '';
+    } else if (product.availability === 'on_demand') {
+      deliveryEl.textContent = 'Available on demand for hospitality & bulk orders. Add to quote bag or chat on WhatsApp for pricing and lead time.';
+    } else {
+      deliveryEl.textContent = 'Available for individual orders & hospitality inquiries. Add to bag to request a quote or chat on WhatsApp.';
+    }
   }
   if (consultEl) {
     consultEl.textContent = cfg.consultationText || 'Chat on WhatsApp';
@@ -165,7 +160,7 @@
     if (galleryThumbs) {
       galleryThumbs.innerHTML = activeGallery.length > 1
         ? activeGallery.map((src, i) => {
-            const thumbUrl = src.startsWith('product-images/') ? src.replace('product-images/', 'assets/thumbs/') : src;
+            const thumbUrl = (i === 0 && product.thumb) ? product.thumb : src;
             return `<button class="gallery-thumb-btn" type="button" aria-current="${i === 0}" data-thumb-idx="${i}"><img src="${esc(thumbUrl)}" alt="" loading="lazy"></button>`;
           }).join('')
         : '';
@@ -200,12 +195,87 @@
   const variantBlock = document.getElementById('variantBlock');
   const variantLabel = document.getElementById('variantLabel');
   const swatchRow = document.getElementById('swatchRow');
+
+  // Sizes (hide cleanly when none verified)
+  const hasMultipleSizes = Array.isArray(product.sizes) && product.sizes.length > 1;
+  let selectedSize = Array.isArray(product.sizes) && product.sizes.length ? product.sizes[0] : null;
+  const requestedSku = (params.get('sku') || '').replace(/\//g, '').trim().toLowerCase();
+  if (requestedSku) {
+    if (Array.isArray(product.variants)) {
+      const mVar = product.variants.find((v) => String(v.sku || '').replace(/\//g, '').trim().toLowerCase() === requestedSku);
+      if (mVar) selectedVariant = mVar;
+    }
+    if (Array.isArray(product.sizeOptions)) {
+      const mOpt = product.sizeOptions.find((o) => String(o.sku || '').replace(/\//g, '').trim().toLowerCase() === requestedSku);
+      if (mOpt && mOpt.label) selectedSize = mOpt.label;
+    }
+  }
+  const sizeBlock = document.getElementById('sizeBlock');
+  const selectedSizeText = document.getElementById('selectedSizeText');
+  const sizeRow = document.getElementById('sizeRow');
+  const sizeError = document.getElementById('sizeError');
+
+  function syncResolvedOption() {
+    const resolved = window.NofentraFormat.resolveOption(product, selectedSize || '', selectedVariant?.label || '');
+    const activeSku = resolved.serialNumber || (product.serialNumber || '').trim();
+    const activePrice = resolved.price;
+    const activePriced = window.NofentraFormat.isPriced(activePrice);
+
+    const titleEl = document.getElementById('pdpTitle');
+    if (titleEl && resolved.officialName && product.officialName && resolved.officialName !== product.officialName) {
+      const seriesPrefix = product.series && !resolved.officialName.toLowerCase().includes(product.series.toLowerCase().split(' ')[0]) ? `${product.series} ` : '';
+      titleEl.textContent = `${seriesPrefix}${resolved.officialName}`;
+    } else if (titleEl) {
+      titleEl.textContent = product.title || displayName;
+    }
+
+    if (serialEl) {
+      if (activeSku) {
+        serialEl.textContent = `SKU / Product Code: ${activeSku}`;
+        serialEl.hidden = false;
+      } else {
+        serialEl.hidden = true;
+      }
+    }
+    if (priceEl) {
+      priceEl.textContent = window.NofentraFormat.mrp(activePrice, product);
+      priceEl.classList.toggle('is-quote', !activePriced);
+    }
+    const addBtnEl = document.getElementById('addToCartBtn');
+    if (addBtnEl) {
+      addBtnEl.textContent = activePriced ? 'Add to Cart' : 'Add to Quote Bag';
+    }
+    const specListEl = document.getElementById('accDetailsSpecs');
+    if (specListEl) {
+      const capShow = resolved.capacity || product.capacity;
+      const officialShow = resolved.officialName || product.officialName;
+      const lines = [
+        officialShow && officialShow !== titleEl?.textContent ? `Official Catalogue Name: ${officialShow}` : '',
+        activeSku ? `Product Code / SKU: ${activeSku}` : '',
+        product.series ? `Series: ${product.series}` : '',
+        capShow ? `Capacity: ${capShow}` : '',
+        (selectedVariant?.label || product.variant) ? `Variant: ${selectedVariant?.label || product.variant}` : '',
+        product.ean ? `EAN Barcode: ${product.ean}` : '',
+        product.packUnits ? `Master Pack Units: ${product.packUnits}` : '',
+        product.steelType ? `Material / Steel: ${product.steelType}` : '',
+        product.bladeLength ? `Scale / Length: ${product.bladeLength}` : '',
+        product.handleMaterial ? `Handle: ${product.handleMaterial}` : '',
+        product.weight ? `Weight: ${product.weight}` : '',
+        product.bestUse ? `Recommended Use: ${product.bestUse}` : '',
+        product.sourceCatalogue ? `Source Catalogue: ${product.sourceCatalogue}` : '',
+        ...(Array.isArray(product.boxContents) ? product.boxContents.map((b) => `Included: ${b}`) : [])
+      ].filter(Boolean);
+      specListEl.innerHTML = lines.map((line) => `<li>${esc(line)}</li>`).join('');
+    }
+    return resolved;
+  }
+
   if (Array.isArray(product.variants) && product.variants.length) {
     const lbl = product.variantLabel || 'Finish';
     const syncLbl = () => { variantLabel.innerHTML = `${esc(lbl)}: <strong>${esc(selectedVariant.label)}</strong>`; };
     syncLbl();
     swatchRow.innerHTML = product.variants.map((v, i) => `
-      <button class="swatch-btn" type="button" aria-label="${esc(lbl)}: ${esc(v.label)}" aria-pressed="${i === 0}" data-v="${i}">
+      <button class="swatch-btn" type="button" aria-label="${esc(lbl)}: ${esc(v.label)}" aria-pressed="${v === selectedVariant}" data-v="${i}">
         <span class="swatch-dot" style="background:${esc(v.color)};"></span>
       </button>
     `).join('');
@@ -213,19 +283,16 @@
       selectedVariant = product.variants[Number(btn.dataset.v)];
       swatchRow.querySelectorAll('.swatch-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       syncLbl();
-      if (selectedVariant.image) buildGallery(selectedVariant.image);
+      const res = syncResolvedOption();
+      if (selectedVariant.image || res.image) buildGallery(selectedVariant.image || res.image);
     }));
+  } else if (product.variant) {
+    variantBlock.hidden = false;
+    variantLabel.innerHTML = `Variant: <strong>${esc(product.variant)}</strong>`;
+    swatchRow.innerHTML = '';
   } else {
     variantBlock.hidden = true;
   }
-
-  // Sizes (hide cleanly when none verified)
-  const hasMultipleSizes = Array.isArray(product.sizes) && product.sizes.length > 1;
-  let selectedSize = Array.isArray(product.sizes) && product.sizes.length === 1 ? product.sizes[0] : null;
-  const sizeBlock = document.getElementById('sizeBlock');
-  const selectedSizeText = document.getElementById('selectedSizeText');
-  const sizeRow = document.getElementById('sizeRow');
-  const sizeError = document.getElementById('sizeError');
 
   if (Array.isArray(product.sizes) && product.sizes.length) {
     selectedSizeText.textContent = selectedSize || 'Select';
@@ -237,14 +304,17 @@
       selectedSizeText.textContent = selectedSize;
       sizeError.hidden = true;
       sizeRow.querySelectorAll('.size-pill').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const res = syncResolvedOption();
+      if (res.image) buildGallery(res.image);
     }));
   } else {
     sizeBlock.hidden = true;
   }
 
+  syncResolvedOption();
+
   // Add to Cart / Quote Bag + Wishlist
   const addBtn = document.getElementById('addToCartBtn');
-  addBtn.textContent = isPriced ? 'Add to Cart' : 'Add to Quote Bag';
   addBtn.addEventListener('click', () => {
     if (hasMultipleSizes && !selectedSize) {
       sizeError.textContent = cfg.selectSizePrompt || 'Please select a size';
@@ -275,13 +345,19 @@
 
   // Accordions (hide missing fields cleanly)
   const specLines = [
-    product.serialNumber ? `Serial Number: ${product.serialNumber}` : '',
+    product.officialName && product.officialName !== product.title ? `Official Catalogue Name: ${product.officialName}` : '',
+    product.serialNumber ? `Product Code / SKU: ${product.serialNumber}` : '',
     product.series ? `Series: ${product.series}` : '',
+    product.capacity ? `Capacity: ${product.capacity}` : '',
+    product.variant ? `Variant: ${product.variant}` : '',
+    product.ean ? `EAN Barcode: ${product.ean}` : '',
+    product.packUnits ? `Master Pack Units: ${product.packUnits}` : '',
     product.steelType ? `Material / Steel: ${product.steelType}` : '',
     product.bladeLength ? `Scale / Length: ${product.bladeLength}` : '',
     product.handleMaterial ? `Handle: ${product.handleMaterial}` : '',
     product.weight ? `Weight: ${product.weight}` : '',
     product.bestUse ? `Recommended Use: ${product.bestUse}` : '',
+    product.sourceCatalogue ? `Source Catalogue: ${product.sourceCatalogue}` : '',
     ...(Array.isArray(product.boxContents) ? product.boxContents.map((b) => `Included: ${b}`) : [])
   ].filter(Boolean);
 
@@ -357,5 +433,6 @@
     rel.slice(0, 4).forEach((r) => relatedGrid.appendChild(window.NofentraUI.buildProductCard(r)));
   }
 
-  buildGallery(selectedVariant?.image || product.image);
+  const initRes = syncResolvedOption();
+  buildGallery(selectedVariant?.image || initRes.image || product.image);
 })();
