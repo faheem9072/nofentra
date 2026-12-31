@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact Us — Nofentra</title>
+  <meta name="description" content="Contact Nofentra (https://nofentra.com): PKS Tower, NH 66 Bypass, Service Road, Ramanattukara, Kozhikode, Kerala - 673633. Phone/WhatsApp: +91 79027 77500, Email: md@almaedha.com.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#195DEE">
+  <link rel="canonical" href="https://nofentra.com/contact-us.html">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=26">
+  <link rel="apple-touch-icon" href="assets/images/nofentra-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=34">
+</head>
+<body>
+  <div id="siteChromeMount"></div>
+
+  <main>
+    <section class="policy-hero">
+      <div class="wrap policy-hero-inner">
+        <nav class="cat-crumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="crumb-sep">/</span>
+          <span>Contact Us</span>
+        </nav>
+        <span class="eyebrow">Customer Care &amp; Order Desk</span>
+        <h1 class="section-heading">Contact Nofentra</h1>
+        <p class="policy-updated">Official Business &amp; Support Details • Kozhikode, Kerala, India</p>
+      </div>
+    </section>
+
+    <section class="policy-section">
+      <div class="wrap">
+        <div class="contact-layout">
+          <article class="policy-card">
+            <span class="eyebrow">Official Business Details</span>
+            <h2 style="font-size:24px;font-weight:700;color:var(--text);margin-top:4px;">Reach Our Team Directly</h2>
+            <p style="margin-top:8px;font-size:14.5px;color:var(--text-body);">
+              Whether you need assistance tracking an order, requesting a quote for HORECA commercial cookware, or checking product specifications, our team is ready to help.
+            </p>
+
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <span>Brand &amp; Website</span>
+                <strong>Nofentra &mdash; <a href="https://nofentra.com">https://nofentra.com</a></strong>
+              </div>
+              <div class="contact-info-item">
+                <span>Operating Address</span>
+                <strong>PKS Tower, NH 66 Bypass, Service Road, Ramanattukara, Kozhikode, Kerala - 673633</strong>
+              </div>
+              <div class="contact-info-item">
+                <span>Phone / WhatsApp</span>
+                <a href="tel:+917902777500">+91 79027 77500</a>
+              </div>
+              <div class="contact-info-item">
+                <span>Support &amp; Orders Email</span>
+                <a href="mailto:md@almaedha.com">md@almaedha.com</a>
+              </div>
+              <div class="contact-info-item">
+                <span>Business Hours</span>
+                <strong>Monday – Saturday, 9:30 AM – 6:30 PM IST</strong>
+              </div>
+            </div>
+
+            <div class="policy-nav-pills">
+              <a class="btn-outline" href="privacy-policy.html">Privacy Policy</a>
+              <a class="btn-outline" href="terms-and-conditions.html">Terms &amp; Conditions</a>
+              <a class="btn-outline" href="refund-policy.html">Refund Policy</a>
+            </div>
+          </article>
+
+          <article class="policy-card">
+            <span class="eyebrow">Send an Inquiry</span>
+            <h2 style="font-size:22px;font-weight:700;color:var(--text);margin-top:4px;">Direct Order &amp; Product Support</h2>
+            <p style="margin-top:8px;font-size:14px;color:var(--text-body);">
+              Fill in your message below and open it directly in WhatsApp or your email app with all details prefilled.
+            </p>
+
+            <form class="contact-form-grid" id="contactInquiryForm">
+              <input class="field-input" id="ciName" type="text" placeholder="Your Full Name" required>
+              <input class="field-input" id="ciOrderRef" type="text" placeholder="Order Reference ID (Optional, e.g. NOF-...)">
+              <input class="field-input" id="ciSubject" type="text" placeholder="Topic (Order Status, Product Inquiry, HORECA Quote)" required>
+              <textarea class="field-input" id="ciMessage" rows="4" style="height:auto;padding:12px 14px;" placeholder="How can we assist you?" required></textarea>
+
+              <div class="contact-actions-row">
+                <button class="btn-primary" type="submit" id="ciWaBtn" style="min-height:46px;">Message on WhatsApp</button>
+                <button class="btn-outline" type="button" id="ciEmailBtn" style="min-height:46px;">Send via Email</button>
+              </div>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="firebase-config.js?v=34"></script>
+  <script src="firebase-cloud.js?v=34"></script>
+  <script src="products-data.js?v=34"></script>
+  <script src="store-ui.js?v=34"></script>
+  <script>
+    (async () => {
+      await window.NofentraCatalog.load();
+      window.NofentraUI.injectSharedChrome();
+
+      function buildPayload() {
+        const name = document.getElementById('ciName').value.trim();
+        const ref = document.getElementById('ciOrderRef').value.trim();
+        const subj = document.getElementById('ciSubject').value.trim();
+        const msg = document.getElementById('ciMessage').value.trim();
+        const body = `Name: ${name || 'Customer'}${ref ? `\nOrder Ref: ${ref}` : ''}\nSubject: ${subj || 'Support Inquiry'}\n\n${msg}`;
+        return { subj: subj || 'Nofentra Support Inquiry', body };
+      }
+
+      document.getElementById('contactInquiryForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const { body } = buildPayload();
+        window.open(`https://wa.me/917902777500?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+      });
+
+      document.getElementById('ciEmailBtn')?.addEventListener('click', () => {
+        const form = document.getElementById('contactInquiryForm');
+        if (!form.reportValidity()) return;
+        const { subj, body } = buildPayload();
+        window.location.href = `mailto:md@almaedha.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      });
+    })();
+  </script>
+</body>
+</html>

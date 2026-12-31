@@ -9,7 +9,7 @@ window.PDP_CONFIG = {
   freeShippingThreshold: 2500,
   deliveryNote: 'Complimentary insured shipping on priced cutlery orders over ₹2,500. Worldwide & HORECA quote inquiries welcome.',
   consultationText: 'Chat with a Nofentra Product Specialist on WhatsApp',
-  consultationUrl: 'https://wa.me/910000000000?text=Hello%20Nofentra%20Team%2C%20I%20would%20like%20assistance%20with%20your%20catalog.',
+  consultationUrl: 'https://wa.me/917902777500?text=Hello%20Nofentra%20Team%2C%20I%20would%20like%20assistance%20with%20your%20catalog.',
   selectSizePrompt: 'Please select a size',
   sizeGuideTitle: 'Cutlery & Cookware Scale Guide',
   sizeGuideRows: [

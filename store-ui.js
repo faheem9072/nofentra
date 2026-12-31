@@ -157,7 +157,7 @@ window.NofentraUI = (() => {
               <div class="utility-links">
                 <a href="category.html?cat=hospitality-horeca">Hospitality &amp; HORECA</a>
                 <a href="category.html">All Categories</a>
-                <a href="https://wa.me/910000000000" target="_blank" rel="noopener">Support</a>
+                <a href="https://wa.me/917902777500" target="_blank" rel="noopener">Support</a>
               </div>
             </div>
           </div>
@@ -211,7 +211,11 @@ window.NofentraUI = (() => {
                 <a class="footer-logo-badge" href="index.html" aria-label="Nofentra Back to Top">
                   <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=21" alt="nofentra — Premium Kitchenware" width="136" height="67" loading="lazy">
                 </a>
-                <p style="margin-top:14px;font-size:13.5px;max-width:290px;">Complete kitchenware, pressure cookers, forged blades, stainless step bins, and HORECA commercial cookware.</p>
+                <p style="margin-top:14px;font-size:13.5px;max-width:300px;">Complete kitchenware, pressure cookers, forged blades, stainless step bins, and HORECA commercial cookware.</p>
+                <p style="margin-top:10px;font-size:12.5px;color:var(--text-muted);line-height:1.5;max-width:300px;">
+                  PKS Tower, NH 66 Bypass, Service Road, Ramanattukara, Kozhikode, Kerala - 673633<br>
+                  <a href="tel:+917902777500">+91 79027 77500</a> &bull; <a href="mailto:md@almaedha.com">md@almaedha.com</a>
+                </p>
                 <div class="social-row">
                   <a class="social-icon" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
@@ -219,7 +223,7 @@ window.NofentraUI = (() => {
                   <a class="social-icon" href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>
                   </a>
-                  <a class="social-icon" href="https://wa.me/910000000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+                  <a class="social-icon" href="https://wa.me/917902777500" target="_blank" rel="noopener" aria-label="WhatsApp">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/></svg>
                   </a>
                 </div>
@@ -244,11 +248,13 @@ window.NofentraUI = (() => {
               </div>
 
               <div class="footer-col">
-                <h4>Support &amp; Store</h4>
+                <h4>Policies &amp; Support</h4>
                 <ul>
-                  <li><a href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp Product Specialist</a></li>
-                  <li><a href="category.html?cat=hospitality-horeca">Hospitality Bulk Orders</a></li>
-                  <li><a href="index.html#story">Our Brand Story</a></li>
+                  <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                  <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+                  <li><a href="refund-policy.html">Refund &amp; Cancellation Policy</a></li>
+                  <li><a href="contact-us.html">Contact Us</a></li>
+                  <li><a href="https://wa.me/917902777500" target="_blank" rel="noopener">WhatsApp Support</a></li>
                   <li><a href="admin.html">Store Admin Console</a></li>
                 </ul>
               </div>
@@ -264,13 +270,24 @@ window.NofentraUI = (() => {
             </div>
 
             <div class="footer-bottom">
-              <span>© 2027 Nofentra — Premium Kitchenware. All rights reserved.</span>
+              <div class="footer-bottom-meta">
+                <span>© 2027 Nofentra — Premium Kitchenware. All rights reserved.</span>
+                <nav class="footer-legal-links" aria-label="Legal and policy pages">
+                  <a href="privacy-policy.html">Privacy Policy</a>
+                  <span aria-hidden="true">•</span>
+                  <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+                  <span aria-hidden="true">•</span>
+                  <a href="refund-policy.html">Refund &amp; Cancellation Policy</a>
+                  <span aria-hidden="true">•</span>
+                  <a href="contact-us.html">Contact Us</a>
+                </nav>
+              </div>
               <div class="pay-badges">
+                <span class="pay-badge">RAZORPAY</span>
                 <span class="pay-badge">UPI</span>
                 <span class="pay-badge">VISA</span>
                 <span class="pay-badge">MASTERCARD</span>
                 <span class="pay-badge">COD</span>
-                <span class="pay-badge">B2B QUOTE</span>
               </div>
             </div>
           </div>
@@ -426,7 +443,7 @@ window.NofentraUI = (() => {
             <h3 class="section-heading" style="font-size:30px;">Thank you for choosing Nofentra.</h3>
             <p id="coReceiptText" style="margin:12px auto 20px;max-width:460px;font-size:14px;"></p>
             <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-              <a class="btn-primary" id="coWaReceipt" href="https://wa.me/910000000000" target="_blank" rel="noopener">Confirm via WhatsApp</a>
+              <a class="btn-primary" id="coWaReceipt" href="https://wa.me/917902777500" target="_blank" rel="noopener">Confirm via WhatsApp</a>
               <button class="btn-outline" id="coDoneBtn" type="button">Continue Browsing</button>
             </div>
           </div>
@@ -438,7 +455,7 @@ window.NofentraUI = (() => {
         <a href="category.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Shop</span></a>
         <button type="button" id="mobSearchBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
         <button type="button" id="mobAccountBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Account</span></button>
-        <a href="https://wa.me/910000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/></svg><span>Chat</span></a>
+        <a href="https://wa.me/917902777500" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/></svg><span>Chat</span></a>
         <button type="button" id="mobBagBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="mobBagLabel">Cart (0)</span></button>
       </div>
     `;
@@ -568,7 +585,7 @@ window.NofentraUI = (() => {
       document.getElementById('coReceiptText').textContent =
         `Reference ${ref} (${status}${payDetail}) recorded for ${name} (${totalLabel}). Save this confirmation or message our specialist on WhatsApp for priority dispatch.`;
       document.getElementById('coWaReceipt').href =
-        `https://wa.me/910000000000?text=${encodeURIComponent(`New Nofentra Order (${ref})\nStatus: ${status}${payDetail}\nCustomer: ${name} (${phone})\nShip to: ${address}\nPayment: ${paymentLabel}\nTotal: ${totalLabel}\n\n${lines}`)}`;
+        `https://wa.me/917902777500?text=${encodeURIComponent(`New Nofentra Order (${ref})\nStatus: ${status}${payDetail}\nCustomer: ${name} (${phone})\nShip to: ${address}\nPayment: ${paymentLabel}\nTotal: ${totalLabel}\n\n${lines}`)}`;
 
       window.NofentraOrders.record({
         ref,

@@ -126,7 +126,7 @@
   }
   if (consultEl) {
     consultEl.textContent = cfg.consultationText || 'Chat on WhatsApp';
-    consultEl.href = `https://wa.me/910000000000?text=${encodeURIComponent(`Hello Nofentra Team, I would like details & pricing on: ${product.title} (${product.id}).`)}`;
+    consultEl.href = `https://wa.me/917902777500?text=${encodeURIComponent(`Hello Nofentra Team, I would like details & pricing on: ${product.title} (${product.id}).`)}`;
   }
 
   // Gallery + Thumbnails + Swipe + Zoom

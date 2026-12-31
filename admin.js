@@ -572,7 +572,7 @@
               </label>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="adm-btn-outline adm-btn-sm" href="https://wa.me/910000000000?text=${waMsg}" target="_blank" rel="noopener">WhatsApp Customer</a>
+              <a class="adm-btn-outline adm-btn-sm" href="https://wa.me/917902777500?text=${waMsg}" target="_blank" rel="noopener">WhatsApp Customer</a>
               <button class="adm-btn-outline adm-btn-sm" type="button" data-order-del="${esc(o.ref)}">Delete</button>
             </div>
           </div>

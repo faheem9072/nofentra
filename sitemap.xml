@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nofentra.com/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://nofentra.com/privacy-policy.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nofentra.com/terms-and-conditions.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nofentra.com/refund-policy.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nofentra.com/contact-us.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://nofentra.com/category.html</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://nofentra.com/category.html?cat=cookware</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://nofentra.com/category.html?cat=pressure-cookers</loc><changefreq>weekly</changefreq></url>
