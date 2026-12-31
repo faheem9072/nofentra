@@ -959,3 +959,34 @@ a {
   .gallery-col { top: 126px; }
 }
 
+@media (max-width: 839px) {
+  .pdp-main {
+    padding: 12px 14px 56px;
+    overflow-x: clip;
+  }
+  .gallery-thumbs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .gallery-thumbs::-webkit-scrollbar { display: none; }
+  .gallery-thumb-btn {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+  }
+  .gallery-zoom-chip {
+    min-height: 38px;
+    padding: 0 14px;
+  }
+  .pdp-cta-stack {
+    grid-template-columns: 1fr;
+  }
+  .pdp-wish-btn {
+    width: 100%;
+    height: 46px;
+  }
+}
+

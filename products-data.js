@@ -52,14 +52,16 @@ window.NofentraFormat = {
 window.NofentraCatalog = {
   _promise: null,
   _loaded: false,
+  source: 'json',
+  needsCloudSeed: false,
 
-  async load() {
-    if (this._loaded) return { products: window.PRODUCTS, meta: window.CATALOG_META };
-    if (this._promise) return this._promise;
+  async load(forceReload = false) {
+    if (this._loaded && !forceReload) return { products: window.PRODUCTS, meta: window.CATALOG_META };
+    if (this._promise && !forceReload) return this._promise;
 
     this._promise = (async () => {
       try {
-        const res = await fetch('products.json?v=30');
+        const res = await fetch('products.json?v=32');
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const baseProducts = Array.isArray(data.products) ? data.products : [];
@@ -70,10 +72,34 @@ window.NofentraCatalog = {
           totalDriveImagesScanned: data.totalDriveImagesScanned || 0
         };
         window.PRODUCTS = baseProducts;
-        window.NofentraStore.applySavedOverrides();
+
+        // Connect to Firebase Firestore if configured
+        if (window.NofentraCloud) {
+          const cloudRes = await window.NofentraCloud.fetchProducts();
+          if (cloudRes.source === 'firestore' && Array.isArray(cloudRes.products) && cloudRes.products.length) {
+            const orderMap = new Map(baseProducts.map((p, idx) => [p.id, idx]));
+            cloudRes.products.sort((a, b) => (orderMap.get(a.id) ?? 999999) - (orderMap.get(b.id) ?? 999999));
+            window.PRODUCTS = cloudRes.products;
+            this.source = 'firestore';
+            this.needsCloudSeed = false;
+          } else if (cloudRes.source === 'empty_firestore') {
+            this.source = 'json';
+            this.needsCloudSeed = true;
+          } else {
+            window.NofentraStore.applySavedOverrides();
+          }
+
+          const cloudCfg = await window.NofentraCloud.loadConfig();
+          if (cloudCfg && typeof cloudCfg === 'object') {
+            Object.assign(window.PDP_CONFIG, cloudCfg);
+            if (cloudCfg.coupons) window.PDP_CONFIG.coupons = cloudCfg.coupons;
+          }
+        } else {
+          window.NofentraStore.applySavedOverrides();
+        }
         this._loaded = true;
       } catch (err) {
-        console.error('Failed to load products.json:', err);
+        console.error('Failed to load catalog:', err);
       }
       return { products: window.PRODUCTS, meta: window.CATALOG_META };
     })();
@@ -87,6 +113,7 @@ window.NofentraStore = {
   CONFIG_KEY: 'nofentra_config_v1',
 
   init() {
+    if (window.NofentraCloud?.isEnabled()) return;
     try {
       const savedCfg = localStorage.getItem(this.CONFIG_KEY);
       if (savedCfg) {
@@ -102,6 +129,7 @@ window.NofentraStore = {
   },
 
   applySavedOverrides() {
+    if (window.NofentraCatalog?.source === 'firestore') return;
     try {
       const savedCat = localStorage.getItem(this.CATALOG_KEY);
       if (savedCat) {
@@ -115,10 +143,40 @@ window.NofentraStore = {
     }
   },
 
+  async saveProduct(product) {
+    const list = [...(window.PRODUCTS || [])];
+    const idx = list.findIndex((x) => x.id === product.id);
+    if (idx >= 0) list[idx] = product;
+    else list.unshift(product);
+    window.PRODUCTS = list;
+
+    if (window.NofentraCloud?.isEnabled()) {
+      await window.NofentraCloud.saveProduct(product);
+      window.NofentraCatalog.source = 'firestore';
+    } else {
+      localStorage.setItem(this.CATALOG_KEY, JSON.stringify(list));
+    }
+    return product;
+  },
+
+  async deleteProduct(productId) {
+    const list = (window.PRODUCTS || []).filter((x) => x.id !== productId);
+    window.PRODUCTS = list;
+
+    if (window.NofentraCloud?.isEnabled()) {
+      await window.NofentraCloud.deleteProduct(productId);
+    } else {
+      localStorage.setItem(this.CATALOG_KEY, JSON.stringify(list));
+    }
+    return list;
+  },
+
   saveCatalog(list) {
     if (!Array.isArray(list)) return;
     window.PRODUCTS = list;
-    localStorage.setItem(this.CATALOG_KEY, JSON.stringify(list));
+    if (!window.NofentraCloud?.isEnabled()) {
+      localStorage.setItem(this.CATALOG_KEY, JSON.stringify(list));
+    }
   },
 
   resetCatalog() {
@@ -127,9 +185,13 @@ window.NofentraStore = {
     return window.PRODUCTS;
   },
 
-  saveConfig(next) {
+  async saveConfig(next) {
     Object.assign(window.PDP_CONFIG, next);
-    localStorage.setItem(this.CONFIG_KEY, JSON.stringify(window.PDP_CONFIG));
+    if (window.NofentraCloud?.isEnabled()) {
+      await window.NofentraCloud.saveConfig(window.PDP_CONFIG);
+    } else {
+      localStorage.setItem(this.CONFIG_KEY, JSON.stringify(window.PDP_CONFIG));
+    }
     return window.PDP_CONFIG;
   },
 
@@ -180,7 +242,7 @@ window.NofentraOrders = {
     localStorage.setItem(this.KEY, JSON.stringify(orders || []));
   },
 
-  record({ ref, name, phone, address, payment, items, totals }) {
+  record({ ref, name, phone, address, payment, status, razorpayPaymentId = '', items, totals }) {
     const orders = this.list();
     orders.unshift({
       ref,
@@ -189,7 +251,8 @@ window.NofentraOrders = {
       phone,
       address,
       payment,
-      status: totals?.hasQuoteItems ? 'Quote Requested' : 'Pending',
+      status: status || (totals?.hasQuoteItems ? 'Quote Requested' : 'Pending'),
+      razorpayPaymentId,
       total: totals?.total || 0,
       hasQuoteItems: Boolean(totals?.hasQuoteItems),
       items: (items || []).map((i) => ({

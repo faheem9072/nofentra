@@ -1,0 +1,49 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Verify authenticated admin user via custom claim OR admins/{uid} allowlist document
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Public catalog: anyone can read products; ONLY authenticated admins can add/edit/delete
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Public store settings (free shipping threshold, non-secret promo display labels)
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Orders & payment records: STRICTLY private.
+    // Customers cannot list/read all orders or create/mark orders "Paid" directly.
+    // Orders are written exclusively by verified serverless API endpoints (/api/*) via Firebase Admin SDK.
+    match /orders/{orderId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if false;
+    }
+
+    // Admin UID registry: user may verify their own admin membership; writes locked from clients
+    match /admins/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

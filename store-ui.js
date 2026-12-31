@@ -381,19 +381,21 @@ window.NofentraUI = (() => {
 
           <form id="checkoutForm" class="checkout-grid">
             <div style="display:grid;gap:11px;">
-              <input class="field-input" id="coName" type="text" placeholder="Full Name" required>
+              <input class="field-input" id="coName" type="text" placeholder="Full Name" autocomplete="name" required>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <input class="field-input" id="coPhone" type="tel" placeholder="Mobile / WhatsApp" required>
-                <input class="field-input" id="coPin" type="text" placeholder="PIN / Postal Code" required>
+                <input class="field-input" id="coPhone" type="tel" placeholder="Mobile / WhatsApp" autocomplete="tel" required>
+                <input class="field-input" id="coPin" type="text" placeholder="PIN / Postal Code" autocomplete="postal-code" required>
               </div>
-              <input class="field-input" id="coAddress" type="text" placeholder="Street Address, City &amp; State" required>
+              <input class="field-input" id="coEmail" type="email" placeholder="Email Address (optional — for payment receipt)" autocomplete="email">
+              <input class="field-input" id="coAddress" type="text" placeholder="Street Address, City &amp; State" autocomplete="street-address" required>
 
               <div class="pay-tabs" role="group" aria-label="Payment or inquiry method">
-                <button class="pay-tab" type="button" aria-pressed="true" data-pay="UPI"><span>UPI / Online</span><small>GPay / PhonePe</small></button>
-                <button class="pay-tab" type="button" aria-pressed="false" data-pay="Card"><span>Card</span><small>Visa / Mastercard</small></button>
-                <button class="pay-tab" type="button" aria-pressed="false" data-pay="COD / Quote"><span>COD / Quote</span><small>Pay on Confirm</small></button>
+                <button class="pay-tab" type="button" aria-pressed="true" data-pay="Razorpay"><span>Pay Online</span><small>UPI / Card / NetBanking</small></button>
+                <button class="pay-tab" type="button" aria-pressed="false" data-pay="COD"><span>Cash on Delivery</span><small>Pay on Delivery</small></button>
+                <button class="pay-tab" type="button" aria-pressed="false" data-pay="Quote"><span>Request Quote</span><small>Custom / B2B Inquiry</small></button>
               </div>
               <p id="coQuoteNotice" style="display:none;font-size:12.5px;color:var(--primary);background:var(--primary-soft);padding:10px 12px;border-radius:10px;">Your cart contains <strong>Price on request</strong> items. Our specialist will confirm exact pricing and availability right after submission.</p>
+              <div id="coErrorMsg" hidden role="alert" style="font-size:12.5px;color:#b42318;background:#fef3f2;border:1px solid #fecdca;padding:10px 12px;border-radius:10px;"></div>
             </div>
 
             <div style="background:var(--surface);padding:18px;border-radius:16px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
@@ -402,7 +404,8 @@ window.NofentraUI = (() => {
                 <div class="total-line" id="coDiscountRow" style="display:none;"><span>Promo Discount</span><strong id="coDiscountFee" style="color:var(--primary);">-₹0</strong></div>
                 <div class="total-line"><span>Shipping</span><span id="coShipFee">Free</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:700;color:var(--text);margin-top:4px;"><span>Payable Total</span><span id="coTotal">₹0</span></div>
-                <button class="btn-primary" style="width:100%;margin-top:8px;" type="submit">Submit Order / Quote</button>
+                <button class="btn-primary" id="coSubmitBtn" style="width:100%;margin-top:8px;" type="submit">Pay Securely / Submit</button>
+                <p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:2px;">Secured by Razorpay &bull; Totals verified server-side</p>
               </div>
             </div>
           </form>
@@ -435,7 +438,40 @@ window.NofentraUI = (() => {
     renderAccountDrawer();
   }
 
-  let selectedPay = 'UPI';
+  let selectedPay = 'Razorpay';
+  let razorpayLoadPromise = null;
+
+  function loadRazorpayScript() {
+    if (window.Razorpay) return Promise.resolve(true);
+    if (razorpayLoadPromise) return razorpayLoadPromise;
+    razorpayLoadPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      s.async = true;
+      s.onload = () => resolve(true);
+      s.onerror = () => {
+        razorpayLoadPromise = null;
+        reject(new Error('Could not load Razorpay Checkout SDK.'));
+      };
+      document.head.appendChild(s);
+    });
+    return razorpayLoadPromise;
+  }
+
+  function showCoError(msg) {
+    const el = document.getElementById('coErrorMsg');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+
+  function syncCheckoutButtonLabel() {
+    const btn = document.getElementById('coSubmitBtn');
+    if (!btn || btn.disabled) return;
+    if (selectedPay === 'Razorpay') btn.textContent = 'Pay Securely Online';
+    else if (selectedPay === 'COD') btn.textContent = 'Place COD Order';
+    else btn.textContent = 'Submit Quote Request';
+  }
 
   function bindChromeEvents() {
     const mobileNavDrawer = document.getElementById('mobileNavDrawer');
@@ -503,23 +539,14 @@ window.NofentraUI = (() => {
     document.querySelectorAll('.pay-tab').forEach((b) => b.addEventListener('click', () => {
       selectedPay = b.dataset.pay;
       document.querySelectorAll('.pay-tab').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      showCoError('');
+      syncCheckoutButtonLabel();
     }));
 
     document.getElementById('openCheckoutBtn')?.addEventListener('click', openCheckout);
     document.getElementById('coDoneBtn')?.addEventListener('click', () => closeOverlay(checkoutModal));
 
-    document.getElementById('checkoutForm')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const items = window.NofentraCart.get();
-      const totals = window.NofentraCart.totals();
-      const name = document.getElementById('coName').value.trim();
-      const phone = document.getElementById('coPhone').value.trim();
-      const pin = document.getElementById('coPin').value.trim();
-      const addrRaw = document.getElementById('coAddress').value.trim();
-      window.NofentraAccount.saveProfile({ name, phone, pin, address: addrRaw });
-
-      const address = `${addrRaw} (${pin})`;
-      const ref = `NOF-${Math.floor(100000 + Math.random() * 900000)}`;
+    function finalizeOrderUI({ ref, name, phone, address, paymentLabel, status, razorpayPaymentId = '', items, totals }) {
       const lines = items.map((i, idx) =>
         `${idx + 1}. ${i.title}${i.variant ? ` [${i.variant}]` : ''}${i.size ? ` (${i.size})` : ''} x${i.qty} — ${formatPrice(i.price)}`
       ).join('\n');
@@ -527,17 +554,204 @@ window.NofentraUI = (() => {
         ? 'Quote Requested'
         : `${formatPrice(totals.total)}${totals.hasQuoteItems ? ` + ${totals.quoteCount} quote item(s)` : ''}`;
 
+      const payDetail = razorpayPaymentId ? ` | Payment ID: ${razorpayPaymentId}` : '';
       document.getElementById('coReceiptText').textContent =
-        `Reference ${ref} submitted for ${name} (${totalLabel}). Save this confirmation or message our specialist on WhatsApp for priority confirmation.`;
+        `Reference ${ref} (${status}${payDetail}) recorded for ${name} (${totalLabel}). Save this confirmation or message our specialist on WhatsApp for priority dispatch.`;
       document.getElementById('coWaReceipt').href =
-        `https://wa.me/910000000000?text=${encodeURIComponent(`New Nofentra Order/Quote (${ref})\nCustomer: ${name} (${phone})\nShip to: ${address}\nPayment: ${selectedPay}\nTotal: ${totalLabel}\n\n${lines}`)}`;
+        `https://wa.me/910000000000?text=${encodeURIComponent(`New Nofentra Order (${ref})\nStatus: ${status}${payDetail}\nCustomer: ${name} (${phone})\nShip to: ${address}\nPayment: ${paymentLabel}\nTotal: ${totalLabel}\n\n${lines}`)}`;
 
-      window.NofentraOrders.record({ ref, name, phone, address, payment: selectedPay, items, totals });
+      window.NofentraOrders.record({
+        ref,
+        name,
+        phone,
+        address,
+        payment: paymentLabel,
+        status,
+        razorpayPaymentId,
+        items,
+        totals
+      });
       window.NofentraCart.clear();
       syncBag();
       renderAccountDrawer();
       document.getElementById('checkoutForm').hidden = true;
       document.getElementById('coSuccess').hidden = false;
+    }
+
+    document.getElementById('checkoutForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showCoError('');
+      const items = window.NofentraCart.get();
+      if (!items.length) return;
+      const totals = window.NofentraCart.totals();
+      const name = document.getElementById('coName').value.trim();
+      const phone = document.getElementById('coPhone').value.trim();
+      const pin = document.getElementById('coPin').value.trim();
+      const email = (document.getElementById('coEmail')?.value || '').trim();
+      const addrRaw = document.getElementById('coAddress').value.trim();
+      const couponCode = (localStorage.getItem(window.NofentraCart.COUPON_KEY) || '').trim();
+      window.NofentraAccount.saveProfile({ name, phone, pin, email, address: addrRaw });
+
+      const address = `${addrRaw} (${pin})`;
+      const btn = document.getElementById('coSubmitBtn');
+      const setBusy = (busy, label) => {
+        if (!btn) return;
+        btn.disabled = busy;
+        if (busy && label) btn.textContent = label;
+        else if (!busy) syncCheckoutButtonLabel();
+      };
+
+      const wantOnlinePay = selectedPay === 'Razorpay' && !totals.hasQuoteItems && totals.total > 0;
+      const payloadItems = items.map((i) => ({
+        id: i.id,
+        qty: i.qty || 1,
+        variant: i.variant || '',
+        size: i.size || '',
+        engraving: i.engraving || ''
+      }));
+
+      if (wantOnlinePay) {
+        setBusy(true, 'Securing payment session...');
+        try {
+          const [orderResp] = await Promise.all([
+            fetch('/api/create-razorpay-order', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                customer: { name, phone, pin, email, address: addrRaw },
+                items: payloadItems,
+                couponCode
+              })
+            }),
+            loadRazorpayScript()
+          ]);
+
+          const orderData = await orderResp.json().catch(() => ({}));
+          if (!orderResp.ok || !orderData.razorpayOrderId) {
+            throw new Error(orderData.error || 'Online payment server is not available yet. Try Cash on Delivery or Quote Request.');
+          }
+
+          setBusy(true, 'Waiting for Razorpay...');
+          const rzp = new window.Razorpay({
+            key: orderData.keyId,
+            amount: orderData.amount,
+            currency: orderData.currency || 'INR',
+            name: 'Nofentra Premium Kitchenware',
+            description: `Order ${orderData.orderRef}`,
+            order_id: orderData.razorpayOrderId,
+            prefill: { name, contact: phone, email: email || undefined },
+            theme: { color: '#195DEE' },
+            modal: {
+              ondismiss: () => {
+                setBusy(false);
+                showCoError('Payment was cancelled before completion. You can retry or switch to COD / Quote.');
+              }
+            },
+            handler: async (response) => {
+              setBusy(true, 'Verifying payment signature...');
+              try {
+                const verifyResp = await fetch('/api/verify-razorpay-payment', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    orderRef: orderData.orderRef,
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature
+                  })
+                });
+                const verifyData = await verifyResp.json().catch(() => ({}));
+                if (!verifyResp.ok || !verifyData.ok) {
+                  throw new Error(verifyData.error || 'Payment verification failed on server.');
+                }
+                setBusy(false);
+                finalizeOrderUI({
+                  ref: verifyData.orderRef,
+                  name,
+                  phone,
+                  address,
+                  paymentLabel: 'Razorpay (Verified)',
+                  status: 'Paid',
+                  razorpayPaymentId: verifyData.razorpayPaymentId,
+                  items,
+                  totals: orderData.breakdown || totals
+                });
+              } catch (vErr) {
+                setBusy(false);
+                showCoError(vErr.message || 'Verification failed. Contact support with your payment ID.');
+              }
+            }
+          });
+          rzp.on('payment.failed', (resp) => {
+            setBusy(false);
+            showCoError(resp?.error?.description || 'Payment failed in Razorpay.');
+          });
+          rzp.open();
+          return;
+        } catch (err) {
+          setBusy(false);
+          showCoError(err.message || 'Could not start online checkout.');
+          return;
+        }
+      }
+
+      // COD or Quote Request path
+      const paymentMode = totals.hasQuoteItems || selectedPay === 'Quote' ? 'Quote' : 'COD';
+      setBusy(true, 'Submitting order...');
+      try {
+        const resp = await fetch('/api/submit-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customer: { name, phone, pin, email, address: addrRaw },
+            items: payloadItems,
+            couponCode,
+            paymentMode
+          })
+        });
+
+        if (resp.ok) {
+          const data = await resp.json();
+          setBusy(false);
+          finalizeOrderUI({
+            ref: data.orderRef,
+            name,
+            phone,
+            address,
+            paymentLabel: paymentMode === 'Quote' ? 'Quote Request' : 'Cash on Delivery',
+            status: data.status || (paymentMode === 'Quote' ? 'Quote Requested' : 'Pending'),
+            items,
+            totals: data.breakdown || totals
+          });
+          return;
+        }
+
+        // Only allow offline local WhatsApp quote fallback when running without live serverless backend (404 / 501 / 503)
+        if (resp.status !== 404 && resp.status !== 501 && resp.status !== 503) {
+          const errJson = await resp.json().catch(() => ({}));
+          throw new Error(errJson.error || 'Failed to submit order.');
+        }
+      } catch (netErr) {
+        if (netErr && netErr.name !== 'TypeError' && !/Failed to fetch/i.test(netErr.message)) {
+          setBusy(false);
+          showCoError(netErr.message);
+          return;
+        }
+      }
+
+      // Local static preview fallback for COD / Quote Request
+      setBusy(false);
+      const ref = `NOF-${Math.floor(100000 + Math.random() * 900000)}`;
+      finalizeOrderUI({
+        ref,
+        name,
+        phone,
+        address,
+        paymentLabel: paymentMode === 'Quote' ? 'Quote Request (WhatsApp)' : 'COD (Local Preview)',
+        status: paymentMode === 'Quote' ? 'Quote Requested' : 'Pending',
+        items,
+        totals
+      });
     });
 
     document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
@@ -792,9 +1006,20 @@ window.NofentraUI = (() => {
     if (prof.name && document.getElementById('coName')) document.getElementById('coName').value = prof.name;
     if (prof.phone && document.getElementById('coPhone')) document.getElementById('coPhone').value = prof.phone;
     if (prof.pin && document.getElementById('coPin')) document.getElementById('coPin').value = prof.pin;
+    if (prof.email && document.getElementById('coEmail')) document.getElementById('coEmail').value = prof.email;
     if (prof.address && document.getElementById('coAddress')) document.getElementById('coAddress').value = prof.address;
 
     const totals = window.NofentraCart.totals();
+    showCoError('');
+    if (totals.hasQuoteItems) selectedPay = 'Quote';
+    else if (selectedPay === 'Quote') selectedPay = 'Razorpay';
+    document.querySelectorAll('.pay-tab').forEach((tab) => {
+      const isPayOnline = tab.dataset.pay === 'Razorpay';
+      tab.disabled = isPayOnline && totals.hasQuoteItems;
+      tab.style.opacity = tab.disabled ? '0.45' : '';
+      tab.setAttribute('aria-pressed', String(tab.dataset.pay === selectedPay));
+    });
+    syncCheckoutButtonLabel();
     const listEl = document.getElementById('coSummaryList');
     if (listEl) {
       listEl.innerHTML = items.map((i) => `

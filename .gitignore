@@ -3,3 +3,8 @@ Thumbs.db
 desktop.ini
 *.log
 .vscode/
+.env
+.env.local
+.env.*.local
+.vercel
+node_modules/

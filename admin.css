@@ -788,8 +788,9 @@ img { display: block; max-width: 100%; }
   .adm-inline-grid, .adm-prod-price, .adm-prod-actions { grid-column: 1 / -1; }
   .adm-inline-grid { grid-template-columns: 1fr 1fr; }
   .adm-prod-price { display: flex; justify-content: space-between; align-items: center; }
-  .adm-prod-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
-  .adm-prod-actions .adm-btn-sm { padding: 0 6px; font-size: 11.5px; }
+  .adm-prod-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .adm-prod-actions .adm-btn-sm { min-height: 40px; padding: 0 8px; font-size: 12px; }
+  .adm-cloud-pill { display: none; }
   .adm-form-split, .adm-form-three { grid-template-columns: 1fr; }
 
   .adm-mobile-dock {
@@ -817,3 +818,65 @@ img { display: block; max-width: 100%; }
   .adm-mobile-dock button[aria-current="page"] { color: var(--primary); }
   .adm-mobile-dock svg { width: 18px; height: 18px; }
 }
+
+/* Firebase Cloud Auth Gate & Status Badges */
+.adm-cloud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--line);
+}
+.adm-cloud-pill.is-live {
+  background: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.adm-cloud-pill.is-preview {
+  background: rgba(25, 93, 238, 0.08);
+  color: var(--primary);
+  border-color: rgba(25, 93, 238, 0.25);
+}
+
+.adm-auth-gate {
+  min-height: calc(100vh - 110px);
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+.adm-auth-gate[hidden] { display: none; }
+.adm-auth-card {
+  width: min(440px, 100%);
+  background: #FFFFFF;
+  border-radius: 22px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+.adm-auth-form { display: grid; gap: 12px; }
+.adm-auth-error {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  color: #b42318;
+  font-size: 12.5px;
+  word-break: break-word;
+}
+.adm-pay-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--text-muted);
+}
+.adm-pay-badge.is-paid { background: rgba(16, 185, 129, 0.14); color: #065f46; }
+.adm-pay-badge.is-pending { background: rgba(245, 158, 11, 0.16); color: #92400e; }

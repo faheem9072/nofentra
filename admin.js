@@ -25,6 +25,28 @@
   let orderStatusFilter = 'all';
   let deleteConfirmId = null;
   let visibleLimit = 40;
+  let cloudEnabled = Boolean(window.NofentraCloud?.isEnabled());
+  let adminSignedIn = false;
+  let cachedOrders = window.NofentraOrders?.list() || [];
+
+  const getOrdersList = () => (cloudEnabled ? cachedOrders : (window.NofentraOrders?.list() || []));
+
+  async function refreshOrders() {
+    if (cloudEnabled && adminSignedIn) {
+      try {
+        cachedOrders = await window.NofentraCloud.listOrders();
+      } catch (err) {
+        showToast(err.message || 'Could not load Firestore orders.');
+        cachedOrders = [];
+      }
+    } else if (!cloudEnabled) {
+      cachedOrders = window.NofentraOrders?.list() || [];
+    } else {
+      cachedOrders = [];
+    }
+    syncRailCounts();
+    return cachedOrders;
+  }
 
   const toastEl = document.getElementById('admToast');
   let toastTimer = 0;
@@ -33,7 +55,56 @@
     toastEl.textContent = msg;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3400);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3800);
+  }
+
+  const authGateEl = document.getElementById('admAuthGate');
+  const workspaceEl = document.getElementById('admWorkspaceShell');
+  const mobileDockEl = document.querySelector('.adm-mobile-dock');
+  const cloudPillEl = document.getElementById('admCloudPill');
+  const signOutBtn = document.getElementById('admSignOutBtn');
+  const syncNoteEl = document.getElementById('syncStatusNote');
+  const syncFirestoreBtn = document.getElementById('syncFirestoreBtn');
+
+  function updateCloudChrome(user, isAdmin) {
+    cloudEnabled = Boolean(window.NofentraCloud?.isEnabled());
+    adminSignedIn = Boolean(user && isAdmin);
+
+    if (!cloudEnabled) {
+      if (authGateEl) authGateEl.hidden = true;
+      if (workspaceEl) workspaceEl.hidden = false;
+      if (mobileDockEl) mobileDockEl.style.display = '';
+      if (cloudPillEl) {
+        cloudPillEl.textContent = 'Local Preview';
+        cloudPillEl.className = 'adm-cloud-pill is-preview';
+      }
+      if (signOutBtn) signOutBtn.hidden = true;
+      if (syncNoteEl) syncNoteEl.textContent = 'Local preview mode. Set Firebase env vars in Vercel for permanent Firestore sync & Admin Auth.';
+      if (syncFirestoreBtn) syncFirestoreBtn.hidden = true;
+      return;
+    }
+
+    if (syncFirestoreBtn) syncFirestoreBtn.hidden = false;
+    if (user && isAdmin) {
+      if (authGateEl) authGateEl.hidden = true;
+      if (workspaceEl) workspaceEl.hidden = false;
+      if (mobileDockEl) mobileDockEl.style.display = '';
+      if (signOutBtn) signOutBtn.hidden = false;
+      if (cloudPillEl) {
+        cloudPillEl.textContent = `Cloud Live • ${user.email || 'Admin'}`;
+        cloudPillEl.className = 'adm-cloud-pill is-live';
+      }
+      if (syncNoteEl) syncNoteEl.textContent = 'Connected to Firebase Firestore. Every save updates nofentra.com live for all visitors.';
+    } else {
+      if (authGateEl) authGateEl.hidden = false;
+      if (workspaceEl) workspaceEl.hidden = true;
+      if (mobileDockEl) mobileDockEl.style.display = 'none';
+      if (signOutBtn) signOutBtn.hidden = true;
+      if (cloudPillEl) {
+        cloudPillEl.textContent = 'Auth Locked';
+        cloudPillEl.className = 'adm-cloud-pill';
+      }
+    }
   }
 
   function switchView(view) {
@@ -62,7 +133,7 @@
 
   function syncRailCounts() {
     const prods = window.PRODUCTS || [];
-    const orders = window.NofentraOrders?.list() || [];
+    const orders = getOrdersList();
     const catChip = document.getElementById('railCatalogCount');
     const ordChip = document.getElementById('railOrderCount');
     if (catChip) catChip.textContent = String(prods.length);
@@ -72,10 +143,10 @@
   // 1. Overview Renderer
   function renderOverview() {
     const prods = window.PRODUCTS || [];
-    const orders = window.NofentraOrders?.list() || [];
+    const orders = getOrdersList();
     const cfg = window.PDP_CONFIG || {};
     const grossRev = orders.reduce((s, o) => s + (Number(o.total) || 0), 0);
-    const pendingCount = orders.filter((o) => o.status === 'Pending' || o.status === 'Quote Requested' || o.status === 'Engraving').length;
+    const pendingCount = orders.filter((o) => o.status === 'Pending' || o.status === 'Pending Payment' || o.status === 'Quote Requested' || o.status === 'Engraving').length;
     const withSerial = prods.filter((p) => (p.serialNumber || '').trim().length > 0).length;
     const pricedCount = prods.filter((p) => typeof p.price === 'number' && p.price > 0).length;
 
@@ -244,7 +315,7 @@
     }
 
     // Highlight Save button when inline fields change, and save on click or Enter
-    const saveInlineRow = (pid) => {
+    const saveInlineRow = async (pid) => {
       const row = wrap.querySelector(`[data-row-id="${CSS.escape(pid)}"]`);
       if (!row) return;
       const newName = row.querySelector('[data-inline-name]').value.trim();
@@ -258,22 +329,27 @@
         return;
       }
 
-      const next = [...(window.PRODUCTS || [])];
-      const idx = next.findIndex((x) => x.id === pid);
-      if (idx >= 0) {
-        next[idx] = {
-          ...next[idx],
-          shortTitle: newName,
-          title: newName,
-          serialNumber: newSerial,
-          price: cleanPrice,
-          priceLabel: formatPrice(cleanPrice)
-        };
-        window.NofentraStore.saveCatalog(next);
-        const btn = row.querySelector('[data-qsave]');
-        if (btn) btn.classList.remove('is-dirty');
+      const existing = (window.PRODUCTS || []).find((x) => x.id === pid);
+      if (!existing) return;
+      const updated = {
+        ...existing,
+        shortTitle: newName,
+        title: newName,
+        serialNumber: newSerial,
+        price: cleanPrice,
+        priceLabel: formatPrice(cleanPrice)
+      };
+
+      const btn = row.querySelector('[data-qsave]');
+      if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
+      try {
+        await window.NofentraStore.saveProduct(updated);
+        if (btn) { btn.classList.remove('is-dirty'); btn.textContent = 'Save'; btn.disabled = false; }
         syncRailCounts();
-        showToast(`Saved "${newName}"${newSerial ? ` (Serial: ${newSerial})` : ''} — synced live to storefront.`);
+        showToast(`Saved "${newName}"${newSerial ? ` (Serial: ${newSerial})` : ''}${cloudEnabled ? ' to Cloud Firestore.' : ' locally.'}`);
+      } catch (err) {
+        if (btn) { btn.textContent = 'Save'; btn.disabled = false; }
+        showToast(err.message || 'Save failed. Check admin permissions.');
       }
     };
 
@@ -293,7 +369,7 @@
 
     wrap.querySelectorAll('[data-qsave]').forEach((b) => b.addEventListener('click', () => saveInlineRow(b.dataset.qsave)));
     wrap.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => openProductModal(b.dataset.edit)));
-    wrap.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => {
+    wrap.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', async () => {
       const id = b.dataset.del;
       if (deleteConfirmId !== id) {
         deleteConfirmId = id;
@@ -301,12 +377,15 @@
         return;
       }
       deleteConfirmId = null;
-      const next = (window.PRODUCTS || []).filter((x) => x.id !== id);
-      window.NofentraStore.saveCatalog(next);
-      syncRailCounts();
-      renderCatFilterPills();
-      renderCatalog();
-      showToast('Product removed from live storefront.');
+      try {
+        await window.NofentraStore.deleteProduct(id);
+        syncRailCounts();
+        renderCatFilterPills();
+        renderCatalog();
+        showToast(`Product removed${cloudEnabled ? ' from Cloud Firestore.' : ' from live storefront.'}`);
+      } catch (err) {
+        showToast(err.message || 'Could not remove product.');
+      }
     }));
   }
 
@@ -371,7 +450,7 @@
   document.getElementById('cancelKnifeBtn')?.addEventListener('click', closeProductModal);
   modal?.addEventListener('click', (e) => { if (e.target === modal) closeProductModal(); });
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const origId = document.getElementById('kfOriginalId').value.trim();
     const shortTitle = document.getElementById('kfShortTitle').value.trim();
@@ -381,7 +460,7 @@
     const parsedPrice = rawPrice === '' ? null : Number(rawPrice);
     const cleanPrice = (typeof parsedPrice === 'number' && Number.isFinite(parsedPrice) && parsedPrice > 0) ? parsedPrice : null;
 
-    const list = [...(window.PRODUCTS || [])];
+    const list = window.PRODUCTS || [];
     const sizesArr = document.getElementById('kfSizes').value.split(',').map((s) => s.trim()).filter(Boolean);
     const imgPath = kfImage.value.trim();
     const thumbPath = imgPath.startsWith('product-images/') ? imgPath.replace('product-images/', 'assets/thumbs/') : imgPath;
@@ -409,41 +488,41 @@
       thumb: thumbPath
     };
 
+    let productToSave;
     if (origId) {
-      const idx = list.findIndex((x) => x.id === origId);
-      if (idx >= 0) {
-        const merged = {
-          ...list[idx],
-          ...fields,
-          gallery: [imgPath, ...(list[idx].gallery || []).filter((g) => g !== imgPath)]
-        };
-        if (!fields.sizes) delete merged.sizes;
-        list[idx] = merged;
-      }
-      showToast(`Updated "${shortTitle}" — changes reflected live on storefront.`);
+      const existing = list.find((x) => x.id === origId) || { id: origId };
+      productToSave = {
+        ...existing,
+        ...fields,
+        gallery: [imgPath, ...(existing.gallery || []).filter((g) => g !== imgPath)]
+      };
+      if (!fields.sizes) delete productToSave.sizes;
     } else {
       const slug = `prod-${shortTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'custom'}-${Date.now().toString(36).slice(-4)}`;
-      const item = {
+      productToSave = {
         id: slug,
         ...fields,
         gallery: [imgPath]
       };
-      if (!fields.sizes) delete item.sizes;
-      list.unshift(item);
-      showToast(`Added "${shortTitle}" to catalog — reflected live on storefront.`);
+      if (!fields.sizes) delete productToSave.sizes;
     }
 
-    window.NofentraStore.saveCatalog(list);
-    closeProductModal();
-    syncRailCounts();
-    renderCatFilterPills();
-    if (activeView === 'catalog') renderCatalog();
-    else renderOverview();
+    try {
+      await window.NofentraStore.saveProduct(productToSave);
+      closeProductModal();
+      syncRailCounts();
+      renderCatFilterPills();
+      if (activeView === 'catalog') renderCatalog();
+      else renderOverview();
+      showToast(`${origId ? 'Updated' : 'Added'} "${shortTitle}"${cloudEnabled ? ' in Cloud Firestore.' : ' locally.'}`);
+    } catch (err) {
+      showToast(err.message || 'Could not save product.');
+    }
   });
 
   // 5. Orders & Quotes Renderer
   function renderOrders() {
-    const orders = window.NofentraOrders?.list() || [];
+    const orders = getOrdersList();
     const list = orderStatusFilter === 'all' ? orders : orders.filter((o) => o.status === orderStatusFilter);
     const wrap = document.getElementById('adminOrdersList');
 
@@ -453,14 +532,20 @@
     }
 
     wrap.innerHTML = list.map((o) => {
-      const dateStr = new Date(o.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      const dateStr = o.createdAt ? new Date(o.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
       const waMsg = encodeURIComponent(`Hello ${o.name}, your Nofentra order/quote ${o.ref} status is: ${o.status}.`);
+      const payBadgeClass = o.paymentStatus === 'paid' || o.status === 'Paid'
+        ? 'is-paid'
+        : (o.paymentStatus === 'pending' || o.status === 'Pending Payment' ? 'is-pending' : '');
+      const payBadgeLabel = o.paymentStatus === 'paid'
+        ? `Paid Online${o.razorpayPaymentId ? ` (${o.razorpayPaymentId})` : ''}`
+        : (o.paymentStatus === 'pending' ? 'Awaiting Payment' : (o.payment || 'Order'));
       return `
         <article class="adm-order-card">
           <div class="adm-order-top">
             <div>
-              <div class="adm-order-ref">${esc(o.ref)} <span class="adm-tag-blue">${esc(o.payment)}</span></div>
-              <p class="adm-order-meta">${esc(o.name)} • ${esc(o.phone)} • ${esc(dateStr)}</p>
+              <div class="adm-order-ref">${esc(o.ref)} <span class="adm-tag-blue">${esc(o.payment || 'Order')}</span> <span class="adm-pay-badge ${payBadgeClass}">${esc(payBadgeLabel)}</span></div>
+              <p class="adm-order-meta">${esc(o.name)} • ${esc(o.phone)}${o.email ? ` • ${esc(o.email)}` : ''}${dateStr ? ` • ${esc(dateStr)}` : ''}</p>
               <p class="adm-order-meta">${esc(o.address)}</p>
             </div>
             <strong style="font-family:var(--font);font-weight:700;font-size:20px;color:var(--text);">${o.total > 0 ? esc(formatPrice(o.total)) : 'Quote Requested'}</strong>
@@ -482,7 +567,7 @@
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <label style="font-size:12px;font-weight:500;color:var(--text);">Status:
                 <select class="adm-status-select" data-order-status="${esc(o.ref)}">
-                  ${['Pending', 'Quote Requested', 'Engraving', 'Shipped', 'Delivered'].map((st) => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  ${['Pending Payment', 'Paid', 'Pending', 'Quote Requested', 'Engraving', 'Shipped', 'Delivered'].map((st) => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
                 </select>
               </label>
             </div>
@@ -495,17 +580,38 @@
       `;
     }).join('');
 
-    wrap.querySelectorAll('[data-order-status]').forEach((sel) => sel.addEventListener('change', () => {
-      window.NofentraOrders.updateStatus(sel.dataset.orderStatus, sel.value);
-      showToast(`Order ${sel.dataset.orderStatus} marked ${sel.value}.`);
-      syncRailCounts();
+    wrap.querySelectorAll('[data-order-status]').forEach((sel) => sel.addEventListener('change', async () => {
+      const ref = sel.dataset.orderStatus;
+      const val = sel.value;
+      try {
+        if (cloudEnabled) {
+          await window.NofentraCloud.updateOrderStatus(ref, val);
+          cachedOrders = cachedOrders.map((o) => (o.ref === ref ? { ...o, status: val } : o));
+        } else {
+          window.NofentraOrders.updateStatus(ref, val);
+        }
+        showToast(`Order ${ref} marked ${val}.`);
+        syncRailCounts();
+      } catch (err) {
+        showToast(err.message || 'Could not update order status.');
+      }
     }));
 
-    wrap.querySelectorAll('[data-order-del]').forEach((btn) => btn.addEventListener('click', () => {
-      window.NofentraOrders.remove(btn.dataset.orderDel);
-      renderOrders();
-      syncRailCounts();
-      showToast(`Removed order ${btn.dataset.orderDel}.`);
+    wrap.querySelectorAll('[data-order-del]').forEach((btn) => btn.addEventListener('click', async () => {
+      const ref = btn.dataset.orderDel;
+      try {
+        if (cloudEnabled) {
+          await window.NofentraCloud.deleteOrder(ref);
+          cachedOrders = cachedOrders.filter((o) => o.ref !== ref);
+        } else {
+          window.NofentraOrders.remove(ref);
+        }
+        renderOrders();
+        syncRailCounts();
+        showToast(`Removed order ${ref}.`);
+      } catch (err) {
+        showToast(err.message || 'Could not remove order.');
+      }
     }));
   }
 
@@ -545,7 +651,7 @@
     document.getElementById('cfgChefMin').value = cfg.coupons?.CHEF15?.minSubtotal ?? 5000;
   }
 
-  document.getElementById('settingsForm')?.addEventListener('submit', (e) => {
+  document.getElementById('settingsForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const nextCfg = {
       freeShippingThreshold: Number(document.getElementById('cfgThreshold').value),
@@ -557,8 +663,58 @@
         CHEF15: { code: 'CHEF15', percent: Number(document.getElementById('cfgChefPct').value), minSubtotal: Number(document.getElementById('cfgChefMin').value), label: 'Suite Offer' }
       }
     };
-    window.NofentraStore.saveConfig(nextCfg);
-    showToast('Store settings saved & active across storefront.');
+    try {
+      await window.NofentraStore.saveConfig(nextCfg);
+      showToast(`Store settings saved${cloudEnabled ? ' to Cloud Firestore.' : ' locally.'}`);
+    } catch (err) {
+      showToast(err.message || 'Could not save store settings.');
+    }
+  });
+
+  syncFirestoreBtn?.addEventListener('click', async () => {
+    if (!cloudEnabled) {
+      showToast('Configure Firebase environment variables first to sync catalog.');
+      return;
+    }
+    const list = window.PRODUCTS || [];
+    syncFirestoreBtn.disabled = true;
+    try {
+      const totalSynced = await window.NofentraCloud.seedProductsBatch(list, (done, total) => {
+        syncFirestoreBtn.textContent = `Syncing ${done} / ${total}...`;
+      });
+      await window.NofentraStore.saveConfig(window.PDP_CONFIG);
+      showToast(`Synced all ${totalSynced} products & config to Cloud Firestore.`);
+    } catch (err) {
+      showToast(err.message || 'Firestore sync failed.');
+    } finally {
+      syncFirestoreBtn.disabled = false;
+      syncFirestoreBtn.textContent = 'Sync Catalog to Firestore';
+    }
+  });
+
+  document.getElementById('admLoginForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errBox = document.getElementById('admLoginErr');
+    const loginBtn = document.getElementById('admLoginBtn');
+    const email = document.getElementById('admEmail').value.trim();
+    const pw = document.getElementById('admPassword').value;
+    if (errBox) errBox.hidden = true;
+    if (loginBtn) { loginBtn.disabled = true; loginBtn.textContent = 'Verifying Admin...'; }
+    try {
+      await window.NofentraCloud.signInAdmin(email, pw);
+    } catch (err) {
+      if (errBox) {
+        errBox.textContent = err.message || 'Sign in failed.';
+        errBox.hidden = false;
+      }
+    } finally {
+      if (loginBtn) { loginBtn.disabled = false; loginBtn.textContent = 'Sign In to Console'; }
+    }
+  });
+
+  signOutBtn?.addEventListener('click', async () => {
+    await window.NofentraCloud?.signOut();
+    showToast('Signed out of Nofentra Admin.');
   });
 
   document.getElementById('resetStoreBtn')?.addEventListener('click', () => {
@@ -604,5 +760,17 @@
     showToast('Exported store catalog & config snapshot.');
   });
 
-  renderOverview();
+  if (cloudEnabled && window.NofentraCloud?.onAuthChange) {
+    window.NofentraCloud.onAuthChange(async (user, isAdmin) => {
+      updateCloudChrome(user, isAdmin);
+      if (user && isAdmin) {
+        await window.NofentraCatalog.load({ force: true });
+        await refreshOrders();
+        switchView(activeView);
+      }
+    });
+  } else {
+    updateCloudChrome(null, false);
+    renderOverview();
+  }
 })();

@@ -2678,6 +2678,18 @@ button { cursor: pointer; background: none; border: 0; }
   .global-search-results { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 640px) {
+  .field-input,
+  .qty-pill button,
+  .coupon-row button,
+  .pay-tab { min-height: 44px; }
+  .pay-tabs { grid-template-columns: 1fr; gap: 8px; }
+  .modal-box { padding: 18px 16px; border-radius: 18px; max-height: 92vh; }
+  .drawer-panel { width: min(100vw, 400px); padding: 18px 16px; }
+  .shop-controls-bar { grid-template-columns: 1fr; gap: 8px; }
+  .shop-input { min-height: 44px; }
+}
+
 .drawer-overlay,
 .modal-overlay {
   z-index: 999 !important;
