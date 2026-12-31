@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shop Catalog — Nofentra</title>
+  <meta name="description" id="catMetaDesc" content="Browse Nofentra cookware, pressure cookers, forged knives, kitchen tools, stainless step bins, and HORECA commercial equipment.">
+  <meta name="theme-color" content="#195DEE">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=26">
+  <link rel="apple-touch-icon" href="assets/images/nofentra-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=30">
+</head>
+<body>
+  <div id="siteChromeMount"></div>
+
+  <main>
+    <!-- Category Header Banner -->
+    <section class="cat-hero-band">
+      <div class="wrap">
+        <nav class="cat-crumbs" id="catBreadcrumbs" aria-label="Breadcrumb"></nav>
+        <div class="cat-hero-flex">
+          <div>
+            <span class="eyebrow" id="catEyebrow">Official Nofentra Store</span>
+            <h1 class="section-heading" id="catPageTitle">All Products</h1>
+            <p class="section-sub" id="catPageDesc">Browse our complete catalog of cookware, pressure cookers, knives, kitchen tools, stainless step bins, and HORECA equipment.</p>
+          </div>
+          <div class="cat-count-pill">
+            <strong id="catTotalVisible">0</strong>
+            <span>Items Matching</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category + Subcategory Filters + Sorting -->
+    <section class="band-pad" style="padding-top:32px;">
+      <div class="wrap">
+        <div class="cat-switcher-row" id="mainCatPills" role="tablist" aria-label="Main Categories"></div>
+        <div class="subcat-pills-row" id="subCatPills" role="tablist" aria-label="Subcategories"></div>
+
+        <div class="shop-controls-bar">
+          <input class="shop-input" type="search" id="catSearchInput" placeholder="Filter within results (e.g. 24cm, Blue, Kadai, Step Bin, Model SKU)...">
+          <select class="shop-select" id="catPricingFilter" aria-label="Filter by pricing type">
+            <option value="all">All Pricing Types</option>
+            <option value="priced">Direct Price (₹)</option>
+            <option value="quote">Price on Request</option>
+          </select>
+          <select class="shop-select" id="catVariantFilter" aria-label="Filter by color availability">
+            <option value="all">All Finishes</option>
+            <option value="variants">Multi-Color Options</option>
+          </select>
+          <select class="shop-select" id="catSortSelect" aria-label="Sort products">
+            <option value="featured">Featured Order</option>
+            <option value="az">Name: A to Z</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+          <button class="btn-outline" id="catResetBtn" type="button" style="height:44px;padding:0 16px;font-size:13px;">Reset</button>
+        </div>
+
+        <div class="catalog-grid" id="catGrid"></div>
+
+        <div id="catPaginationWrap" style="text-align:center;margin-top:34px;" hidden>
+          <button class="btn-primary" id="catLoadMoreBtn" type="button">Show More Products</button>
+          <p id="catPaginationInfo" style="margin-top:10px;font-size:13px;color:var(--text-muted);"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="products-data.js?v=30"></script>
+  <script src="store-ui.js?v=30"></script>
+  <script src="category.js?v=30"></script>
+</body>
+</html>

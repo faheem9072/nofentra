@@ -1,14 +1,14 @@
-(() => {
-  const formatInr = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
-  const cardThumb = (p) => (p && p.startsWith('assets/images/') && !p.includes('/cards/'))
-    ? `${p.replace('assets/images/', 'assets/images/cards/')}?v=22`
-    : p;
+(async () => {
+  await window.NofentraCatalog.load();
+  const formatInr = (n) => (typeof n === 'number' && n > 0) ? `₹${Number(n).toLocaleString('en-IN')}` : 'Price on request';
+  const cardThumb = (p) => window.NofentraFormat?.thumb({ image: p }) || p;
 
   const CAT_LABELS = {
-    century: 'Chef & Forged',
-    wood: 'Polywood & Wood',
-    daily: 'Everyday Prep',
-    table: 'Carving & Table'
+    'cookware': 'Cookware',
+    'pressure-cookers': 'Pressure Cookers',
+    'knives-tools': 'Knives & Kitchen Tools',
+    'home-organisation': 'Home & Organisation',
+    'hospitality-horeca': 'Hospitality & HORECA'
   };
 
   let activeView = 'overview';

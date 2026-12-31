@@ -1,0 +1,821 @@
+// ==========================================================================
+// Nofentra — Shared Storefront UI (Mega-Menu, Live Search, Cart, Account & Checkout)
+// Zero external dependencies; clean Manrope + White/Blue Nofentra design system
+// ==========================================================================
+
+window.NofentraUI = (() => {
+  const escHtml = (str) => String(str || '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+  function formatPrice(p) {
+    return window.NofentraFormat.price(p);
+  }
+
+  function openOverlay(el) {
+    if (!el) return;
+    el.classList.add('is-open');
+    el.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeOverlay(el) {
+    if (!el) return;
+    el.classList.remove('is-open');
+    el.setAttribute('aria-hidden', 'true');
+    if (!document.querySelector('.drawer-overlay.is-open, .modal-overlay.is-open')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function closeAll() {
+    document.querySelectorAll('.drawer-overlay.is-open, .modal-overlay.is-open').forEach(closeOverlay);
+  }
+
+  function buildProductCard(p) {
+    const thumbSrc = window.NofentraFormat.thumb(p);
+    const secondImg = (Array.isArray(p.gallery) && p.gallery[1]) ? p.gallery[1] : '';
+    const secondThumb = secondImg
+      ? (secondImg.startsWith('product-images/')
+          ? secondImg.replace('product-images/', 'assets/thumbs/')
+          : (secondImg.startsWith('assets/images/') && !secondImg.includes('/cards/') ? secondImg.replace('assets/images/', 'assets/images/cards/') : secondImg))
+      : '';
+    const isPriced = window.NofentraFormat.isPriced(p.price);
+    const wishSet = new Set(window.NofentraAccount.getWishlist());
+    const inWish = wishSet.has(p.id);
+    const swatches = Array.isArray(p.variants) && p.variants.length > 1
+      ? `<div class="card-swatches">${p.variants.slice(0, 5).map((v) => `<span class="card-swatch" style="background:${escHtml(v.color)};" title="${escHtml(v.label)}"></span>`).join('')}${p.variants.length > 5 ? `<span class="card-swatch-more">+${p.variants.length - 5}</span>` : ''}</div>`
+      : '';
+
+    const card = document.createElement('article');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <div class="product-media">
+        <span class="badge-blue">${escHtml(p.badge || p.subcategory)}</span>
+        <button class="wish-trigger ${inWish ? 'is-active' : ''}" type="button" data-wish="${escHtml(p.id)}" aria-label="${inWish ? 'Remove from saved' : 'Save item'}">
+          <svg viewBox="0 0 24 24" fill="${inWish ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-9.5-8.5C.6 9.4 2.2 5 6.3 5c2.2 0 3.7 1.2 4.7 2.6C12 6.2 13.5 5 15.7 5 19.8 5 21.4 9.4 19.5 12.5 17 16.5 12 21 12 21z"/></svg>
+        </button>
+        <button class="qv-trigger" type="button" data-qv="${escHtml(p.id)}">Quick View</button>
+        <a href="product.html?id=${encodeURIComponent(p.id)}" aria-label="View ${escHtml(p.shortTitle || p.title)}">
+          <img class="img-primary" src="${escHtml(thumbSrc)}" alt="${escHtml(p.shortTitle || p.title)}" loading="lazy" decoding="async">
+        </a>
+      </div>
+      <div class="product-body">
+        <div class="product-meta-top">
+          <span class="product-series">${escHtml(p.subcategory || p.series)}</span>
+          ${swatches}
+        </div>
+        <h3 class="product-title"><a href="product.html?id=${encodeURIComponent(p.id)}">${escHtml(p.shortTitle || p.title)}</a></h3>
+        <p class="product-spec">${escHtml(Array.isArray(p.sizes) && p.sizes.length ? p.sizes.join(' • ') : (p.spec || p.series || ''))}</p>
+        <div class="product-foot">
+          <span class="product-price ${isPriced ? '' : 'is-quote'}">${escHtml(formatPrice(p.price))}</span>
+          <button class="atc-pill" type="button" data-add="${escHtml(p.id)}">${isPriced ? 'Add to Cart' : 'Add to Bag'}</button>
+        </div>
+      </div>
+    `;
+
+    if (secondThumb && secondThumb !== thumbSrc) {
+      const link = card.querySelector('.product-media a');
+      const loadHover = () => {
+        if (!link || link.querySelector('.img-secondary')) return;
+        const secEl = document.createElement('img');
+        secEl.className = 'img-secondary';
+        secEl.src = secondThumb;
+        secEl.alt = `${p.shortTitle || p.title} alternate view`;
+        secEl.decoding = 'async';
+        link.appendChild(secEl);
+      };
+      card.addEventListener('pointerenter', loadHover, { once: true });
+      card.addEventListener('focusin', loadHover, { once: true });
+    }
+
+    card.querySelector('[data-add]')?.addEventListener('click', () => addToCart(p.id));
+    card.querySelector('[data-qv]')?.addEventListener('click', () => openQuickView(p.id));
+    card.querySelector('[data-wish]')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      const arr = window.NofentraAccount.toggleWishlist(p.id);
+      const active = arr.includes(p.id);
+      btn.classList.toggle('is-active', active);
+      const svg = btn.querySelector('svg');
+      if (svg) svg.setAttribute('fill', active ? 'currentColor' : 'none');
+      renderAccountDrawer();
+    });
+    return card;
+  }
+
+  function injectSharedChrome() {
+    if (document.getElementById('nofentraSharedShell')) return;
+
+    const cats = window.CATALOG_META?.categories || [];
+    const navHtml = cats.map((cat) => {
+      const links = (cat.subcategories || []).map((sub) =>
+        `<a class="mega-sub-link" href="category.html?cat=${encodeURIComponent(cat.id)}&sub=${encodeURIComponent(sub)}">${escHtml(sub)}</a>`
+      ).join('');
+      return `
+        <div class="nav-drop-item">
+          <a class="nav-trigger" href="category.html?cat=${encodeURIComponent(cat.id)}">
+            <span>${escHtml(cat.shortName || cat.name)}</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg>
+          </a>
+          <div class="mega-panel" role="region" aria-label="${escHtml(cat.name)} menu">
+            <div class="mega-inner">
+              <div class="mega-links-col">
+                <div class="mega-head-row">
+                  <strong>${escHtml(cat.name)}</strong>
+                  <a href="category.html?cat=${encodeURIComponent(cat.id)}" class="mega-view-all">View All →</a>
+                </div>
+                <p class="mega-desc">${escHtml(cat.tagline || '')}</p>
+                <div class="mega-sub-grid">${links}</div>
+              </div>
+              <a class="mega-feature-card" href="category.html?cat=${encodeURIComponent(cat.id)}">
+                <img src="${escHtml(cat.heroImage || 'assets/images/knives-range.webp')}" alt="${escHtml(cat.name)}" loading="lazy">
+                <span>Explore ${escHtml(cat.shortName || cat.name)} →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const headerMount = document.getElementById('siteChromeMount');
+    if (headerMount) {
+      headerMount.innerHTML = `
+        <div id="nofentraSharedShell">
+          <div class="utility-bar">
+            <div class="wrap utility-inner">
+              <span class="utility-welcome">Welcome to our Official Nofentra Store.</span>
+              <div class="utility-links">
+                <a href="category.html?cat=hospitality-horeca">Hospitality &amp; HORECA</a>
+                <a href="category.html">All Categories</a>
+                <a href="https://wa.me/910000000000" target="_blank" rel="noopener">Support</a>
+              </div>
+            </div>
+          </div>
+          <div class="top-shell">
+            <header class="site-header">
+              <div class="wrap nav">
+                <div class="nav-left">
+                  <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+                  </button>
+                  <a class="brand-logo" href="index.html" aria-label="Nofentra Home">
+                    <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=21" alt="nofentra — Premium Kitchenware" width="136" height="67">
+                  </a>
+                </div>
+
+                <nav class="nav-links" aria-label="Main Categories">
+                  ${navHtml}
+                </nav>
+
+                <div class="nav-actions">
+                  <button class="icon-circle" id="openGlobalSearchBtn" type="button" aria-label="Search store">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                  </button>
+                  <button class="icon-circle" id="openAccountBtn" type="button" aria-label="Account & Wishlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </button>
+                  <button class="cart-btn" id="openBagBtn" type="button" aria-label="Open shopping cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                    <span class="cart-label">Cart</span>
+                    <span class="cart-count" id="bagCount">0</span>
+                  </button>
+                </div>
+              </div>
+            </header>
+            <div class="announce-bar">
+              Complimentary Insured Delivery on Priced Orders Over ₹2,500 &nbsp;•&nbsp; Global Hospitality &amp; Kitchen Supply
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Shared Footer Mount (optional when page includes <div id="siteFooterMount"></div>)
+    const footerMount = document.getElementById('siteFooterMount');
+    if (footerMount) {
+      footerMount.innerHTML = `
+        <footer class="site-footer" id="footer">
+          <div class="wrap">
+            <div class="footer-grid">
+              <div class="footer-col">
+                <a class="footer-logo-badge" href="index.html" aria-label="Nofentra Back to Top">
+                  <img class="brand-logo-img" src="assets/images/nofentra-logo.png?v=21" alt="nofentra — Premium Kitchenware" width="136" height="67" loading="lazy">
+                </a>
+                <p style="margin-top:14px;font-size:13.5px;max-width:290px;">Complete kitchenware, pressure cookers, forged blades, stainless step bins, and HORECA commercial cookware.</p>
+                <div class="social-row">
+                  <a class="social-icon" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                  </a>
+                  <a class="social-icon" href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>
+                  </a>
+                  <a class="social-icon" href="https://wa.me/910000000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                  ${cats.map((c) => `<li><a href="category.html?cat=${encodeURIComponent(c.id)}">${escHtml(c.name)}</a></li>`).join('')}
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h4>Featured Series</h4>
+                <ul>
+                  <li><a href="category.html?cat=cookware&sub=Bestow">Bestow Cast Iron</a></li>
+                  <li><a href="category.html?cat=cookware&sub=Heritage%20Iron%20Alloy">Heritage Iron Alloy</a></li>
+                  <li><a href="category.html?cat=cookware&sub=Aeion">Aeion Tri-Ply Steel</a></li>
+                  <li><a href="category.html?cat=cookware&sub=Velo">Velo Cold-Forged</a></li>
+                  <li><a href="category.html?cat=knives-tools&sub=Profissional%20Master">Profissional Master</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h4>Support &amp; Store</h4>
+                <ul>
+                  <li><a href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp Product Specialist</a></li>
+                  <li><a href="category.html?cat=hospitality-horeca">Hospitality Bulk Orders</a></li>
+                  <li><a href="index.html#story">Our Brand Story</a></li>
+                  <li><a href="admin.html">Store Admin Console</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h4>Nofentra Dispatch</h4>
+                <p style="font-size:13px;">Receive updates on new collections and 10% welcome savings on priced cutlery (<strong>BRAZIL10</strong>).</p>
+                <form class="footer-news" id="newsletterForm">
+                  <input type="email" id="newsletterEmail" placeholder="Email address" required>
+                  <button type="submit">Join</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="footer-bottom">
+              <span>© 2026 Nofentra — Premium Kitchenware. All rights reserved.</span>
+              <div class="pay-badges">
+                <span class="pay-badge">UPI</span>
+                <span class="pay-badge">VISA</span>
+                <span class="pay-badge">MASTERCARD</span>
+                <span class="pay-badge">COD</span>
+                <span class="pay-badge">B2B QUOTE</span>
+              </div>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
+    // Shared Interactive Modals & Drawers
+    const overlaysRoot = document.createElement('div');
+    overlaysRoot.id = 'nofentraSharedModals';
+    overlaysRoot.innerHTML = `
+      <!-- Mobile Navigation Drawer -->
+      <div class="drawer-overlay" id="mobileNavDrawer" aria-hidden="true">
+        <div class="drawer-panel">
+          <div class="modal-head">
+            <img class="brand-logo-img" style="height:34px;" src="assets/images/nofentra-logo.png?v=21" alt="nofentra">
+            <button class="close-circle" id="closeMobileNavBtn" type="button" aria-label="Close menu">×</button>
+          </div>
+          <div class="mob-acc-list">
+            ${cats.map((c) => `
+              <details class="mob-cat-details">
+                <summary>${escHtml(c.name)} <span>(${(window.PRODUCTS || []).filter((p) => p.category === c.id).length})</span></summary>
+                <div class="mob-sub-links">
+                  <a href="category.html?cat=${encodeURIComponent(c.id)}"><strong>View All ${escHtml(c.shortName)} →</strong></a>
+                  ${(c.subcategories || []).map((s) => `<a href="category.html?cat=${encodeURIComponent(c.id)}&sub=${encodeURIComponent(s)}">${escHtml(s)}</a>`).join('')}
+                </div>
+              </details>
+            `).join('')}
+            <a class="mob-direct-link" href="category.html">Browse Full Catalog (${(window.PRODUCTS || []).length} Products)</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Live Search Modal -->
+      <div class="modal-overlay" id="globalSearchModal" aria-hidden="true">
+        <div class="modal-box modal-search-box">
+          <div class="modal-head">
+            <h3>Search Nofentra Store</h3>
+            <button class="close-circle" id="closeSearchBtn" type="button" aria-label="Close search">×</button>
+          </div>
+          <div class="search-bar-row">
+            <input class="field-input search-big-input" id="globalSearchInput" type="search" placeholder="Search cookware, knives, Aeion, Bestow, step bins, model codes...">
+            <a class="btn-primary" id="globalSearchGoBtn" href="category.html">View All</a>
+          </div>
+          <div class="search-quick-tags">
+            <span>Popular:</span>
+            ${['Bestow', 'Heritage', 'Aeion', 'Velo', 'Century', 'Pressure Cooker', 'Step Bin', 'HORECA', 'Softta'].map((tag) =>
+              `<button type="button" class="quick-tag" data-search-tag="${tag}">${tag}</button>`
+            ).join('')}
+          </div>
+          <div class="global-search-results" id="globalSearchResults"></div>
+        </div>
+      </div>
+
+      <!-- Customer Account & Saved Items Drawer -->
+      <div class="drawer-overlay" id="accountDrawer" aria-hidden="true">
+        <div class="drawer-panel">
+          <div class="modal-head">
+            <h3>Account &amp; Saved</h3>
+            <button class="close-circle" id="closeAccountBtn" type="button" aria-label="Close account">×</button>
+          </div>
+          <div id="accountContent" class="account-scroll"></div>
+        </div>
+      </div>
+
+      <!-- Slide-in Cart & Quote Bag Drawer -->
+      <div class="drawer-overlay" id="bagDrawer" aria-hidden="true">
+        <div class="drawer-panel">
+          <div class="modal-head">
+            <h3>Your Bag</h3>
+            <button class="close-circle" id="closeBagBtn" type="button" aria-label="Close bag">×</button>
+          </div>
+
+          <div class="ship-bar-wrap">
+            <span id="shippingMsg" style="font-weight:500;color:var(--text);">Add ₹2,500 in priced items for complimentary shipping</span>
+            <div class="ship-bar"><span id="shippingFill"></span></div>
+          </div>
+
+          <div class="bag-list" id="bagItems"></div>
+
+          <div class="bag-footer">
+            <div class="promo-chips" aria-label="Available promo codes">
+              <button class="promo-chip" type="button" data-promo-chip="BRAZIL10">BRAZIL10 • 10% Off</button>
+              <button class="promo-chip" type="button" data-promo-chip="CHEF15">CHEF15 • 15% Off ₹5k+</button>
+            </div>
+            <div class="coupon-row">
+              <input id="couponInput" type="text" placeholder="Promo code (priced items)">
+              <button id="applyCouponBtn" type="button">Apply</button>
+            </div>
+            <div id="couponFeedback" style="font-size:12px;color:var(--primary);margin-bottom:4px;"></div>
+            <div class="total-line"><span>Priced Subtotal</span><span id="bagSubtotal">₹0</span></div>
+            <div class="total-line" id="bagQuoteLine" style="display:none;"><span>Quote Items ("Price on request")</span><strong id="bagQuoteCount" style="color:var(--primary);">0</strong></div>
+            <div class="total-line" id="discountRow" style="display:none;"><span>Discount</span><span id="bagDiscount">-₹0</span></div>
+            <div class="total-line"><span>Shipping</span><span id="bagShipCost">Free</span></div>
+            <div class="total-line grand"><span>Payable Total</span><span id="bagTotal">₹0</span></div>
+            <button class="btn-primary" style="width:100%;margin-top:8px;" id="openCheckoutBtn" type="button">Proceed to Checkout / Request Quote</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick View Modal -->
+      <div class="modal-overlay" id="quickViewModal" aria-hidden="true">
+        <div class="modal-box">
+          <div class="modal-head" style="justify-content:flex-end;">
+            <button class="close-circle" id="closeQvBtn" type="button" aria-label="Close quick view">×</button>
+          </div>
+          <div id="qvContent" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <!-- One-Page Guest Checkout & Quote Request Modal -->
+      <div class="modal-overlay" id="checkoutModal" aria-hidden="true">
+        <div class="modal-box">
+          <div class="modal-head">
+            <h3 id="coTitle">Express Checkout &amp; Quote Request</h3>
+            <button class="close-circle" id="closeCheckoutBtn" type="button" aria-label="Close checkout">×</button>
+          </div>
+
+          <form id="checkoutForm" class="checkout-grid">
+            <div style="display:grid;gap:11px;">
+              <input class="field-input" id="coName" type="text" placeholder="Full Name" required>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <input class="field-input" id="coPhone" type="tel" placeholder="Mobile / WhatsApp" required>
+                <input class="field-input" id="coPin" type="text" placeholder="PIN / Postal Code" required>
+              </div>
+              <input class="field-input" id="coAddress" type="text" placeholder="Street Address, City &amp; State" required>
+
+              <div class="pay-tabs" role="group" aria-label="Payment or inquiry method">
+                <button class="pay-tab" type="button" aria-pressed="true" data-pay="UPI"><span>UPI / Online</span><small>GPay / PhonePe</small></button>
+                <button class="pay-tab" type="button" aria-pressed="false" data-pay="Card"><span>Card</span><small>Visa / Mastercard</small></button>
+                <button class="pay-tab" type="button" aria-pressed="false" data-pay="COD / Quote"><span>COD / Quote</span><small>Pay on Confirm</small></button>
+              </div>
+              <p id="coQuoteNotice" style="display:none;font-size:12.5px;color:var(--primary);background:var(--primary-soft);padding:10px 12px;border-radius:10px;">Your cart contains <strong>Price on request</strong> items. Our specialist will confirm exact pricing and availability right after submission.</p>
+            </div>
+
+            <div style="background:var(--surface);padding:18px;border-radius:16px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div id="coSummaryList" style="display:grid;gap:8px;font-size:13px;max-height:190px;overflow-y:auto;"></div>
+              <div style="border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px;font-size:13.5px;">
+                <div class="total-line" id="coDiscountRow" style="display:none;"><span>Promo Discount</span><strong id="coDiscountFee" style="color:var(--primary);">-₹0</strong></div>
+                <div class="total-line"><span>Shipping</span><span id="coShipFee">Free</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:700;color:var(--text);margin-top:4px;"><span>Payable Total</span><span id="coTotal">₹0</span></div>
+                <button class="btn-primary" style="width:100%;margin-top:8px;" type="submit">Submit Order / Quote</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="coSuccess" hidden style="padding:28px 12px;text-align:center;">
+            <div class="co-check-circle">✓</div>
+            <span class="eyebrow">Request Confirmed</span>
+            <h3 class="section-heading" style="font-size:30px;">Thank you for choosing Nofentra.</h3>
+            <p id="coReceiptText" style="margin:12px auto 20px;max-width:460px;font-size:14px;"></p>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <a class="btn-primary" id="coWaReceipt" href="https://wa.me/910000000000" target="_blank" rel="noopener">Confirm via WhatsApp</a>
+              <button class="btn-outline" id="coDoneBtn" type="button">Continue Browsing</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Mobile Bottom Bar -->
+      <div class="mobile-bottom-bar" aria-label="Mobile quick actions">
+        <a href="category.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Shop</span></a>
+        <button type="button" id="mobSearchBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span></button>
+        <button type="button" id="mobAccountBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Account</span></button>
+        <a href="https://wa.me/910000000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/></svg><span>Chat</span></a>
+        <button type="button" id="mobBagBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="mobBagLabel">Cart (0)</span></button>
+      </div>
+    `;
+    document.body.appendChild(overlaysRoot);
+    bindChromeEvents();
+    syncBag();
+    renderAccountDrawer();
+  }
+
+  let selectedPay = 'UPI';
+
+  function bindChromeEvents() {
+    const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+    const searchModal = document.getElementById('globalSearchModal');
+    const accountDrawer = document.getElementById('accountDrawer');
+    const bagDrawer = document.getElementById('bagDrawer');
+    const quickViewModal = document.getElementById('quickViewModal');
+    const checkoutModal = document.getElementById('checkoutModal');
+
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => openOverlay(mobileNavDrawer));
+    document.getElementById('closeMobileNavBtn')?.addEventListener('click', () => closeOverlay(mobileNavDrawer));
+
+    const triggerSearch = () => {
+      openOverlay(searchModal);
+      renderSearchResults('');
+      setTimeout(() => document.getElementById('globalSearchInput')?.focus(), 120);
+    };
+    document.getElementById('openGlobalSearchBtn')?.addEventListener('click', triggerSearch);
+    document.getElementById('mobSearchBtn')?.addEventListener('click', triggerSearch);
+    document.getElementById('closeSearchBtn')?.addEventListener('click', () => closeOverlay(searchModal));
+
+    const searchInp = document.getElementById('globalSearchInput');
+    const searchGoBtn = document.getElementById('globalSearchGoBtn');
+    searchInp?.addEventListener('input', () => {
+      const q = searchInp.value.trim();
+      if (searchGoBtn) searchGoBtn.href = q ? `category.html?q=${encodeURIComponent(q)}` : 'category.html';
+      renderSearchResults(q);
+    });
+    document.querySelectorAll('[data-search-tag]').forEach((b) => b.addEventListener('click', () => {
+      if (searchInp) searchInp.value = b.dataset.searchTag;
+      if (searchGoBtn) searchGoBtn.href = `category.html?q=${encodeURIComponent(b.dataset.searchTag)}`;
+      renderSearchResults(b.dataset.searchTag);
+    }));
+
+    document.getElementById('openAccountBtn')?.addEventListener('click', () => { renderAccountDrawer(); openOverlay(accountDrawer); });
+    document.getElementById('mobAccountBtn')?.addEventListener('click', () => { renderAccountDrawer(); openOverlay(accountDrawer); });
+    document.getElementById('closeAccountBtn')?.addEventListener('click', () => closeOverlay(accountDrawer));
+
+    document.getElementById('openBagBtn')?.addEventListener('click', () => openOverlay(bagDrawer));
+    document.getElementById('mobBagBtn')?.addEventListener('click', () => openOverlay(bagDrawer));
+    document.getElementById('closeBagBtn')?.addEventListener('click', () => closeOverlay(bagDrawer));
+
+    document.getElementById('closeQvBtn')?.addEventListener('click', () => closeOverlay(quickViewModal));
+    document.getElementById('closeCheckoutBtn')?.addEventListener('click', () => closeOverlay(checkoutModal));
+
+    document.getElementById('applyCouponBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('couponInput');
+      const res = window.NofentraCart.applyCoupon(inp?.value);
+      const fb = document.getElementById('couponFeedback');
+      if (fb) fb.textContent = res.message;
+      syncBag();
+    });
+
+    document.querySelectorAll('[data-promo-chip]').forEach((chip) => chip.addEventListener('click', () => {
+      const code = chip.dataset.promoChip;
+      const inp = document.getElementById('couponInput');
+      if (inp) inp.value = code;
+      const res = window.NofentraCart.applyCoupon(code);
+      const fb = document.getElementById('couponFeedback');
+      if (fb) fb.textContent = res.message;
+      document.querySelectorAll('[data-promo-chip]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip && res.ok)));
+      syncBag();
+    }));
+
+    document.querySelectorAll('.pay-tab').forEach((b) => b.addEventListener('click', () => {
+      selectedPay = b.dataset.pay;
+      document.querySelectorAll('.pay-tab').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+
+    document.getElementById('openCheckoutBtn')?.addEventListener('click', openCheckout);
+    document.getElementById('coDoneBtn')?.addEventListener('click', () => closeOverlay(checkoutModal));
+
+    document.getElementById('checkoutForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const items = window.NofentraCart.get();
+      const totals = window.NofentraCart.totals();
+      const name = document.getElementById('coName').value.trim();
+      const phone = document.getElementById('coPhone').value.trim();
+      const pin = document.getElementById('coPin').value.trim();
+      const addrRaw = document.getElementById('coAddress').value.trim();
+      window.NofentraAccount.saveProfile({ name, phone, pin, address: addrRaw });
+
+      const address = `${addrRaw} (${pin})`;
+      const ref = `NOF-${Math.floor(100000 + Math.random() * 900000)}`;
+      const lines = items.map((i, idx) =>
+        `${idx + 1}. ${i.title}${i.variant ? ` [${i.variant}]` : ''}${i.size ? ` (${i.size})` : ''} x${i.qty} — ${formatPrice(i.price)}`
+      ).join('\n');
+      const totalLabel = totals.hasQuoteItems && !totals.hasPricedItems
+        ? 'Quote Requested'
+        : `${formatPrice(totals.total)}${totals.hasQuoteItems ? ` + ${totals.quoteCount} quote item(s)` : ''}`;
+
+      document.getElementById('coReceiptText').textContent =
+        `Reference ${ref} submitted for ${name} (${totalLabel}). Save this confirmation or message our specialist on WhatsApp for priority confirmation.`;
+      document.getElementById('coWaReceipt').href =
+        `https://wa.me/910000000000?text=${encodeURIComponent(`New Nofentra Order/Quote (${ref})\nCustomer: ${name} (${phone})\nShip to: ${address}\nPayment: ${selectedPay}\nTotal: ${totalLabel}\n\n${lines}`)}`;
+
+      window.NofentraOrders.record({ ref, name, phone, address, payment: selectedPay, items, totals });
+      window.NofentraCart.clear();
+      syncBag();
+      renderAccountDrawer();
+      document.getElementById('checkoutForm').hidden = true;
+      document.getElementById('coSuccess').hidden = false;
+    });
+
+    document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      window.NofentraCart.applyCoupon('BRAZIL10');
+      const inp = document.getElementById('newsletterEmail');
+      if (inp) { inp.value = ''; inp.placeholder = 'Subscribed • Code BRAZIL10 active'; }
+      syncBag();
+    });
+
+    [mobileNavDrawer, searchModal, accountDrawer, bagDrawer, quickViewModal, checkoutModal].forEach((ov) => {
+      ov?.addEventListener('click', (e) => { if (e.target === ov) closeOverlay(ov); });
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  }
+
+  function renderSearchResults(q) {
+    const out = document.getElementById('globalSearchResults');
+    if (!out) return;
+    const products = window.PRODUCTS || [];
+    const term = q.trim().toLowerCase();
+    const matches = term
+      ? products.filter((p) =>
+          `${p.title} ${p.shortTitle} ${p.category} ${p.subcategory} ${p.series} ${p.id} ${p.desc || ''}`.toLowerCase().includes(term)
+        ).slice(0, 12)
+      : products.filter((p) => p.featured).slice(0, 8);
+
+    if (!matches.length) {
+      out.innerHTML = `<div class="search-empty">No products found for "<strong>${escHtml(q)}</strong>". Try searching cookware, Aeion, Bestow, knives, step bin, or HORECA.</div>`;
+      return;
+    }
+
+    out.innerHTML = matches.map((p) => `
+      <a class="search-hit" href="product.html?id=${encodeURIComponent(p.id)}">
+        <img src="${escHtml(window.NofentraFormat.thumb(p))}" alt="${escHtml(p.shortTitle)}" loading="lazy">
+        <div>
+          <strong>${escHtml(p.shortTitle || p.title)}</strong>
+          <span>${escHtml(p.subcategory)} • ${escHtml(formatPrice(p.price))}</span>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  function renderAccountDrawer() {
+    const box = document.getElementById('accountContent');
+    if (!box) return;
+    const profile = window.NofentraAccount.getProfile();
+    const wishIds = window.NofentraAccount.getWishlist();
+    const wishProducts = wishIds.map((id) => (window.PRODUCTS || []).find((p) => p.id === id)).filter(Boolean);
+    const orders = window.NofentraOrders.list();
+
+    box.innerHTML = `
+      <div class="acc-section">
+        <h4>Customer Profile</h4>
+        <form id="accProfileForm" class="acc-form">
+          <input class="field-input" id="accName" type="text" placeholder="Full Name" value="${escHtml(profile.name || '')}">
+          <input class="field-input" id="accPhone" type="tel" placeholder="Phone / WhatsApp" value="${escHtml(profile.phone || '')}">
+          <input class="field-input" id="accAddress" type="text" placeholder="Delivery Address" value="${escHtml(profile.address || '')}">
+          <input class="field-input" id="accPin" type="text" placeholder="PIN / Postal Code" value="${escHtml(profile.pin || '')}">
+          <button class="btn-primary" type="submit" style="width:100%;">Save Details</button>
+          <span id="accSavedMsg" style="font-size:12px;color:var(--primary);min-height:16px;"></span>
+        </form>
+      </div>
+
+      <div class="acc-section">
+        <h4>Saved Wishlist (${wishProducts.length})</h4>
+        ${wishProducts.length
+          ? `<div class="acc-list">${wishProducts.map((p) => `
+              <div class="acc-row">
+                <a href="product.html?id=${encodeURIComponent(p.id)}" class="acc-row-link">
+                  <img src="${escHtml(window.NofentraFormat.thumb(p))}" alt="${escHtml(p.shortTitle)}" loading="lazy">
+                  <div><strong>${escHtml(p.shortTitle)}</strong><span>${escHtml(formatPrice(p.price))}</span></div>
+                </a>
+                <button class="atc-pill" type="button" data-acc-add="${escHtml(p.id)}">+ Bag</button>
+              </div>`).join('')}</div>`
+          : `<p class="acc-empty">Tap the heart icon on any product to save it here.</p>`}
+      </div>
+
+      <div class="acc-section">
+        <h4>Recent Orders &amp; Quotes (${orders.length})</h4>
+        ${orders.length
+          ? `<div class="acc-list">${orders.slice(0, 6).map((o) => `
+              <div class="acc-order-card">
+                <div class="acc-order-head"><strong>${escHtml(o.ref)}</strong><span class="acc-status">${escHtml(o.status)}</span></div>
+                <div class="acc-order-meta">${new Date(o.createdAt).toLocaleDateString()} • ${(o.items || []).length} item(s) • ${o.total > 0 ? escHtml(formatPrice(o.total)) : 'Quote'}</div>
+              </div>`).join('')}</div>`
+          : `<p class="acc-empty">No orders submitted yet.</p>`}
+      </div>
+    `;
+
+    document.getElementById('accProfileForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      window.NofentraAccount.saveProfile({
+        name: document.getElementById('accName').value.trim(),
+        phone: document.getElementById('accPhone').value.trim(),
+        address: document.getElementById('accAddress').value.trim(),
+        pin: document.getElementById('accPin').value.trim()
+      });
+      const m = document.getElementById('accSavedMsg');
+      if (m) m.textContent = 'Profile saved for express checkout.';
+    });
+    box.querySelectorAll('[data-acc-add]').forEach((b) => b.addEventListener('click', () => addToCart(b.dataset.accAdd)));
+  }
+
+  function syncBag() {
+    const items = window.NofentraCart.get();
+    const count = items.reduce((s, i) => s + (i.qty || 1), 0);
+    const bagCount = document.getElementById('bagCount');
+    const mobBagLabel = document.getElementById('mobBagLabel');
+    if (bagCount) bagCount.textContent = String(count);
+    if (mobBagLabel) mobBagLabel.textContent = `Cart (${count})`;
+
+    const totals = window.NofentraCart.totals();
+    const pct = Math.min(100, Math.round((totals.subtotal / totals.threshold) * 100));
+    const fill = document.getElementById('shippingFill');
+    const msg = document.getElementById('shippingMsg');
+    if (fill) fill.style.width = `${pct}%`;
+    if (msg) {
+      if (totals.subtotal >= totals.threshold) {
+        msg.innerHTML = `<strong style="color:var(--primary);font-weight:700;">Unlocked!</strong> Free insured shipping on priced cutlery`;
+      } else if (totals.hasQuoteItems && !totals.hasPricedItems) {
+        msg.innerHTML = `Quote bag ready — submit for pricing &amp; shipping quote`;
+      } else {
+        msg.innerHTML = `Add <strong style="color:var(--primary);font-weight:700;">₹${(totals.freeRemaining || totals.threshold).toLocaleString('en-IN')}</strong> in priced items for free shipping`;
+      }
+    }
+
+    const bagItems = document.getElementById('bagItems');
+    if (bagItems) {
+      if (!items.length) {
+        bagItems.innerHTML = '<div style="padding:36px 14px;text-align:center;color:var(--text-muted);border:1px dashed var(--line);border-radius:14px;">Your bag is empty.</div>';
+      } else {
+        bagItems.innerHTML = items.map((item) => {
+          const unitPrice = window.NofentraFormat.isPriced(item.price)
+            ? formatPrice(item.price * (item.qty || 1))
+            : 'Price on request';
+          return `
+            <div class="bag-item">
+              <img src="${escHtml(item.image)}" alt="${escHtml(item.title)}" loading="lazy">
+              <div style="flex:1;min-width:0;">
+                <strong style="display:block;font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(item.title)}</strong>
+                <span style="font-size:11.5px;color:var(--text-muted);display:block;">${[item.variant, item.size, item.engraving ? `Engrave: "${item.engraving}"` : ''].filter(Boolean).map(escHtml).join(' • ')}</span>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:8px;">
+                  <div class="qty-pill">
+                    <button type="button" data-qty="${escHtml(item.key)}" data-d="-1">−</button>
+                    <span>${item.qty || 1}</span>
+                    <button type="button" data-qty="${escHtml(item.key)}" data-d="1">+</button>
+                  </div>
+                  <span style="font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap;">${escHtml(unitPrice)}</span>
+                  <button style="font-size:11.5px;font-weight:500;color:var(--text-muted);text-decoration:underline;" type="button" data-rm="${escHtml(item.key)}">Remove</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        bagItems.querySelectorAll('[data-qty]').forEach((b) => b.addEventListener('click', () => {
+          window.NofentraCart.updateQty(b.dataset.qty, Number(b.dataset.d));
+          syncBag();
+        }));
+        bagItems.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => {
+          window.NofentraCart.remove(b.dataset.rm);
+          syncBag();
+        }));
+      }
+    }
+
+    const qRow = document.getElementById('bagQuoteLine');
+    if (qRow) {
+      qRow.style.display = totals.hasQuoteItems ? 'flex' : 'none';
+      document.getElementById('bagQuoteCount').textContent = `${totals.quoteCount} item(s)`;
+    }
+    const subEl = document.getElementById('bagSubtotal');
+    if (subEl) subEl.textContent = totals.subtotal > 0 ? formatPrice(totals.subtotal) : (totals.hasQuoteItems ? 'Price on request' : '₹0');
+
+    const discRow = document.getElementById('discountRow');
+    if (discRow) {
+      discRow.style.display = totals.discount > 0 ? 'flex' : 'none';
+      document.getElementById('bagDiscount').textContent = `-${formatPrice(totals.discount)}`;
+    }
+    const shipEl = document.getElementById('bagShipCost');
+    if (shipEl) shipEl.textContent = totals.shipping === 0 ? 'Free / Quoted' : formatPrice(totals.shipping);
+
+    const totEl = document.getElementById('bagTotal');
+    if (totEl) totEl.textContent = totals.total > 0 ? formatPrice(totals.total) : (totals.hasQuoteItems ? 'Quote Request' : '₹0');
+
+    const badgeEvent = new CustomEvent('nofentra:cart-updated', { detail: { count, totals } });
+    window.dispatchEvent(badgeEvent);
+  }
+
+  function addToCart(id) {
+    const p = (window.PRODUCTS || []).find((x) => x.id === id);
+    if (!p) return;
+    window.NofentraCart.add({
+      product: p,
+      variant: p.variants?.[0]?.label || '',
+      size: p.sizes?.[0] || ''
+    });
+    syncBag();
+    openOverlay(document.getElementById('bagDrawer'));
+  }
+
+  function openQuickView(id) {
+    const p = (window.PRODUCTS || []).find((x) => x.id === id);
+    const qvContent = document.getElementById('qvContent');
+    if (!p || !qvContent) return;
+    const isPriced = window.NofentraFormat.isPriced(p.price);
+    qvContent.innerHTML = `
+      <div class="checkout-grid" style="margin-top:0;align-items:center;">
+        <div style="border-radius:16px;overflow:hidden;background:var(--surface);aspect-ratio:4/3;">
+          <img src="${escHtml(p.image)}" alt="${escHtml(p.title)}" style="width:100%;height:100%;object-fit:contain;padding:12px;">
+        </div>
+        <div>
+          <span class="eyebrow">${escHtml(p.subcategory || p.series)}</span>
+          <h3 style="font-family:var(--font);font-weight:700;letter-spacing:-0.02em;font-size:28px;color:var(--text);line-height:1.15;">${escHtml(p.title)}</h3>
+          <p style="font-size:19px;font-weight:700;color:var(--primary);margin:10px 0;">${escHtml(formatPrice(p.price))}</p>
+          <p style="font-size:14px;color:var(--text-body);margin-bottom:14px;">${escHtml(p.desc || '')}</p>
+          ${Array.isArray(p.sizes) && p.sizes.length ? `<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:16px;">Sizes: ${escHtml(p.sizes.join(', '))}</p>` : ''}
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-primary" type="button" id="qvAddBtn">${isPriced ? 'Add to Cart' : 'Add to Quote Bag'}</button>
+            <a class="btn-outline" href="product.html?id=${encodeURIComponent(p.id)}">Full Product Page →</a>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('qvAddBtn')?.addEventListener('click', () => {
+      closeOverlay(document.getElementById('quickViewModal'));
+      addToCart(p.id);
+    });
+    openOverlay(document.getElementById('quickViewModal'));
+  }
+
+  function openCheckout() {
+    const items = window.NofentraCart.get();
+    if (!items.length) return;
+    closeOverlay(document.getElementById('bagDrawer'));
+    const form = document.getElementById('checkoutForm');
+    const succ = document.getElementById('coSuccess');
+    if (form) form.hidden = false;
+    if (succ) succ.hidden = true;
+
+    const prof = window.NofentraAccount.getProfile();
+    if (prof.name && document.getElementById('coName')) document.getElementById('coName').value = prof.name;
+    if (prof.phone && document.getElementById('coPhone')) document.getElementById('coPhone').value = prof.phone;
+    if (prof.pin && document.getElementById('coPin')) document.getElementById('coPin').value = prof.pin;
+    if (prof.address && document.getElementById('coAddress')) document.getElementById('coAddress').value = prof.address;
+
+    const totals = window.NofentraCart.totals();
+    const listEl = document.getElementById('coSummaryList');
+    if (listEl) {
+      listEl.innerHTML = items.map((i) => `
+        <div style="display:flex;justify-content:space-between;gap:8px;">
+          <span>${escHtml(i.title)} × ${i.qty}</span>
+          <strong>${window.NofentraFormat.isPriced(i.price) ? escHtml(formatPrice(i.price * (i.qty || 1))) : 'Quote'}</strong>
+        </div>
+      `).join('');
+    }
+    const qNote = document.getElementById('coQuoteNotice');
+    if (qNote) qNote.style.display = totals.hasQuoteItems ? 'block' : 'none';
+    const dRow = document.getElementById('coDiscountRow');
+    if (dRow) {
+      dRow.style.display = totals.discount > 0 ? 'flex' : 'none';
+      document.getElementById('coDiscountFee').textContent = `-${formatPrice(totals.discount)}`;
+    }
+    document.getElementById('coShipFee').textContent = totals.shipping === 0 ? 'Free / Quoted' : formatPrice(totals.shipping);
+    document.getElementById('coTotal').textContent = totals.total > 0 ? formatPrice(totals.total) : 'Price on request';
+    openOverlay(document.getElementById('checkoutModal'));
+  }
+
+  return {
+    injectSharedChrome,
+    buildProductCard,
+    syncBag,
+    addToCart,
+    openQuickView,
+    openOverlay,
+    closeOverlay,
+    openCheckout,
+    escHtml
+  };
+})();

@@ -1,557 +1,169 @@
-(() => {
-  const PRODUCTS = window.PRODUCTS || [];
+(async () => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const formatInr = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
-  const cardThumb = (p) => (p && p.startsWith('assets/images/') && !p.includes('/cards/'))
-    ? `${p.replace('assets/images/', 'assets/images/cards/')}?v=22`
-    : p;
+  const { products, meta } = await window.NofentraCatalog.load();
+  window.NofentraUI.injectSharedChrome();
 
-  // Hero Desktop 2D Mouse Parallax (60fps transform-only, zero 3D blur) + Auto-clean Glint Mask
-  const heroTilt = document.getElementById('heroKnifeTilt');
-  const glintBeam = document.getElementById('heroGlintBeam');
-  glintBeam?.addEventListener('animationend', () => glintBeam.closest('.hero-glint-mask')?.remove(), { once: true });
+  const esc = window.NofentraUI.escHtml;
 
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
-  if (heroTilt && finePointer && !reducedMotion) {
-    let rafId = 0;
-    let tx = 0;
-    let ty = 0;
-    const applyTilt = () => {
-      rafId = 0;
-      heroTilt.style.transform = `translate3d(${(tx * 10).toFixed(1)}px, ${(ty * 6).toFixed(1)}px, 0) rotate(${(tx * 1.4).toFixed(2)}deg)`;
-    };
-    document.getElementById('hero')?.addEventListener('mousemove', (e) => {
-      const r = e.currentTarget.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      if (!rafId) rafId = requestAnimationFrame(applyTilt);
-    }, { passive: true });
-    document.getElementById('hero')?.addEventListener('mouseleave', () => {
-      tx = 0;
-      ty = 0;
-      if (!rafId) rafId = requestAnimationFrame(applyTilt);
-    }, { passive: true });
-  }
+  // 1. Full-Width Hero Slider with Right Angled Blue Panel
+  const slides = meta.heroSlides || [];
+  const track = document.getElementById('heroSlidesTrack');
+  const dotsWrap = document.getElementById('heroDots');
+  let activeSlide = 0;
+  let autoTimer = 0;
 
-  // Card Renderer (lightweight lazy thumbs + on-hover secondary image prefetch + zero star ratings)
-  function buildProductCard(p) {
-    const secondImg = (Array.isArray(p.gallery) && p.gallery[1]) ? p.gallery[1] : p.image;
-    const primarySrc = cardThumb(p.image);
-    const secondarySrc = cardThumb(secondImg);
-    const card = document.createElement('article');
-    card.className = 'product-card';
-    card.innerHTML = `
-      <div class="product-media ${p.studio ? 'is-studio' : ''}">
-        <span class="badge-blue">${p.badge}</span>
-        <button class="qv-trigger" type="button" data-qv="${p.id}">Quick View</button>
-        <a href="product.html?id=${encodeURIComponent(p.id)}" aria-label="View ${p.shortTitle || p.title}">
-          <img class="img-primary" src="${primarySrc}" alt="${p.shortTitle || p.title}" loading="lazy" decoding="async">
-          ${secondImg !== p.image ? `<img class="img-secondary" data-hover-src="${secondarySrc}" alt="${p.shortTitle || p.title} alternate view" decoding="async">` : ''}
-        </a>
-      </div>
-      <div class="product-body">
-        <span class="product-series">${p.series}</span>
-        <h3 class="product-title"><a href="product.html?id=${encodeURIComponent(p.id)}">${p.shortTitle || p.title}</a></h3>
-        <p class="product-spec">${p.bladeLength || p.spec}</p>
-        <div class="product-foot">
-          <span class="product-price">${formatInr(p.price)}</span>
-          <button class="atc-pill" type="button" data-add="${p.id}">Add to Cart</button>
+  if (track && slides.length) {
+    track.innerHTML = slides.map((s, idx) => `
+      <article class="hero-slide ${idx === 0 ? 'is-active' : ''}" aria-hidden="${idx !== 0}">
+        <div class="hero-slide-media">
+          <img src="${esc(s.image)}" alt="${esc(s.headline)}" ${idx > 0 ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
         </div>
-      </div>
-    `;
-    const secEl = card.querySelector('.img-secondary');
-    if (secEl) {
-      const loadHover = () => {
-        if (!secEl.getAttribute('src') && secEl.dataset.hoverSrc) {
-          secEl.setAttribute('src', secEl.dataset.hoverSrc);
-        }
-      };
-      card.addEventListener('pointerenter', loadHover, { once: true });
-      card.addEventListener('focusin', loadHover, { once: true });
-    }
-    card.querySelector('[data-add]').addEventListener('click', () => addToCart(p.id));
-    card.querySelector('[data-qv]').addEventListener('click', () => openQuickView(p.id));
-    return card;
-  }
-
-  // 4. Customer Favorites Carousel
-  const favTrack = document.getElementById('favTrack');
-  if (favTrack) {
-    PRODUCTS.filter((p) => p.bestSeller).forEach((p) => favTrack.appendChild(buildProductCard(p)));
-  }
-  document.getElementById('favPrev')?.addEventListener('click', () => favTrack?.scrollBy({ left: -320, behavior: 'smooth' }));
-  document.getElementById('favNext')?.addEventListener('click', () => favTrack?.scrollBy({ left: 320, behavior: 'smooth' }));
-
-  // Collection Catalog Filter + Sort + Search
-  const catalogGrid = document.getElementById('catalogGrid');
-  const catalogCount = document.getElementById('catalogCount');
-  const catalogSearch = document.getElementById('catalogSearch');
-  const materialFilter = document.getElementById('materialFilter');
-  const priceFilter = document.getElementById('priceFilter');
-  const catalogSort = document.getElementById('catalogSort');
-  const catBtns = [...document.querySelectorAll('#categoryFilterBar button')];
-  let activeCat = 'all';
-
-  // Read optional ?q= SearchAction parameter on initial load
-  const initialQ = new URLSearchParams(window.location.search).get('q');
-  if (initialQ && catalogSearch) catalogSearch.value = initialQ;
-
-  function renderCatalog() {
-    if (!catalogGrid) return;
-    const q = (catalogSearch?.value || '').trim().toLowerCase();
-    const mat = materialFilter?.value || 'all';
-    const maxP = priceFilter?.value === 'all' ? Infinity : Number(priceFilter?.value || Infinity);
-    const sort = catalogSort?.value || 'featured';
-
-    let list = PRODUCTS.filter((p) => {
-      if (activeCat !== 'all' && p.category !== activeCat) return false;
-      if (p.price > maxP) return false;
-      if (mat === 'wood') {
-        const hm = (p.handleMaterial || '').toLowerCase();
-        if (!hm.includes('wood') && !hm.includes('walnut') && !hm.includes('beech') && !hm.includes('ash') && !hm.includes('teak') && !hm.includes('timber')) return false;
-      } else if (mat === 'poly') {
-        const hm = (p.handleMaterial || '').toLowerCase();
-        if (!hm.includes('polycarbonate') && !hm.includes('polymer')) return false;
-      }
-      if (q) {
-        const txt = `${p.title} ${p.shortTitle} ${p.series} ${p.steelType} ${p.handleMaterial} ${p.bestUse}`.toLowerCase();
-        if (!txt.includes(q)) return false;
-      }
-      return true;
-    });
-
-    if (sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
-    else if (sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
-
-    if (catalogCount) catalogCount.textContent = `(${list.length})`;
-    catalogGrid.innerHTML = '';
-    if (!list.length) {
-      catalogGrid.innerHTML = '<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--text-muted);border:1px solid var(--line);border-radius:16px;">No knives match those filters.</div>';
-      return;
-    }
-    list.forEach((p) => catalogGrid.appendChild(buildProductCard(p)));
-  }
-
-  function setCat(cat) {
-    activeCat = cat;
-    catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
-    renderCatalog();
-  }
-  catBtns.forEach((b) => b.addEventListener('click', () => setCat(b.dataset.filter)));
-  document.querySelectorAll('[data-cat-jump]').forEach((a) => a.addEventListener('click', () => {
-    setCat(a.dataset.catJump);
-    closeOverlay(mobileNavDrawer);
-    closeOverlay(craftVideoModal);
-  }));
-  [catalogSearch, materialFilter, priceFilter, catalogSort].forEach((el) => el?.addEventListener('input', renderCatalog));
-  catalogSort?.addEventListener('change', renderCatalog);
-
-  const focusSearch = () => {
-    document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => catalogSearch?.focus(), 350);
-  };
-  document.getElementById('searchJumpBtn')?.addEventListener('click', focusSearch);
-  document.getElementById('mobSearchBtn')?.addEventListener('click', focusSearch);
-
-  // Slide-in Mini Cart + Free Shipping + Upsell + Coupons
-  const bagDrawer = document.getElementById('bagDrawer');
-  const bagItems = document.getElementById('bagItems');
-  const bagUpsells = document.getElementById('bagUpsells');
-  const bagCount = document.getElementById('bagCount');
-  const mobBagLabel = document.getElementById('mobBagLabel');
-  const shippingMsg = document.getElementById('shippingMsg');
-  const shippingFill = document.getElementById('shippingFill');
-  const couponInput = document.getElementById('couponInput');
-  const couponFeedback = document.getElementById('couponFeedback');
-
-  function syncBag() {
-    const items = window.NofentraCart.get();
-    const count = items.reduce((s, i) => s + (i.qty || 1), 0);
-    if (bagCount) bagCount.textContent = String(count);
-    if (mobBagLabel) mobBagLabel.textContent = `Cart (${count})`;
-
-    const totals = window.NofentraCart.totals();
-    const pct = Math.min(100, Math.round((totals.subtotal / totals.threshold) * 100));
-    if (shippingFill) shippingFill.style.width = `${pct}%`;
-    if (shippingMsg) {
-      shippingMsg.innerHTML = totals.freeRemaining === 0 && totals.subtotal > 0
-        ? `<strong style="color:var(--primary);font-weight:700;">Unlocked!</strong> Free insured express shipping`
-        : `Add <strong style="color:var(--primary);font-weight:700;">${formatInr(totals.freeRemaining || totals.threshold)}</strong> for free insured shipping`;
-    }
-
-    if (!items.length) {
-      bagItems.innerHTML = '<div style="padding:36px 14px;text-align:center;color:var(--text-muted);border:1px dashed var(--line);border-radius:14px;">Your cart is empty.</div>';
-    } else {
-      bagItems.innerHTML = items.map((item) => `
-        <div class="bag-item">
-          <img src="${cardThumb(item.image)}" alt="${item.title}" loading="lazy" decoding="async">
-          <div style="flex:1;min-width:0;">
-            <strong style="display:block;font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</strong>
-            <span style="font-size:11.5px;color:var(--text-muted);display:block;">${[item.variant, item.size, item.engraving ? `Engrave: "${item.engraving}"` : ''].filter(Boolean).join(' • ')}</span>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
-              <div class="qty-pill">
-                <button type="button" data-qty="${item.key}" data-d="-1">−</button>
-                <span>${item.qty || 1}</span>
-                <button type="button" data-qty="${item.key}" data-d="1">+</button>
-              </div>
-              <span style="font-size:13px;font-weight:700;color:var(--text);">${formatInr((item.price || 0) * (item.qty || 1))}</span>
-              <button style="font-size:11.5px;font-weight:500;color:var(--text-muted);text-decoration:underline;" type="button" data-rm="${item.key}">Remove</button>
-            </div>
+        <div class="hero-slide-panel">
+          <div class="hero-panel-inner">
+            <span class="hero-panel-tag">${esc(s.badge)}</span>
+            <p class="hero-panel-eyebrow">${esc(s.eyebrow)}</p>
+            <h2 class="hero-panel-title">${esc(s.headline)}</h2>
+            <p class="hero-panel-desc">${esc(s.subtext)}</p>
+            <a class="hero-panel-cta" href="${esc(s.ctaHref)}">${esc(s.ctaText)} →</a>
           </div>
         </div>
-      `).join('');
+      </article>
+    `).join('');
 
-      bagItems.querySelectorAll('[data-qty]').forEach((b) => b.addEventListener('click', () => {
-        window.NofentraCart.updateQty(b.dataset.qty, Number(b.dataset.d));
-        syncBag();
-      }));
-      bagItems.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => {
-        window.NofentraCart.remove(b.dataset.rm);
-        syncBag();
-      }));
-    }
+    dotsWrap.innerHTML = slides.map((_, idx) =>
+      `<button class="hero-dot" type="button" role="tab" aria-label="Slide ${idx + 1}" aria-selected="${idx === 0}" data-slide="${idx}"></button>`
+    ).join('');
 
-    const inIds = new Set(items.map((i) => i.id));
-    const upsells = PRODUCTS.filter((p) => !inIds.has(p.id) && p.price <= 2500).slice(0, 2);
-    bagUpsells.innerHTML = upsells.length
-      ? `<span style="font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text);">Complete Your Set</span>` +
-        upsells.map((u) => `
-          <div class="upsell-row">
-            <span>${u.shortTitle} • <strong>${formatInr(u.price)}</strong></span>
-            <button class="atc-pill" style="height:28px;padding:0 12px;font-size:11px;" type="button" data-up="${u.id}">+ Add</button>
-          </div>`).join('')
-      : '';
-    bagUpsells.querySelectorAll('[data-up]').forEach((b) => b.addEventListener('click', () => addToCart(b.dataset.up)));
+    const slideEls = [...track.querySelectorAll('.hero-slide')];
+    const dotEls = [...dotsWrap.querySelectorAll('.hero-dot')];
 
-    document.getElementById('bagSubtotal').textContent = formatInr(totals.subtotal);
-    const discRow = document.getElementById('discountRow');
-    if (totals.discount > 0 && discRow) {
-      discRow.style.display = 'flex';
-      document.getElementById('bagDiscount').textContent = `-${formatInr(totals.discount)}`;
-    } else if (discRow) discRow.style.display = 'none';
-    document.getElementById('bagTotal').textContent = formatInr(totals.total);
-  }
-
-  document.getElementById('applyCouponBtn')?.addEventListener('click', () => {
-    const res = window.NofentraCart.applyCoupon(couponInput?.value);
-    if (couponFeedback) couponFeedback.textContent = res.message;
-    syncBag();
-  });
-
-  document.querySelectorAll('[data-promo-chip]').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const code = chip.dataset.promoChip;
-      if (couponInput) couponInput.value = code;
-      const res = window.NofentraCart.applyCoupon(code);
-      if (couponFeedback) couponFeedback.textContent = res.message;
-      document.querySelectorAll('[data-promo-chip]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip && res.ok)));
-      syncBag();
-    });
-  });
-
-  function addToCart(id) {
-    const p = PRODUCTS.find((x) => x.id === id);
-    if (!p) return;
-    window.NofentraCart.add({ product: p, variant: p.variants?.[0]?.label || '', size: p.sizes?.[0] || '' });
-    syncBag();
-    openOverlay(bagDrawer);
-  }
-
-  // Personalization Modal
-  const personalizeModal = document.getElementById('personalizeModal');
-  const engravingInput = document.getElementById('engravingInput');
-  const engravingPreview = document.getElementById('engravingPreview');
-  if (engravingInput) {
-    engravingInput.value = window.NofentraCart.getSavedEngraving();
-    engravingPreview.textContent = engravingInput.value || 'Your Name';
-    engravingInput.addEventListener('input', () => {
-      engravingPreview.textContent = engravingInput.value.trim() || 'Your Name';
-    });
-  }
-  document.getElementById('personalizeForm')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const saved = window.NofentraCart.setSavedEngraving(engravingInput.value);
-    const btn = document.getElementById('openPersonalizeBtn');
-    if (btn) btn.textContent = saved ? `✦ Engraved: ${saved}` : '✦ Free Personalization';
-    closeOverlay(personalizeModal);
-  });
-
-  // Quick View Modal
-  const quickViewModal = document.getElementById('quickViewModal');
-  const qvContent = document.getElementById('qvContent');
-  function openQuickView(id) {
-    const p = PRODUCTS.find((x) => x.id === id);
-    if (!p || !qvContent) return;
-    qvContent.innerHTML = `
-      <div class="checkout-grid" style="margin-top:0;align-items:center;">
-        <div style="border-radius:16px;overflow:hidden;background:var(--surface);aspect-ratio:4/3;">
-          <img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:${p.studio ? 'contain' : 'cover'};padding:${p.studio ? '16px' : '0'};background:${p.studio ? 'var(--background)' : 'transparent'};">
-        </div>
-        <div>
-          <span class="eyebrow">${p.series}</span>
-          <h3 id="qvTitle" style="font-family:var(--font);font-weight:700;letter-spacing:-0.02em;font-weight:700;letter-spacing:-0.02em;font-size:30px;color:var(--text);line-height:1.1;">${p.title}</h3>
-          <p style="font-size:20px;font-weight:700;color:var(--primary);margin:10px 0;">${formatInr(p.price)}</p>
-          <p style="font-size:14px;margin-bottom:14px;">${p.desc}</p>
-          <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:18px;">Steel: ${p.steelType} • Weight: ${p.weight}</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn-primary" type="button" id="qvAddBtn">Add to Cart</button>
-            <a class="btn-outline" href="product.html?id=${encodeURIComponent(p.id)}">Product Page →</a>
-          </div>
-        </div>
-      </div>`;
-    document.getElementById('qvAddBtn').addEventListener('click', () => { closeOverlay(quickViewModal); addToCart(p.id); });
-    openOverlay(quickViewModal);
-  }
-
-  // Checkout Modal
-  const checkoutModal = document.getElementById('checkoutModal');
-  const checkoutForm = document.getElementById('checkoutForm');
-  const coSuccess = document.getElementById('coSuccess');
-  let selectedPay = 'UPI';
-
-  document.querySelectorAll('.pay-tab').forEach((b) => b.addEventListener('click', () => {
-    selectedPay = b.dataset.pay;
-    document.querySelectorAll('.pay-tab').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    const upiInp = document.getElementById('coUpiId');
-    if (upiInp) upiInp.hidden = selectedPay !== 'UPI';
-  }));
-
-  function openCheckout() {
-    const items = window.NofentraCart.get();
-    if (!items.length) return;
-    closeOverlay(bagDrawer);
-    checkoutForm.hidden = false;
-    coSuccess.hidden = true;
-    document.getElementById('coStep3')?.classList.remove('is-active');
-    const totals = window.NofentraCart.totals();
-    document.getElementById('coSummaryList').innerHTML = items.map((i) => `
-      <div style="display:flex;justify-content:space-between;gap:8px;">
-        <span>${i.title} × ${i.qty}${i.engraving ? ` <em style="color:var(--primary);font-style:normal;">("${i.engraving}")</em>` : ''}</span>
-        <strong>${formatInr((i.price || 0) * (i.qty || 1))}</strong>
-      </div>`).join('');
-    const coDiscRow = document.getElementById('coDiscountRow');
-    if (coDiscRow) {
-      coDiscRow.style.display = totals.discount > 0 ? 'flex' : 'none';
-      document.getElementById('coDiscountFee').textContent = `-${formatInr(totals.discount)}`;
-    }
-    document.getElementById('coShipFee').textContent = totals.shipping === 0 ? 'Free' : formatInr(totals.shipping);
-    document.getElementById('coTotal').textContent = formatInr(totals.total);
-    document.getElementById('deliveryEst').textContent = new Date(Date.now() + 4 * 86400000).toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' });
-    openOverlay(checkoutModal);
-  }
-
-  document.getElementById('openCheckoutBtn')?.addEventListener('click', openCheckout);
-
-  checkoutForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const items = window.NofentraCart.get();
-    const totals = window.NofentraCart.totals();
-    const name = document.getElementById('coName').value.trim();
-    const phone = document.getElementById('coPhone').value.trim();
-    const address = `${document.getElementById('coAddress').value.trim()} (${document.getElementById('coPin').value.trim()})`;
-    const ref = `NOF-${Math.floor(100000 + Math.random() * 900000)}`;
-    const lines = items.map((i, idx) => `${idx + 1}. ${i.title} (${[i.variant, i.size, i.engraving].filter(Boolean).join(', ')}) x${i.qty}`).join('\n');
-    document.getElementById('coReceiptText').textContent = `Order ${ref} for ${name} via ${selectedPay} (${formatInr(totals.total)}). Your Brazilian blades dispatch within 48 hours in insured archival packaging.`;
-    document.getElementById('coWaReceipt').href = `https://wa.me/910000000000?text=${encodeURIComponent(`New Nofentra Order (${ref})\nCustomer: ${name} (${phone})\nShip to: ${address}\nPayment: ${selectedPay}\nTotal: ${formatInr(totals.total)}\n\n${lines}`)}`;
-    window.NofentraOrders?.record({ ref, name, phone, address, payment: selectedPay, items, totals });
-    window.NofentraCart.clear();
-    syncBag();
-    document.getElementById('coStep3')?.classList.add('is-active');
-    checkoutForm.hidden = true;
-    coSuccess.hidden = false;
-  });
-
-  document.getElementById('coDoneBtn')?.addEventListener('click', () => closeOverlay(checkoutModal));
-
-  document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    window.NofentraCart.applyCoupon('BRAZIL10');
-    if (couponInput) couponInput.value = 'BRAZIL10';
-    const inp = document.getElementById('newsletterEmail');
-    inp.value = '';
-    inp.placeholder = 'BRAZIL10 unlocked!';
-    syncBag();
-  });
-
-  // Overlays
-  const mobileNavDrawer = document.getElementById('mobileNavDrawer');
-  const craftVideoModal = document.getElementById('craftVideoModal');
-  function openOverlay(el) { if (el) { el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); } }
-  function closeOverlay(el) { if (el) { el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); } }
-
-  document.getElementById('mobileMenuBtn')?.addEventListener('click', () => openOverlay(mobileNavDrawer));
-  document.getElementById('closeMobileNavBtn')?.addEventListener('click', () => closeOverlay(mobileNavDrawer));
-  document.getElementById('openBagBtn')?.addEventListener('click', () => openOverlay(bagDrawer));
-  document.getElementById('mobBagBtn')?.addEventListener('click', () => openOverlay(bagDrawer));
-  document.getElementById('closeBagBtn')?.addEventListener('click', () => closeOverlay(bagDrawer));
-  document.getElementById('openPersonalizeBtn')?.addEventListener('click', () => openOverlay(personalizeModal));
-  document.getElementById('mobPersonalizeBtn')?.addEventListener('click', () => openOverlay(personalizeModal));
-  document.getElementById('closePersonalizeBtn')?.addEventListener('click', () => closeOverlay(personalizeModal));
-  document.getElementById('openCraftVideoBtn')?.addEventListener('click', () => openOverlay(craftVideoModal));
-  document.getElementById('closeCraftVideoBtn')?.addEventListener('click', () => closeOverlay(craftVideoModal));
-  document.getElementById('closeQvBtn')?.addEventListener('click', () => closeOverlay(quickViewModal));
-  document.getElementById('closeCheckoutBtn')?.addEventListener('click', () => closeOverlay(checkoutModal));
-
-  [mobileNavDrawer, bagDrawer, personalizeModal, quickViewModal, craftVideoModal, checkoutModal].forEach((ov) => {
-    ov?.addEventListener('click', (e) => { if (e.target === ov) closeOverlay(ov); });
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') [mobileNavDrawer, bagDrawer, personalizeModal, quickViewModal, craftVideoModal, checkoutModal].forEach(closeOverlay);
-  });
-
-  // Cached-Geometry 60fps Signature Anatomy Showcase (zero scroll layout thrash, zero wheel hijack)
-  function initSignatureExperience() {
-    const anatomySec = document.getElementById('anatomy');
-    const camera = document.getElementById('anatomyCamera');
-    const progressFill = document.getElementById('anatomyProgressFill');
-    const buyCard = document.getElementById('anatomyBuyCard');
-    const callouts = [...document.querySelectorAll('.anat-callout')];
-    const stepTabs = [...document.querySelectorAll('.anat-tab')];
-    const flagship = PRODUCTS.find((p) => p.id === 'knife-century-block') || PRODUCTS[0];
-
-    let selectedAnatSize = '8" Chef';
-    const sizeBtns = [...document.querySelectorAll('.anat-size-pill')];
-    const addBtn = document.getElementById('anatAddToCartBtn');
-    const buyNowBtn = document.getElementById('anatBuyNowBtn');
-    const engInput = document.getElementById('anatEngravingInput');
-    if (engInput && window.NofentraCart?.getSavedEngraving) {
-      engInput.value = window.NofentraCart.getSavedEngraving();
-    }
-    sizeBtns.forEach((btn) => btn.addEventListener('click', () => {
-      selectedAnatSize = btn.dataset.anatSize || '8" Chef';
-      sizeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    }));
-
-    const addAnatomyItem = () => {
-      if (!flagship) return false;
-      const eng = engInput ? window.NofentraCart.setSavedEngraving(engInput.value) : '';
-      window.NofentraCart.add({
-        product: flagship,
-        variant: flagship.variants?.[0]?.label || '',
-        size: selectedAnatSize,
-        engraving: eng
+    function goSlide(idx) {
+      activeSlide = ((idx % slides.length) + slides.length) % slides.length;
+      slideEls.forEach((el, i) => {
+        const on = i === activeSlide;
+        el.classList.toggle('is-active', on);
+        el.setAttribute('aria-hidden', String(!on));
       });
-      syncBag();
-      return true;
-    };
+      dotEls.forEach((d, i) => d.setAttribute('aria-selected', String(i === activeSlide)));
+    }
 
-    addBtn?.addEventListener('click', () => {
-      if (addAnatomyItem()) openOverlay(bagDrawer);
+    dotEls.forEach((d) => d.addEventListener('click', () => { goSlide(Number(d.dataset.slide)); resetAuto(); }));
+    document.getElementById('heroPrevBtn')?.addEventListener('click', () => { goSlide(activeSlide - 1); resetAuto(); });
+    document.getElementById('heroNextBtn')?.addEventListener('click', () => { goSlide(activeSlide + 1); resetAuto(); });
+
+    // Mobile swipe gesture on slider
+    let sx = 0;
+    track.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 42) { goSlide(dx < 0 ? activeSlide + 1 : activeSlide - 1); resetAuto(); }
     });
-    buyNowBtn?.addEventListener('click', () => {
-      if (addAnatomyItem()) openCheckout();
-    });
 
-    // Subtle Scroll Reveal for Below-the-Fold Sections
-    const reveals = [...document.querySelectorAll('.reveal')];
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      reveals.forEach((el) => el.classList.add('is-revealed'));
-    } else {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.06 });
-      reveals.forEach((el) => io.observe(el));
+    function startAuto() {
+      if (reducedMotion || slides.length < 2) return;
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => goSlide(activeSlide + 1), 5800);
     }
-
-    let lastStep = -1;
-    const setAnatomyUI = (progress) => {
-      const p = Math.max(0, Math.min(1, progress));
-      if (progressFill) progressFill.style.transform = `scaleX(${p.toFixed(4)})`;
-
-      let step = 0;
-      if (p >= 0.88) step = 4;
-      else if (p >= 0.72) step = 3;
-      else if (p >= 0.52) step = 2;
-      else if (p >= 0.30) step = 1;
-
-      if (step !== lastStep) {
-        lastStep = step;
-        callouts.forEach((el, idx) => el.classList.toggle('is-active', step < 4 && idx === step));
-        stepTabs.forEach((tab, idx) => tab.setAttribute('aria-selected', String(idx === step)));
-        buyCard?.classList.toggle('is-visible', step === 4);
-      }
-    };
-
-    if (reducedMotion || !anatomySec || !camera) {
-      setAnatomyUI(1);
-      return;
-    }
-
-    // Cache section bounds cleanly so scroll handler never triggers layout recalculation
-    let secTop = 0;
-    let maxDist = 1;
-    let isMobView = false;
-    const measureBounds = () => {
-      secTop = anatomySec.getBoundingClientRect().top + window.scrollY;
-      maxDist = Math.max(1, anatomySec.offsetHeight - window.innerHeight);
-      isMobView = window.innerWidth <= 640;
-    };
-    measureBounds();
-    window.addEventListener('resize', () => { measureBounds(); scheduleUpdate(); }, { passive: true });
-    if ('ResizeObserver' in window) {
-      new ResizeObserver(measureBounds).observe(anatomySec);
-    }
-
-    const deskFrames = [
-      [0.00, 0, 0, 0.9, 0],
-      [0.22, -16, 4, 1.5, 22],
-      [0.44, -26, -12, 1.85, 22],
-      [0.64, 22, -2, 2.0, 22],
-      [0.82, 40, -8, 1.9, 22],
-      [1.00, -14, 0, 0.84, 8]
-    ];
-    const mobFrames = [
-      [0.00, 0, -16, 0.9, 0],
-      [0.22, -12, -14, 1.25, 22],
-      [0.44, -18, -22, 1.38, 22],
-      [0.64, 15, -18, 1.42, 22],
-      [0.82, 24, -16, 1.35, 22],
-      [1.00, 0, -35, 0.72, 10]
-    ];
-    const lerp = (a, b, t) => a + (b - a) * t;
-
-    const renderFrame = () => {
-      rafPending = false;
-      const p = Math.max(0, Math.min(1, (window.scrollY - secTop) / maxDist));
-      const frames = isMobView ? mobFrames : deskFrames;
-      let i = 0;
-      while (i < frames.length - 2 && p > frames[i + 1][0]) i++;
-      const f0 = frames[i];
-      const f1 = frames[i + 1];
-      const lt = Math.max(0, Math.min(1, (p - f0[0]) / Math.max(0.0001, f1[0] - f0[0])));
-      const xp = lerp(f0[1], f1[1], lt);
-      const yp = lerp(f0[2], f1[2], lt);
-      const sc = lerp(f0[3], f1[3], lt);
-      const rot = lerp(f0[4], f1[4], lt);
-      camera.style.transform = `translate3d(${xp.toFixed(2)}%, ${yp.toFixed(2)}%, 0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
-      setAnatomyUI(p);
-    };
-
-    let rafPending = false;
-    const scheduleUpdate = () => {
-      if (!rafPending) {
-        rafPending = true;
-        requestAnimationFrame(renderFrame);
-      }
-    };
-
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    renderFrame();
-
-    const stopTargets = [0.20, 0.42, 0.62, 0.80, 0.97];
-    stepTabs.forEach((tab) => tab.addEventListener('click', () => {
-      measureBounds();
-      const idx = Number(tab.dataset.anatStep || 0);
-      window.scrollTo({ top: secTop + maxDist * (stopTargets[idx] ?? 0), behavior: 'smooth' });
-    }));
+    function resetAuto() { startAuto(); }
+    const sliderBox = document.getElementById('heroSlider');
+    sliderBox?.addEventListener('mouseenter', () => clearInterval(autoTimer));
+    sliderBox?.addEventListener('mouseleave', startAuto);
+    startAuto();
   }
 
-  initSignatureExperience();
-  renderCatalog();
-  syncBag();
+  // 2. Shop by Category Grid
+  const catGrid = document.getElementById('categoryCardsGrid');
+  if (catGrid) {
+    catGrid.innerHTML = (meta.categories || []).map((c) => {
+      const cnt = products.filter((p) => p.category === c.id).length;
+      return `
+        <a class="cat-card" href="category.html?cat=${encodeURIComponent(c.id)}">
+          <div class="cat-card-media">
+            <img src="${esc(c.heroImage)}" alt="${esc(c.name)}" loading="lazy" decoding="async">
+            <span class="cat-count-badge">${cnt} Products</span>
+          </div>
+          <div class="cat-card-body">
+            <h3>${esc(c.name)}</h3>
+            <p>${esc(c.tagline)}</p>
+            <span class="cat-explore-link">Shop Category →</span>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
+  // Series Quick Pills Strip
+  const seriesWrap = document.getElementById('seriesQuickLinks');
+  if (seriesWrap) {
+    const featuredSeries = [
+      { label: 'Bestow Cast Iron', href: 'category.html?cat=cookware&sub=Bestow' },
+      { label: 'Heritage Iron Alloy', href: 'category.html?cat=cookware&sub=Heritage%20Iron%20Alloy' },
+      { label: 'Aeion Tri-Ply', href: 'category.html?cat=cookware&sub=Aeion' },
+      { label: 'Fusao Ceramic', href: 'category.html?cat=cookware&sub=Fusao' },
+      { label: 'Velo Cold-Forged', href: 'category.html?cat=cookware&sub=Velo' },
+      { label: 'Titanex Cast Iron', href: 'category.html?cat=cookware&sub=Titanex' },
+      { label: 'Spectra & Stella', href: 'category.html?cat=cookware&sub=Spectra' },
+      { label: 'Aero Pressure Cookers', href: 'category.html?cat=pressure-cookers' },
+      { label: 'Century Chef Knives', href: 'category.html?cat=knives-tools&sub=Chef%20%26%20Forged' },
+      { label: 'Profissional Master', href: 'category.html?cat=knives-tools&sub=Profissional%20Master' },
+      { label: 'Softta Utensils', href: 'category.html?cat=knives-tools&sub=Softta%20Utensils' },
+      { label: 'Stainless Step Bins', href: 'category.html?cat=home-organisation' },
+      { label: 'HORECA Commercial', href: 'category.html?cat=hospitality-horeca' }
+    ];
+    seriesWrap.innerHTML = featuredSeries.map((s) => `<a class="series-pill" href="${esc(s.href)}">${esc(s.label)}</a>`).join('');
+  }
+
+  // 3. Featured Products Grid with Live Category Tabs
+  const featuredGrid = document.getElementById('featuredGrid');
+  const featuredViewAll = document.getElementById('featuredViewAllLink');
+  const fTabs = [...document.querySelectorAll('[data-ftab]')];
+  let activeFTab = 'all';
+
+  function renderFeatured() {
+    if (!featuredGrid) return;
+    let list;
+    if (activeFTab === 'all') {
+      const flagged = products.filter((p) => p.featured);
+      // Ensure broad representation across cookware, knives, pressure cookers, step bins, and HORECA
+      const seenCat = new Set();
+      const topPick = [];
+      flagged.forEach((p) => {
+        if (!seenCat.has(p.category) || topPick.length < 12) {
+          seenCat.add(p.category);
+          topPick.push(p);
+        }
+      });
+      list = topPick.slice(0, 12);
+    } else {
+      const sub = products.filter((p) => p.category === activeFTab);
+      const flagged = sub.filter((p) => p.featured);
+      list = (flagged.length >= 8 ? flagged : [...flagged, ...sub.filter((p) => !p.featured)]).slice(0, 8);
+    }
+
+    featuredGrid.innerHTML = '';
+    list.forEach((p) => featuredGrid.appendChild(window.NofentraUI.buildProductCard(p)));
+    if (featuredViewAll) {
+      featuredViewAll.href = activeFTab === 'all' ? 'category.html' : `category.html?cat=${encodeURIComponent(activeFTab)}`;
+    }
+  }
+
+  fTabs.forEach((b) => b.addEventListener('click', () => {
+    activeFTab = b.dataset.ftab;
+    fTabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderFeatured();
+  }));
+  renderFeatured();
+
+  // Subtle Intersection Observer reveal
+  const revEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reducedMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    revEls.forEach((el) => io.observe(el));
+  } else {
+    revEls.forEach((el) => el.classList.add('is-visible'));
+  }
 })();
