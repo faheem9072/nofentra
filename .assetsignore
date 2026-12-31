@@ -1,0 +1,16 @@
+.git/
+.vscode/
+.wrangler/
+.dev.vars
+.env
+.env.*
+node_modules/
+functions/
+worker.js
+wrangler.jsonc
+package.json
+SETUP.md
+firebase.json
+firestore.rules
+firestore.indexes.json
+_routes.json

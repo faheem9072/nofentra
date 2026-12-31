@@ -1,0 +1,15 @@
+{
+  "name": "nofentra",
+  "compatibility_date": "2026-12-31",
+  "main": "./worker.js",
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.05 }
+  },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}
