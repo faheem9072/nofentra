@@ -319,7 +319,6 @@ window.NofentraUI = (() => {
                 </nav>
               </div>
               <div class="pay-badges">
-                <span class="pay-badge">UPI QR</span>
                 <span class="pay-badge">RAZORPAY</span>
                 <span class="pay-badge">UPI</span>
                 <span class="pay-badge">VISA</span>
@@ -455,27 +454,9 @@ window.NofentraUI = (() => {
               <input class="field-input" id="coAddress" type="text" placeholder="Street Address, City &amp; State" autocomplete="street-address" required>
 
               <div class="pay-tabs" role="group" aria-label="Payment or inquiry method">
-                <button class="pay-tab" id="coOnlinePayTab" type="button" aria-pressed="true" data-pay="UPIQR"><span id="coOnlineTabTitle">Scan &amp; Pay (UPI QR)</span><small id="coOnlineTabSub">AL MAEDHA ENTERPRISES</small></button>
-                <button class="pay-tab" type="button" aria-pressed="false" data-pay="COD"><span>Cash on Delivery</span><small>Pay on Delivery</small></button>
-                <button class="pay-tab" type="button" aria-pressed="false" data-pay="Quote"><span>Request Quote</span><small>Custom / B2B Inquiry</small></button>
-              </div>
-              <div class="co-upi-box" id="coUpiQrBox" hidden>
-                <div class="co-upi-head">
-                  <div>
-                    <span class="co-upi-badge">Temporary UPI QR • Scan &amp; Pay</span>
-                    <strong class="co-upi-merchant">AL MAEDHA ENTERPRISES</strong>
-                  </div>
-                  <strong class="co-upi-amount" id="coUpiAmount">₹0</strong>
-                </div>
-                <div class="co-upi-body">
-                  <div class="co-upi-qr-wrap">
-                    <img src="assets/images/upi-al-maedha-qr.jpg?v=38" alt="UPI QR Scanner for AL MAEDHA ENTERPRISES" width="180" height="180" loading="lazy" decoding="async">
-                  </div>
-                  <div class="co-upi-steps">
-                    <p>Scan with Google Pay, PhonePe, Paytm, or any UPI app to pay <strong>AL MAEDHA ENTERPRISES</strong>.</p>
-                    <input class="field-input" id="coUpiRef" type="text" maxlength="40" placeholder="Optional: Enter UPI UTR / Ref ID after payment">
-                  </div>
-                </div>
+                <button class="pay-tab" id="coOnlinePayTab" type="button" aria-pressed="true" data-pay="Razorpay"><span id="coOnlineTabTitle">Pay Online (Razorpay)</span><small id="coOnlineTabSub">UPI / Card / NetBanking</small></button>
+                <button class="pay-tab" id="coCodPayTab" type="button" aria-pressed="false" data-pay="COD"><span>Cash on Delivery</span><small>Pay on Delivery</small></button>
+                <button class="pay-tab" id="coQuotePayTab" type="button" aria-pressed="false" data-pay="Quote" hidden><span>Request Quote</span><small>Custom / B2B Inquiry</small></button>
               </div>
               <p id="coQuoteNotice" style="display:none;font-size:12.5px;color:var(--primary);background:var(--primary-soft);padding:10px 12px;border-radius:10px;">Your cart contains <strong>Price on request</strong> items. Our specialist will confirm exact pricing and availability right after submission.</p>
               <div id="coErrorMsg" hidden role="alert" style="font-size:12.5px;color:#b42318;background:#fef3f2;border:1px solid #fecdca;padding:10px 12px;border-radius:10px;"></div>
@@ -487,8 +468,8 @@ window.NofentraUI = (() => {
                 <div class="total-line" id="coDiscountRow" style="display:none;"><span>Promo Discount</span><strong id="coDiscountFee" style="color:var(--primary);">-₹0</strong></div>
                 <div class="total-line"><span>Shipping</span><span id="coShipFee">Free</span></div>
                 <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:700;color:var(--text);margin-top:4px;"><span>Payable Total</span><span id="coTotal">₹0</span></div>
-                <button class="btn-primary" id="coSubmitBtn" style="width:100%;margin-top:8px;" type="submit">Pay Securely / Submit</button>
-                <p id="coPayFootnote" style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:2px;">Merchant UPI QR: AL MAEDHA ENTERPRISES &bull; Razorpay coming soon</p>
+                <button class="btn-primary" id="coSubmitBtn" style="width:100%;margin-top:8px;" type="submit">Pay Securely with Razorpay</button>
+                <p id="coPayFootnote" style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:2px;">Secured by Razorpay &bull; Totals verified server-side</p>
               </div>
             </div>
           </form>
@@ -521,7 +502,7 @@ window.NofentraUI = (() => {
     renderAccountDrawer();
   }
 
-  let selectedPay = 'UPIQR';
+  let selectedPay = 'Razorpay';
   let razorpayLoadPromise = null;
 
   function loadRazorpayScript() {
@@ -550,13 +531,14 @@ window.NofentraUI = (() => {
 
   function syncCheckoutButtonLabel() {
     const btn = document.getElementById('coSubmitBtn');
-    const upiBox = document.getElementById('coUpiQrBox');
-    const totals = window.NofentraCart.totals();
-    const showQr = selectedPay === 'UPIQR' && !totals.hasQuoteItems && totals.total > 0;
-    if (upiBox) upiBox.hidden = !showQr;
+    const footnote = document.getElementById('coPayFootnote');
+    if (footnote) {
+      if (selectedPay === 'Razorpay') footnote.textContent = 'Secured by Razorpay • Totals verified server-side';
+      else if (selectedPay === 'COD') footnote.textContent = 'Pay in cash upon doorstep delivery';
+      else footnote.textContent = 'Our specialist will confirm pricing & availability';
+    }
     if (!btn || btn.disabled) return;
-    if (selectedPay === 'Razorpay') btn.textContent = 'Pay Securely Online';
-    else if (selectedPay === 'UPIQR') btn.textContent = 'Confirm Paid Order';
+    if (selectedPay === 'Razorpay') btn.textContent = 'Pay Securely with Razorpay';
     else if (selectedPay === 'COD') btn.textContent = 'Place COD Order';
     else btn.textContent = 'Submit Quote Request';
   }
@@ -783,19 +765,10 @@ window.NofentraUI = (() => {
         }
       }
 
-      // UPI QR, COD, or Quote Request path
-      const upiRef = (document.getElementById('coUpiRef')?.value || '').trim();
-      const paymentMode = (totals.hasQuoteItems || selectedPay === 'Quote')
-        ? 'Quote'
-        : (selectedPay === 'UPIQR' ? 'UPI QR' : 'COD');
-      const paymentDisplay = paymentMode === 'Quote'
-        ? 'Quote Request'
-        : (paymentMode === 'UPI QR'
-          ? `UPI QR — AL MAEDHA ENTERPRISES${upiRef ? ` (Ref: ${upiRef})` : ''}`
-          : 'Cash on Delivery');
-      const statusDisplay = paymentMode === 'Quote'
-        ? 'Quote Requested'
-        : (paymentMode === 'UPI QR' ? 'Pending UPI Verification' : 'Pending');
+      // COD or Quote Request path
+      const paymentMode = (totals.hasQuoteItems || selectedPay === 'Quote') ? 'Quote' : 'COD';
+      const paymentDisplay = paymentMode === 'Quote' ? 'Quote Request' : 'Cash on Delivery';
+      const statusDisplay = paymentMode === 'Quote' ? 'Quote Requested' : 'Pending';
 
       setBusy(true, 'Submitting order...');
       try {
@@ -806,9 +779,7 @@ window.NofentraUI = (() => {
             customer: { name, phone, pin, email, address: addrRaw },
             items: payloadItems,
             couponCode,
-            paymentMode,
-            upiRef,
-            merchantName: paymentMode === 'UPI QR' ? 'AL MAEDHA ENTERPRISES' : ''
+            paymentMode
           })
         });
 
@@ -822,7 +793,6 @@ window.NofentraUI = (() => {
             address,
             paymentLabel: paymentDisplay,
             status: data.status || statusDisplay,
-            razorpayPaymentId: upiRef,
             items,
             totals: data.breakdown || totals
           });
@@ -852,7 +822,6 @@ window.NofentraUI = (() => {
         address,
         paymentLabel: paymentDisplay,
         status: statusDisplay,
-        razorpayPaymentId: upiRef,
         items,
         totals
       });
@@ -1212,38 +1181,32 @@ window.NofentraUI = (() => {
     if (prof.address && document.getElementById('coAddress')) document.getElementById('coAddress').value = prof.address;
 
     const totals = window.NofentraCart.totals();
-    const razorpayLive = Boolean(window.NofentraCloud?.isRazorpayReady());
     const onlineTab = document.getElementById('coOnlinePayTab');
-    const onlineTitle = document.getElementById('coOnlineTabTitle');
-    const onlineSub = document.getElementById('coOnlineTabSub');
-    const footnote = document.getElementById('coPayFootnote');
-
-    if (onlineTab) {
-      onlineTab.dataset.pay = razorpayLive ? 'Razorpay' : 'UPIQR';
-    }
-    if (onlineTitle) onlineTitle.textContent = razorpayLive ? 'Pay Online' : 'Scan & Pay (UPI QR)';
-    if (onlineSub) onlineSub.textContent = razorpayLive ? 'UPI / Card / NetBanking' : 'AL MAEDHA ENTERPRISES';
-    if (footnote) {
-      footnote.textContent = razorpayLive
-        ? 'Secured by Razorpay • Totals verified server-side'
-        : 'Temporary UPI QR: AL MAEDHA ENTERPRISES • Razorpay coming soon';
-    }
+    const codTab = document.getElementById('coCodPayTab');
+    const quoteTab = document.getElementById('coQuotePayTab');
 
     showCoError('');
-    if (totals.hasQuoteItems) selectedPay = 'Quote';
-    else selectedPay = razorpayLive ? 'Razorpay' : 'UPIQR';
+    if (totals.hasQuoteItems) {
+      selectedPay = 'Quote';
+    } else {
+      selectedPay = 'Razorpay';
+    }
 
-    const upiRefInp = document.getElementById('coUpiRef');
-    if (upiRefInp) upiRefInp.value = '';
-    const upiAmtEl = document.getElementById('coUpiAmount');
-    if (upiAmtEl) upiAmtEl.textContent = totals.total > 0 ? formatPrice(totals.total) : '₹0';
-
-    document.querySelectorAll('.pay-tab').forEach((tab) => {
-      const isOnlineOption = tab.dataset.pay === 'Razorpay' || tab.dataset.pay === 'UPIQR';
-      tab.disabled = isOnlineOption && totals.hasQuoteItems;
-      tab.style.opacity = tab.disabled ? '0.45' : '';
-      tab.setAttribute('aria-pressed', String(tab.dataset.pay === selectedPay));
-    });
+    if (onlineTab) {
+      onlineTab.hidden = totals.hasQuoteItems;
+      onlineTab.disabled = totals.hasQuoteItems;
+      onlineTab.setAttribute('aria-pressed', String(selectedPay === 'Razorpay'));
+    }
+    if (codTab) {
+      codTab.hidden = totals.hasQuoteItems;
+      codTab.disabled = totals.hasQuoteItems;
+      codTab.setAttribute('aria-pressed', String(selectedPay === 'COD'));
+    }
+    if (quoteTab) {
+      quoteTab.hidden = !totals.hasQuoteItems;
+      quoteTab.disabled = !totals.hasQuoteItems;
+      quoteTab.setAttribute('aria-pressed', String(selectedPay === 'Quote'));
+    }
     syncCheckoutButtonLabel();
     const listEl = document.getElementById('coSummaryList');
     if (listEl) {

@@ -184,7 +184,7 @@
         p.vy += 0.24;
         p.vx *= 0.99;
         p.rot += p.vr;
-        if (elapsed > 2200) p.alpha = Math.max(0, 1 - (elapsed - 2200) / 1400);
+        if (elapsed > 7000) p.alpha = Math.max(0, 1 - (elapsed - 7000) / 1800);
         if (p.alpha > 0.02 && p.y < canvas.height + 40) alive = true;
         ctx.save();
         ctx.globalAlpha = p.alpha;
@@ -194,7 +194,7 @@
         ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.restore();
       }
-      if (alive && elapsed < 4000) requestAnimationFrame(tick);
+      if (alive && elapsed < 9000) requestAnimationFrame(tick);
       else ctx.clearRect(0, 0, canvas.width, canvas.height);
     };
     requestAnimationFrame(tick);
@@ -247,14 +247,14 @@
       fireLaunchConfetti();
     }, 520));
 
-    // 3400ms: Curtains split open horizontally (completes right at 5000ms)
+    // 8400ms: Curtains split open horizontally (completes right at 10000ms)
     cutTimers.push(setTimeout(() => {
       launchScreen.classList.add('is-parting');
-    }, 3400));
+    }, 8400));
 
     cutTimers.push(setTimeout(() => {
       finishLaunchReveal();
-    }, 5000));
+    }, 10000));
   }
 
   launchSkipBtn?.addEventListener('click', () => {

@@ -51,11 +51,10 @@ window.NofentraFormat = {
   },
   mrp(p, product = null, priceLabel = '') {
     if (!(typeof p === 'number' && Number.isFinite(p) && p > 0)) return 'Price on Request';
-    const prefix = (!product || this.isCatalogueMrp(product)) ? 'MRP ' : '';
     if (priceLabel && /^From\s/i.test(priceLabel)) {
-      return `${prefix}${priceLabel}`;
+      return priceLabel;
     }
-    return `${prefix}₹${p.toLocaleString('en-IN')}`;
+    return `₹${p.toLocaleString('en-IN')}`;
   },
   isPriced(p) {
     return typeof p === 'number' && Number.isFinite(p) && p > 0;
