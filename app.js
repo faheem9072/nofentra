@@ -236,16 +236,19 @@
       return;
     }
 
-    // 0ms: Knife flies into center slash
+    // 0ms: Knife flies into center slash (3.2s slash animation, 10s total ceremony)
     cutTimers.push(setTimeout(() => {
-      // 520ms: Blade impacts center ribbon -> flash + split ribbon + confetti + "We are live!"
+      // 1350ms: Blade impacts center ribbon -> flash + split ribbon + confetti + "We are live!"
       launchScreen.classList.add('is-slashed');
       ribbonFlash?.classList.add('is-flashing');
       if (launchHeadline) launchHeadline.textContent = 'We are live!';
       if (launchKicker) launchKicker.textContent = 'Welcome to Nofentra';
-      if (launchClock) launchClock.classList.add('is-done');
+      if (launchClock) {
+        launchClock.classList.add('is-done');
+        launchClock.hidden = true;
+      }
       fireLaunchConfetti();
-    }, 520));
+    }, 1350));
 
     // 8400ms: Curtains split open horizontally (completes right at 10000ms)
     cutTimers.push(setTimeout(() => {
@@ -280,7 +283,19 @@
       return;
     }
 
-    // If user entered AFTER 2 PM IST without pre-launch preview, never show launch overlay
+    // After 1:30 PM IST: never show countdown overlay
+    if (!isTeamPreview && now >= LAUNCH_MS + 15000 && !cutStarted) {
+      cutFinished = true;
+      root.classList.remove('launch-locked');
+      if (launchScreen) launchScreen.setAttribute('aria-hidden', 'true');
+      const inNy = now < NY_END_MS;
+      root.classList.toggle('ny-active', inNy);
+      root.dataset.launchStage = inNy ? 'ny' : 'normal';
+      maybeTriggerNyFireworks();
+      return;
+    }
+
+    // If user entered AFTER 1:30 PM IST without pre-launch preview, never show launch overlay
     if (!root.classList.contains('launch-locked') && now >= LAUNCH_MS && !cutStarted) {
       const inNy = now < NY_END_MS;
       root.classList.toggle('ny-active', inNy);

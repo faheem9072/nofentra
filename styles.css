@@ -3724,7 +3724,7 @@ html.launch-locked .launch-screen {
 }
 
 .launch-screen.is-cutting .launch-knife-wrap {
-  animation: knifeSlashAcross 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: knifeSlashAcross 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes knifeSlashAcross {
