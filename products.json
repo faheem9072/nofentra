@@ -5804,8 +5804,8 @@
       "category": "knives-tools",
       "subcategory": "Everyday Prep",
       "series": "Athus Series",
-      "shortTitle": "Athus Paring & Peeling Knife",
-      "title": "Athus 23080 Precision Peeling Knife",
+      "shortTitle": "Athus Vegetable knife (3 inch)",
+      "title": "Athus Vegetable knife (3 inch)",
       "price": 110,
       "priceLabel": "₹110",
       "image": "product-images/Knife Imgs/Athus/BDImg_26072305210183378351837/23080923PNMA001.webp",
@@ -5845,8 +5845,8 @@
       "category": "knives-tools",
       "subcategory": "Everyday Prep",
       "series": "Athus Series",
-      "shortTitle": "Athus Serrated Utility Knife",
-      "title": "Athus 23081 Serrated Steak & Utility Knife",
+      "shortTitle": "Athus Fruit knife (5 inch)",
+      "title": "Athus Fruit knife (5 inch)",
       "price": 110,
       "priceLabel": "₹110",
       "image": "product-images/Knife Imgs/Athus/BDImg_26072305211992630351837/23081925PNMA001.webp",
@@ -5886,8 +5886,8 @@
       "category": "knives-tools",
       "subcategory": "Everyday Prep",
       "series": "Athus Series",
-      "shortTitle": "Athus Bread & Slicing Knife",
-      "title": "Athus 23088 Bread & Roast Slicer",
+      "shortTitle": "Athus Tomato knife (5 inch)",
+      "title": "Athus Tomato knife (5 inch)",
       "price": 110,
       "priceLabel": "₹110",
       "image": "product-images/Knife Imgs/Athus/BDImg_26072305273829093351837/23088925PNMA001.webp",
@@ -5927,8 +5927,8 @@
       "category": "knives-tools",
       "subcategory": "Everyday Prep",
       "series": "Athus Series",
-      "shortTitle": "Athus Chef Preparation Knife",
-      "title": "Athus 23096 Everyday Chef Knife",
+      "shortTitle": "Athus Fruit knife (Plain edge) (5 inch)",
+      "title": "Athus Fruit knife (Plain edge) (5 inch)",
       "price": 110,
       "priceLabel": "₹110",
       "image": "product-images/Knife Imgs/Athus/BDImg_26072305215930405351837/23096925PNMA001.webp",
@@ -14196,10 +14196,10 @@
       "serialNumber": "98053027",
       "price": 2895,
       "priceLabel": "₹2,895",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98053027.webp",
+      "thumb": "product-images/pdf-extracted/98053027.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98053027.webp"
       ],
       "badge": "Chroma Forged",
       "featured": false,
@@ -14258,10 +14258,10 @@
       "serialNumber": "98053029",
       "price": 4595,
       "priceLabel": "₹4,595",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98053029.webp",
+      "thumb": "product-images/pdf-extracted/98053029.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98053029.webp"
       ],
       "badge": "Chroma Forged",
       "featured": false,
@@ -14325,10 +14325,10 @@
       "serialNumber": "98054506",
       "price": 2445,
       "priceLabel": "₹2,445",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98054506.webp",
+      "thumb": "product-images/pdf-extracted/98054506.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98054506.webp"
       ],
       "badge": "Chroma Forged",
       "featured": false,
@@ -14352,10 +14352,10 @@
       "serialNumber": "98054507",
       "price": 2445,
       "priceLabel": "₹2,445",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98054506.webp",
+      "thumb": "product-images/pdf-extracted/98054506.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98054506.webp"
       ],
       "badge": "Chroma Forged",
       "featured": false,
@@ -14439,10 +14439,10 @@
       "serialNumber": "24000103",
       "price": 1995,
       "priceLabel": "₹1,995",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24000103.webp",
+      "thumb": "product-images/pdf-extracted/24000103.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24000103.webp"
       ],
       "badge": "Century",
       "featured": false,
@@ -14468,10 +14468,10 @@
       "serialNumber": "24001103",
       "price": 1895,
       "priceLabel": "₹1,895",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24001103.webp",
+      "thumb": "product-images/pdf-extracted/24001103.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24001103.webp"
       ],
       "badge": "Century",
       "featured": false,
@@ -14497,10 +14497,10 @@
       "serialNumber": "24048105",
       "price": 2495,
       "priceLabel": "₹2,495",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24048105.webp",
+      "thumb": "product-images/pdf-extracted/24048105.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24048105.webp"
       ],
       "badge": "Century",
       "featured": false,
@@ -14526,10 +14526,10 @@
       "serialNumber": "24010106",
       "price": 2695,
       "priceLabel": "₹2,695",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24010106.webp",
+      "thumb": "product-images/pdf-extracted/24010106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24010106.webp"
       ],
       "badge": "Century",
       "featured": false,
@@ -14555,10 +14555,10 @@
       "serialNumber": "24011106",
       "price": 3495,
       "priceLabel": "₹3,495",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24011106.webp",
+      "thumb": "product-images/pdf-extracted/24011106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24011106.webp"
       ],
       "badge": "Century",
       "featured": false,
@@ -14584,10 +14584,10 @@
       "serialNumber": "24011108",
       "price": 3995,
       "priceLabel": "₹3,995",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24011106.webp",
+      "thumb": "product-images/pdf-extracted/24011106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24011106.webp"
       ],
       "badge": "Century",
       "featured": false,
@@ -14613,10 +14613,10 @@
       "serialNumber": "24026107",
       "price": 3995,
       "priceLabel": "₹3,995",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24026107.webp",
+      "thumb": "product-images/pdf-extracted/24026107.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24026107.webp"
       ],
       "badge": "Century",
       "featured": false,
@@ -14642,10 +14642,10 @@
       "serialNumber": "24024107",
       "price": 3795,
       "priceLabel": "₹3,795",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24026107.webp",
+      "thumb": "product-images/pdf-extracted/24026107.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24026107.webp"
       ],
       "badge": "Century",
       "featured": false,
@@ -14671,10 +14671,10 @@
       "serialNumber": "24020107",
       "price": 3450,
       "priceLabel": "₹3,450",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24020107.webp",
+      "thumb": "product-images/pdf-extracted/24020107.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24020107.webp"
       ],
       "badge": "Century",
       "featured": false,
@@ -14700,10 +14700,10 @@
       "serialNumber": "21118173",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21118173.webp",
+      "thumb": "product-images/pdf-extracted/21118173.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21118173.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -14729,10 +14729,10 @@
       "serialNumber": "21122175",
       "price": 495,
       "priceLabel": "₹495",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21122175.webp",
+      "thumb": "product-images/pdf-extracted/21122175.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21122175.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -14758,10 +14758,10 @@
       "serialNumber": "21139176",
       "price": 995,
       "priceLabel": "₹995",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21139176.webp",
+      "thumb": "product-images/pdf-extracted/21139176.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21139176.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -14787,10 +14787,10 @@
       "serialNumber": "21131176",
       "price": 1195,
       "priceLabel": "₹1,195",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21131176.webp",
+      "thumb": "product-images/pdf-extracted/21131176.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21131176.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -14816,10 +14816,10 @@
       "serialNumber": "21131197",
       "price": 1295,
       "priceLabel": "₹1,295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21131176.webp",
+      "thumb": "product-images/pdf-extracted/21131176.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21131176.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -14845,10 +14845,10 @@
       "serialNumber": "21131198",
       "price": 1395,
       "priceLabel": "₹1,395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21131176.webp",
+      "thumb": "product-images/pdf-extracted/21131176.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21131176.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -14874,10 +14874,10 @@
       "serialNumber": "21134176",
       "price": 1395,
       "priceLabel": "₹1,395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21134176.webp",
+      "thumb": "product-images/pdf-extracted/21134176.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21134176.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -14903,10 +14903,10 @@
       "serialNumber": "21125177",
       "price": 895,
       "priceLabel": "₹895",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21125177.webp",
+      "thumb": "product-images/pdf-extracted/21125177.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21125177.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -14932,10 +14932,10 @@
       "serialNumber": "21147190",
       "price": 2750,
       "priceLabel": "₹2,750",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21147190.webp",
+      "thumb": "product-images/pdf-extracted/21147190.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21147190.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -14961,10 +14961,10 @@
       "serialNumber": "22310103",
       "price": 295,
       "priceLabel": "₹295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/22310103.webp",
+      "thumb": "product-images/pdf-extracted/22310103.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/22310103.webp"
       ],
       "badge": "Dynamic",
       "featured": false,
@@ -14990,10 +14990,10 @@
       "serialNumber": "22311204",
       "price": 449,
       "priceLabel": "₹449",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/22311204.webp",
+      "thumb": "product-images/pdf-extracted/22311204.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/22311204.webp"
       ],
       "badge": "Dynamic",
       "featured": false,
@@ -15019,10 +15019,10 @@
       "serialNumber": "22902/106",
       "price": 425,
       "priceLabel": "₹425",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/22902105.webp",
+      "thumb": "product-images/pdf-extracted/22902105.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/22902105.webp"
       ],
       "badge": "Dynamic",
       "featured": false,
@@ -15048,10 +15048,10 @@
       "serialNumber": "22902/107",
       "price": 475,
       "priceLabel": "₹475",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/22902105.webp",
+      "thumb": "product-images/pdf-extracted/22902105.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/22902105.webp"
       ],
       "badge": "Dynamic",
       "featured": false,
@@ -15106,10 +15106,10 @@
       "serialNumber": "22902/109",
       "price": 615,
       "priceLabel": "₹615",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/22902105.webp",
+      "thumb": "product-images/pdf-extracted/22902105.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/22902105.webp"
       ],
       "badge": "Dynamic",
       "featured": false,
@@ -15135,10 +15135,10 @@
       "serialNumber": "22315106",
       "price": 545,
       "priceLabel": "₹545",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/22315106.webp",
+      "thumb": "product-images/pdf-extracted/22315106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/22315106.webp"
       ],
       "badge": "Dynamic",
       "featured": false,
@@ -15164,10 +15164,10 @@
       "serialNumber": "22319106",
       "price": 995,
       "priceLabel": "₹995",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/22319106.webp",
+      "thumb": "product-images/pdf-extracted/22319106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/22319106.webp"
       ],
       "badge": "Dynamic",
       "featured": false,
@@ -15193,10 +15193,10 @@
       "serialNumber": "22328107",
       "price": 1295,
       "priceLabel": "₹1,295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/22319106.webp",
+      "thumb": "product-images/pdf-extracted/22319106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/22319106.webp"
       ],
       "badge": "Dynamic",
       "featured": false,
@@ -15222,10 +15222,10 @@
       "serialNumber": "22901106",
       "price": 425,
       "priceLabel": "₹425",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/22901105.webp",
+      "thumb": "product-images/pdf-extracted/22901105.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/22901105.webp"
       ],
       "badge": "Dynamic",
       "featured": false,
@@ -15251,10 +15251,10 @@
       "serialNumber": "98056022",
       "price": 225,
       "priceLabel": "₹225",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056022.webp",
+      "thumb": "product-images/pdf-extracted/98056022.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056022.webp"
       ],
       "badge": "Tradicional",
       "featured": false,
@@ -15280,10 +15280,10 @@
       "serialNumber": "22210103",
       "price": 225,
       "priceLabel": "₹225",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056022.webp",
+      "thumb": "product-images/pdf-extracted/98056022.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056022.webp"
       ],
       "badge": "Tradicional",
       "featured": false,
@@ -15309,10 +15309,10 @@
       "serialNumber": "98056025",
       "price": 195,
       "priceLabel": "₹195",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056025.webp",
+      "thumb": "product-images/pdf-extracted/98056025.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056025.webp"
       ],
       "badge": "Tradicional",
       "featured": false,
@@ -15338,10 +15338,10 @@
       "serialNumber": "22211204",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/22211204.webp",
+      "thumb": "product-images/pdf-extracted/22211204.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/22211204.webp"
       ],
       "badge": "Tradicional",
       "featured": false,
@@ -15367,10 +15367,10 @@
       "serialNumber": "98056021",
       "price": 545,
       "priceLabel": "₹545",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056021.webp",
+      "thumb": "product-images/pdf-extracted/98056021.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056021.webp"
       ],
       "badge": "Tradicional",
       "featured": false,
@@ -15396,10 +15396,10 @@
       "serialNumber": "22216106",
       "price": 545,
       "priceLabel": "₹545",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056021.webp",
+      "thumb": "product-images/pdf-extracted/98056021.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056021.webp"
       ],
       "badge": "Tradicional",
       "featured": false,
@@ -15425,10 +15425,10 @@
       "serialNumber": "98056024",
       "price": 795,
       "priceLabel": "₹795",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056024.webp",
+      "thumb": "product-images/pdf-extracted/98056024.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056024.webp"
       ],
       "badge": "Tradicional",
       "featured": false,
@@ -15454,10 +15454,10 @@
       "serialNumber": "22219106",
       "price": 545,
       "priceLabel": "₹545",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056024.webp",
+      "thumb": "product-images/pdf-extracted/98056024.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056024.webp"
       ],
       "badge": "Tradicional",
       "featured": false,
@@ -15483,10 +15483,10 @@
       "serialNumber": "98056023",
       "price": 1095,
       "priceLabel": "₹1,095",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056023.webp",
+      "thumb": "product-images/pdf-extracted/98056023.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056023.webp"
       ],
       "badge": "Tradicional",
       "featured": false,
@@ -15512,10 +15512,10 @@
       "serialNumber": "22233106",
       "price": 1095,
       "priceLabel": "₹1,095",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056023.webp",
+      "thumb": "product-images/pdf-extracted/98056023.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056023.webp"
       ],
       "badge": "Tradicional",
       "featured": false,
@@ -15541,10 +15541,10 @@
       "serialNumber": "23850103",
       "price": 295,
       "priceLabel": "₹295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23850103.webp",
+      "thumb": "product-images/pdf-extracted/23850103.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23850103.webp"
       ],
       "badge": "Ultracorte",
       "featured": false,
@@ -15570,10 +15570,10 @@
       "serialNumber": "23851103",
       "price": 250,
       "priceLabel": "₹250",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23851103.webp",
+      "thumb": "product-images/pdf-extracted/23851103.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23851103.webp"
       ],
       "badge": "Ultracorte",
       "featured": false,
@@ -15599,10 +15599,10 @@
       "serialNumber": "23852105",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23852105.webp",
+      "thumb": "product-images/pdf-extracted/23852105.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23852105.webp"
       ],
       "badge": "Ultracorte",
       "featured": false,
@@ -15628,10 +15628,10 @@
       "serialNumber": "23854105",
       "price": 225,
       "priceLabel": "₹225",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23854105.webp",
+      "thumb": "product-images/pdf-extracted/23854105.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23854105.webp"
       ],
       "badge": "Ultracorte",
       "featured": false,
@@ -15657,10 +15657,10 @@
       "serialNumber": "23860106",
       "price": 695,
       "priceLabel": "₹695",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23860106.webp",
+      "thumb": "product-images/pdf-extracted/23860106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23860106.webp"
       ],
       "badge": "Ultracorte",
       "featured": false,
@@ -15686,10 +15686,10 @@
       "serialNumber": "23857106",
       "price": 650,
       "priceLabel": "₹650",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23857106.webp",
+      "thumb": "product-images/pdf-extracted/23857106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23857106.webp"
       ],
       "badge": "Ultracorte",
       "featured": false,
@@ -15715,10 +15715,10 @@
       "serialNumber": "23857107",
       "price": 695,
       "priceLabel": "₹695",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23857106.webp",
+      "thumb": "product-images/pdf-extracted/23857106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23857106.webp"
       ],
       "badge": "Ultracorte",
       "featured": false,
@@ -15744,10 +15744,10 @@
       "serialNumber": "23861106",
       "price": 845,
       "priceLabel": "₹845",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23861106.webp",
+      "thumb": "product-images/pdf-extracted/23861106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23861106.webp"
       ],
       "badge": "Ultracorte",
       "featured": false,
@@ -15773,10 +15773,10 @@
       "serialNumber": "23864106",
       "price": 1295,
       "priceLabel": "₹1,295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23864106.webp",
+      "thumb": "product-images/pdf-extracted/23864106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23864106.webp"
       ],
       "badge": "Ultracorte",
       "featured": false,
@@ -15802,10 +15802,10 @@
       "serialNumber": "23866106",
       "price": 845,
       "priceLabel": "₹845",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23866106.webp",
+      "thumb": "product-images/pdf-extracted/23866106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23866106.webp"
       ],
       "badge": "Ultracorte",
       "featured": false,
@@ -15831,10 +15831,10 @@
       "serialNumber": "23899051",
       "price": 1195,
       "priceLabel": "₹1,195",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23899051.webp",
+      "thumb": "product-images/pdf-extracted/23899051.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23899051.webp"
       ],
       "badge": "Ultracorte",
       "featured": false,
@@ -15897,10 +15897,10 @@
       "serialNumber": "98056001",
       "price": 145,
       "priceLabel": "₹145",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056001.webp",
+      "thumb": "product-images/pdf-extracted/98056001.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056001.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -15926,10 +15926,10 @@
       "serialNumber": "23420103",
       "price": 145,
       "priceLabel": "₹145",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056001.webp",
+      "thumb": "product-images/pdf-extracted/98056001.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056001.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -15955,10 +15955,10 @@
       "serialNumber": "98056002",
       "price": 145,
       "priceLabel": "₹145",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056001.webp",
+      "thumb": "product-images/pdf-extracted/98056001.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056001.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -15984,10 +15984,10 @@
       "serialNumber": "23420163",
       "price": 145,
       "priceLabel": "₹145",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056001.webp",
+      "thumb": "product-images/pdf-extracted/98056001.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056001.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16013,10 +16013,10 @@
       "serialNumber": "23419103",
       "price": 145,
       "priceLabel": "₹145",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23419103.webp",
+      "thumb": "product-images/pdf-extracted/23419103.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23419103.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16042,10 +16042,10 @@
       "serialNumber": "22923905",
       "price": 145,
       "priceLabel": "₹145",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/22923905.webp",
+      "thumb": "product-images/pdf-extracted/22923905.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/22923905.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16071,10 +16071,10 @@
       "serialNumber": "23431105",
       "price": 125,
       "priceLabel": "₹125",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23431105.webp",
+      "thumb": "product-images/pdf-extracted/23431105.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23431105.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16100,10 +16100,10 @@
       "serialNumber": "98056010",
       "price": 145,
       "priceLabel": "₹145",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23431105.webp",
+      "thumb": "product-images/pdf-extracted/23431105.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23431105.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16129,10 +16129,10 @@
       "serialNumber": "23440105",
       "price": 145,
       "priceLabel": "₹145",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23431105.webp",
+      "thumb": "product-images/pdf-extracted/23431105.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23431105.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16158,10 +16158,10 @@
       "serialNumber": "98056008",
       "price": 145,
       "priceLabel": "₹145",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056008.webp",
+      "thumb": "product-images/pdf-extracted/98056008.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056008.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16187,10 +16187,10 @@
       "serialNumber": "23428105",
       "price": 145,
       "priceLabel": "₹145",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056008.webp",
+      "thumb": "product-images/pdf-extracted/98056008.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056008.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16216,10 +16216,10 @@
       "serialNumber": "98056009",
       "price": 145,
       "priceLabel": "₹145",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056008.webp",
+      "thumb": "product-images/pdf-extracted/98056008.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056008.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16245,10 +16245,10 @@
       "serialNumber": "23428165",
       "price": 145,
       "priceLabel": "₹145",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056008.webp",
+      "thumb": "product-images/pdf-extracted/98056008.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056008.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16274,10 +16274,10 @@
       "serialNumber": "23423106",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23423106.webp",
+      "thumb": "product-images/pdf-extracted/23423106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23423106.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16303,10 +16303,10 @@
       "serialNumber": "98056003",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23423106.webp",
+      "thumb": "product-images/pdf-extracted/23423106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23423106.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16332,10 +16332,10 @@
       "serialNumber": "23423166",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23423106.webp",
+      "thumb": "product-images/pdf-extracted/23423106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23423106.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16361,10 +16361,10 @@
       "serialNumber": "23424106",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23424106.webp",
+      "thumb": "product-images/pdf-extracted/23424106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23424106.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16390,10 +16390,10 @@
       "serialNumber": "98056005",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056005.webp",
+      "thumb": "product-images/pdf-extracted/98056005.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056005.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16419,10 +16419,10 @@
       "serialNumber": "23426106",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056005.webp",
+      "thumb": "product-images/pdf-extracted/98056005.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056005.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16448,10 +16448,10 @@
       "serialNumber": "23426166",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056005.webp",
+      "thumb": "product-images/pdf-extracted/98056005.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056005.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16477,10 +16477,10 @@
       "serialNumber": "98056012",
       "price": 595,
       "priceLabel": "₹595",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056012.webp",
+      "thumb": "product-images/pdf-extracted/98056012.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056012.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16506,10 +16506,10 @@
       "serialNumber": "23430105",
       "price": 595,
       "priceLabel": "₹595",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056012.webp",
+      "thumb": "product-images/pdf-extracted/98056012.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056012.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16535,10 +16535,10 @@
       "serialNumber": "98056011",
       "price": 595,
       "priceLabel": "₹595",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056012.webp",
+      "thumb": "product-images/pdf-extracted/98056012.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056012.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16564,10 +16564,10 @@
       "serialNumber": "23430165",
       "price": 595,
       "priceLabel": "₹595",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056012.webp",
+      "thumb": "product-images/pdf-extracted/98056012.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056012.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16593,10 +16593,10 @@
       "serialNumber": "23444107",
       "price": 595,
       "priceLabel": "₹595",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056012.webp",
+      "thumb": "product-images/pdf-extracted/98056012.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056012.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16622,10 +16622,10 @@
       "serialNumber": "23422107",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23422107.webp",
+      "thumb": "product-images/pdf-extracted/23422107.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23422107.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16651,10 +16651,10 @@
       "serialNumber": "23429106",
       "price": 355,
       "priceLabel": "₹355",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23429106.webp",
+      "thumb": "product-images/pdf-extracted/23429106.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23429106.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16680,10 +16680,10 @@
       "serialNumber": "22969108",
       "price": 895,
       "priceLabel": "₹895",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/22969108.webp",
+      "thumb": "product-images/pdf-extracted/22969108.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/22969108.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16741,10 +16741,10 @@
       "serialNumber": "23498040",
       "price": 425,
       "priceLabel": "₹425",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23498040.webp",
+      "thumb": "product-images/pdf-extracted/23498040.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23498040.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16773,10 +16773,10 @@
       "serialNumber": "29899487",
       "price": 425,
       "priceLabel": "₹425",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23498040.webp",
+      "thumb": "product-images/pdf-extracted/23498040.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23498040.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16805,10 +16805,10 @@
       "serialNumber": "29899488",
       "price": 425,
       "priceLabel": "₹425",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23498040.webp",
+      "thumb": "product-images/pdf-extracted/23498040.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23498040.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16837,10 +16837,10 @@
       "serialNumber": "23498072",
       "price": 2799,
       "priceLabel": "₹2,799",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23498072.webp",
+      "thumb": "product-images/pdf-extracted/23498072.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23498072.webp"
       ],
       "badge": "Plenus",
       "featured": false,
@@ -16871,10 +16871,10 @@
       "serialNumber": "23490/213",
       "price": 275,
       "priceLabel": "₹275",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23490213.webp",
+      "thumb": "product-images/pdf-extracted/23490213.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23490213.webp"
       ],
       "badge": "Felice",
       "featured": false,
@@ -16900,10 +16900,10 @@
       "serialNumber": "23491/213",
       "price": 295,
       "priceLabel": "₹295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23491213.webp",
+      "thumb": "product-images/pdf-extracted/23491213.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23491213.webp"
       ],
       "badge": "Felice",
       "featured": false,
@@ -16929,10 +16929,10 @@
       "serialNumber": "23495/213",
       "price": 345,
       "priceLabel": "₹345",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23495213.webp",
+      "thumb": "product-images/pdf-extracted/23495213.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23495213.webp"
       ],
       "badge": "Felice",
       "featured": false,
@@ -16958,10 +16958,10 @@
       "serialNumber": "23493/215",
       "price": 345,
       "priceLabel": "₹345",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23493215.webp",
+      "thumb": "product-images/pdf-extracted/23493215.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23493215.webp"
       ],
       "badge": "Felice",
       "featured": false,
@@ -16987,10 +16987,10 @@
       "serialNumber": "23494/215",
       "price": 345,
       "priceLabel": "₹345",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23494215.webp",
+      "thumb": "product-images/pdf-extracted/23494215.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23494215.webp"
       ],
       "badge": "Felice",
       "featured": false,
@@ -17016,10 +17016,10 @@
       "serialNumber": "23499/177",
       "price": 475,
       "priceLabel": "₹475",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23499177.webp",
+      "thumb": "product-images/pdf-extracted/23499177.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23499177.webp"
       ],
       "badge": "Felice",
       "featured": false,
@@ -17047,10 +17047,10 @@
       "serialNumber": "25693170",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25693170.webp",
+      "thumb": "product-images/pdf-extracted/25693170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25693170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17074,10 +17074,10 @@
       "serialNumber": "25692170",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25692170.webp",
+      "thumb": "product-images/pdf-extracted/25692170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25692170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17101,10 +17101,10 @@
       "serialNumber": "25691170",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25691170.webp",
+      "thumb": "product-images/pdf-extracted/25691170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25691170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17128,10 +17128,10 @@
       "serialNumber": "25690170",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25690170.webp",
+      "thumb": "product-images/pdf-extracted/25690170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25690170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17155,10 +17155,10 @@
       "serialNumber": "25694170",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25694170.webp",
+      "thumb": "product-images/pdf-extracted/25694170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25694170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17182,10 +17182,10 @@
       "serialNumber": "25607170",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25607170.webp",
+      "thumb": "product-images/pdf-extracted/25607170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25607170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17209,10 +17209,10 @@
       "serialNumber": "25057170",
       "price": 695,
       "priceLabel": "₹695",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25057170.webp",
+      "thumb": "product-images/pdf-extracted/25057170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25057170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17236,10 +17236,10 @@
       "serialNumber": "25674170",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25674170.webp",
+      "thumb": "product-images/pdf-extracted/25674170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25674170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17263,10 +17263,10 @@
       "serialNumber": "25632170",
       "price": 595,
       "priceLabel": "₹595",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25632170.webp",
+      "thumb": "product-images/pdf-extracted/25632170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25632170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17290,10 +17290,10 @@
       "serialNumber": "25633170",
       "price": 495,
       "priceLabel": "₹495",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25633170.webp",
+      "thumb": "product-images/pdf-extracted/25633170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25633170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17317,10 +17317,10 @@
       "serialNumber": "25631170",
       "price": 695,
       "priceLabel": "₹695",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25631170.webp",
+      "thumb": "product-images/pdf-extracted/25631170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25631170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17344,10 +17344,10 @@
       "serialNumber": "25631100",
       "price": 610,
       "priceLabel": "₹610",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25631170.webp",
+      "thumb": "product-images/pdf-extracted/25631170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25631170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17371,10 +17371,10 @@
       "serialNumber": "25110180",
       "price": 1295,
       "priceLabel": "₹1,295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25110180.webp",
+      "thumb": "product-images/pdf-extracted/25110180.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25110180.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17398,10 +17398,10 @@
       "serialNumber": "25685100",
       "price": 1245,
       "priceLabel": "₹1,245",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25685100.webp",
+      "thumb": "product-images/pdf-extracted/25685100.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25685100.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17425,10 +17425,10 @@
       "serialNumber": "25695170",
       "price": 495,
       "priceLabel": "₹495",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25695170.webp",
+      "thumb": "product-images/pdf-extracted/25695170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25695170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17452,10 +17452,10 @@
       "serialNumber": "25640170",
       "price": 595,
       "priceLabel": "₹595",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25640170.webp",
+      "thumb": "product-images/pdf-extracted/25640170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25640170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17479,10 +17479,10 @@
       "serialNumber": "25641100",
       "price": 595,
       "priceLabel": "₹595",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25640170.webp",
+      "thumb": "product-images/pdf-extracted/25640170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25640170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17506,10 +17506,10 @@
       "serialNumber": "25623170",
       "price": 295,
       "priceLabel": "₹295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25623170.webp",
+      "thumb": "product-images/pdf-extracted/25623170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25623170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17533,10 +17533,10 @@
       "serialNumber": "25623100",
       "price": 295,
       "priceLabel": "₹295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25623170.webp",
+      "thumb": "product-images/pdf-extracted/25623170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25623170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17560,10 +17560,10 @@
       "serialNumber": "25627170",
       "price": 295,
       "priceLabel": "₹295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25627170.webp",
+      "thumb": "product-images/pdf-extracted/25627170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25627170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17587,10 +17587,10 @@
       "serialNumber": "25627100",
       "price": 325,
       "priceLabel": "₹325",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25627170.webp",
+      "thumb": "product-images/pdf-extracted/25627170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25627170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17614,10 +17614,10 @@
       "serialNumber": "25655170",
       "price": 695,
       "priceLabel": "₹695",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25655170.webp",
+      "thumb": "product-images/pdf-extracted/25655170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25655170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17641,10 +17641,10 @@
       "serialNumber": "25625170",
       "price": 495,
       "priceLabel": "₹495",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25625170.webp",
+      "thumb": "product-images/pdf-extracted/25625170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25625170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17668,10 +17668,10 @@
       "serialNumber": "25621170",
       "price": 325,
       "priceLabel": "₹325",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25621170.webp",
+      "thumb": "product-images/pdf-extracted/25621170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25621170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17695,10 +17695,10 @@
       "serialNumber": "25621100",
       "price": 325,
       "priceLabel": "₹325",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25621170.webp",
+      "thumb": "product-images/pdf-extracted/25621170.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25621170.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -17722,10 +17722,10 @@
       "serialNumber": "98056026",
       "price": 845,
       "priceLabel": "₹845",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056026.webp",
+      "thumb": "product-images/pdf-extracted/98056026.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056026.webp"
       ],
       "badge": "Softta",
       "featured": false,
@@ -17749,10 +17749,10 @@
       "serialNumber": "98056027",
       "price": 995,
       "priceLabel": "₹995",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/98056027.webp",
+      "thumb": "product-images/pdf-extracted/98056027.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/98056027.webp"
       ],
       "badge": "Softta",
       "featured": false,
@@ -17776,10 +17776,10 @@
       "serialNumber": "21100675",
       "price": 1295,
       "priceLabel": "₹1,295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21100675.webp",
+      "thumb": "product-images/pdf-extracted/21100675.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21100675.webp"
       ],
       "badge": "Polywood / Churrasco",
       "featured": false,
@@ -17805,10 +17805,10 @@
       "serialNumber": "21103670",
       "price": 1295,
       "priceLabel": "₹1,295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21103670.webp",
+      "thumb": "product-images/pdf-extracted/21103670.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21103670.webp"
       ],
       "badge": "Polywood / Churrasco",
       "featured": false,
@@ -17834,10 +17834,10 @@
       "serialNumber": "21102670",
       "price": 1295,
       "priceLabel": "₹1,295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21102670.webp",
+      "thumb": "product-images/pdf-extracted/21102670.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21102670.webp"
       ],
       "badge": "Polywood / Churrasco",
       "featured": false,
@@ -17863,10 +17863,10 @@
       "serialNumber": "21109694",
       "price": 1795,
       "priceLabel": "₹1,795",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21109694.webp",
+      "thumb": "product-images/pdf-extracted/21109694.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21109694.webp"
       ],
       "badge": "Polywood / Churrasco",
       "featured": false,
@@ -17950,10 +17950,10 @@
       "serialNumber": "24470/184",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24470184.webp",
+      "thumb": "product-images/pdf-extracted/24470184.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24470184.webp"
       ],
       "badge": "Premium",
       "featured": false,
@@ -17979,10 +17979,10 @@
       "serialNumber": "24471/185",
       "price": 695,
       "priceLabel": "₹695",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24471185.webp",
+      "thumb": "product-images/pdf-extracted/24471185.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24471185.webp"
       ],
       "badge": "Premium",
       "featured": false,
@@ -18008,10 +18008,10 @@
       "serialNumber": "24472/186",
       "price": 695,
       "priceLabel": "₹695",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24472186.webp",
+      "thumb": "product-images/pdf-extracted/24472186.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24472186.webp"
       ],
       "badge": "Premium",
       "featured": false,
@@ -18037,10 +18037,10 @@
       "serialNumber": "24472/188",
       "price": 1095,
       "priceLabel": "₹1,095",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24472186.webp",
+      "thumb": "product-images/pdf-extracted/24472186.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24472186.webp"
       ],
       "badge": "Premium",
       "featured": false,
@@ -18066,10 +18066,10 @@
       "serialNumber": "24473/187",
       "price": 995,
       "priceLabel": "₹995",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24473187.webp",
+      "thumb": "product-images/pdf-extracted/24473187.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24473187.webp"
       ],
       "badge": "Premium",
       "featured": false,
@@ -18095,10 +18095,10 @@
       "serialNumber": "24473/188",
       "price": 1095,
       "priceLabel": "₹1,095",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24473187.webp",
+      "thumb": "product-images/pdf-extracted/24473187.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24473187.webp"
       ],
       "badge": "Premium",
       "featured": false,
@@ -18124,10 +18124,10 @@
       "serialNumber": "24473/180",
       "price": 1395,
       "priceLabel": "₹1,395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24473187.webp",
+      "thumb": "product-images/pdf-extracted/24473187.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24473187.webp"
       ],
       "badge": "Premium",
       "featured": false,
@@ -18153,10 +18153,10 @@
       "serialNumber": "24475/180",
       "price": 1295,
       "priceLabel": "₹1,295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24475180.webp",
+      "thumb": "product-images/pdf-extracted/24475180.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24475180.webp"
       ],
       "badge": "Premium",
       "featured": false,
@@ -18182,10 +18182,10 @@
       "serialNumber": "24476/188",
       "price": 1095,
       "priceLabel": "₹1,095",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24476188.webp",
+      "thumb": "product-images/pdf-extracted/24476188.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24476188.webp"
       ],
       "badge": "Premium",
       "featured": false,
@@ -18211,10 +18211,10 @@
       "serialNumber": "24230/049",
       "price": 4750,
       "priceLabel": "₹4,750",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24230049.webp",
+      "thumb": "product-images/pdf-extracted/24230049.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24230049.webp"
       ],
       "badge": "Sushi Silver",
       "featured": false,
@@ -18240,10 +18240,10 @@
       "serialNumber": "24230/043",
       "price": 5995,
       "priceLabel": "₹5,995",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24230049.webp",
+      "thumb": "product-images/pdf-extracted/24230049.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24230049.webp"
       ],
       "badge": "Sushi Silver",
       "featured": false,
@@ -18269,10 +18269,10 @@
       "serialNumber": "24231/048",
       "price": 5495,
       "priceLabel": "₹5,495",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24230049.webp",
+      "thumb": "product-images/pdf-extracted/24230049.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24230049.webp"
       ],
       "badge": "Sushi Silver",
       "featured": false,
@@ -18298,10 +18298,10 @@
       "serialNumber": "24232/047",
       "price": 4595,
       "priceLabel": "₹4,595",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24230049.webp",
+      "thumb": "product-images/pdf-extracted/24230049.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24230049.webp"
       ],
       "badge": "Sushi Silver",
       "featured": false,
@@ -19903,10 +19903,10 @@
       "serialNumber": "24036/000",
       "price": 1795,
       "priceLabel": "₹1,795",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24036000.webp",
+      "thumb": "product-images/pdf-extracted/24036000.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24036000.webp"
       ],
       "badge": "Profio",
       "featured": false,
@@ -19930,10 +19930,10 @@
       "serialNumber": "24029/000",
       "price": 4150,
       "priceLabel": "₹4,150",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24029000.webp",
+      "thumb": "product-images/pdf-extracted/24029000.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24029000.webp"
       ],
       "badge": "Profio",
       "featured": false,
@@ -19957,10 +19957,10 @@
       "serialNumber": "24034/000",
       "price": 6995,
       "priceLabel": "₹6,995",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24034000.webp",
+      "thumb": "product-images/pdf-extracted/24034000.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24034000.webp"
       ],
       "badge": "Profio",
       "featured": false,
@@ -19984,10 +19984,10 @@
       "serialNumber": "24031/000",
       "price": 2995,
       "priceLabel": "₹2,995",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24031000.webp",
+      "thumb": "product-images/pdf-extracted/24031000.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24031000.webp"
       ],
       "badge": "Profio",
       "featured": false,
@@ -20011,10 +20011,10 @@
       "serialNumber": "24038/000",
       "price": 1095,
       "priceLabel": "₹1,095",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24038000.webp",
+      "thumb": "product-images/pdf-extracted/24038000.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24038000.webp"
       ],
       "badge": "Profio",
       "featured": false,
@@ -20038,10 +20038,10 @@
       "serialNumber": "24676/186",
       "price": 1295,
       "priceLabel": "₹1,295",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24676186.webp",
+      "thumb": "product-images/pdf-extracted/24676186.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24676186.webp"
       ],
       "badge": "Profissional Master",
       "featured": false,
@@ -20067,10 +20067,10 @@
       "serialNumber": "24675/186",
       "price": 1095,
       "priceLabel": "₹1,095",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24676186.webp",
+      "thumb": "product-images/pdf-extracted/24676186.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24676186.webp"
       ],
       "badge": "Profissional Master",
       "featured": false,
@@ -20096,10 +20096,10 @@
       "serialNumber": "24671/186",
       "price": 795,
       "priceLabel": "₹795",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24671186.webp",
+      "thumb": "product-images/pdf-extracted/24671186.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24671186.webp"
       ],
       "badge": "Profissional Master",
       "featured": false,
@@ -20125,10 +20125,10 @@
       "serialNumber": "24671/188",
       "price": 845,
       "priceLabel": "₹845",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24671186.webp",
+      "thumb": "product-images/pdf-extracted/24671186.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24671186.webp"
       ],
       "badge": "Profissional Master",
       "featured": false,
@@ -20154,10 +20154,10 @@
       "serialNumber": "24671/180",
       "price": 935,
       "priceLabel": "₹935",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24671186.webp",
+      "thumb": "product-images/pdf-extracted/24671186.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24671186.webp"
       ],
       "badge": "Profissional Master",
       "featured": false,
@@ -20183,10 +20183,10 @@
       "serialNumber": "24678/188",
       "price": 1325,
       "priceLabel": "₹1,325",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24678188.webp",
+      "thumb": "product-images/pdf-extracted/24678188.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24678188.webp"
       ],
       "badge": "Profissional Master",
       "featured": false,
@@ -20212,10 +20212,10 @@
       "serialNumber": "24679/189",
       "price": 1595,
       "priceLabel": "₹1,595",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24678188.webp",
+      "thumb": "product-images/pdf-extracted/24678188.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24678188.webp"
       ],
       "badge": "Profissional Master",
       "featured": false,
@@ -20241,10 +20241,10 @@
       "serialNumber": "24680/189",
       "price": 1695,
       "priceLabel": "₹1,695",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24678188.webp",
+      "thumb": "product-images/pdf-extracted/24678188.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24678188.webp"
       ],
       "badge": "Profissional Master",
       "featured": false,
@@ -20299,10 +20299,10 @@
       "serialNumber": "24687/180",
       "price": 1495,
       "priceLabel": "₹1,495",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24687180.webp",
+      "thumb": "product-images/pdf-extracted/24687180.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24687180.webp"
       ],
       "badge": "Profissional Master",
       "featured": false,
@@ -20328,10 +20328,10 @@
       "serialNumber": "25626/103",
       "price": 395,
       "priceLabel": "₹395",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25626103.webp",
+      "thumb": "product-images/pdf-extracted/25626103.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25626103.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -20355,10 +20355,10 @@
       "serialNumber": "25650/100",
       "price": 495,
       "priceLabel": "₹495",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25650100.webp",
+      "thumb": "product-images/pdf-extracted/25650100.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25650100.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -20382,10 +20382,10 @@
       "serialNumber": "25695/100",
       "price": 475,
       "priceLabel": "₹475",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25695100.webp",
+      "thumb": "product-images/pdf-extracted/25695100.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25695100.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -20436,10 +20436,10 @@
       "serialNumber": "25684/100",
       "price": 695,
       "priceLabel": "₹695",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25684100.webp",
+      "thumb": "product-images/pdf-extracted/25684100.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25684100.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -20463,10 +20463,10 @@
       "serialNumber": "25611/100",
       "price": 995,
       "priceLabel": "₹995",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25611100.webp",
+      "thumb": "product-images/pdf-extracted/25611100.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25611100.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -20490,10 +20490,10 @@
       "serialNumber": "25155100",
       "price": 249,
       "priceLabel": "₹249",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25155100.webp",
+      "thumb": "product-images/pdf-extracted/25155100.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25155100.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -20517,10 +20517,10 @@
       "serialNumber": "25160100",
       "price": 249,
       "priceLabel": "₹249",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25160100.webp",
+      "thumb": "product-images/pdf-extracted/25160100.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25160100.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -20544,10 +20544,10 @@
       "serialNumber": "25157100",
       "price": 269,
       "priceLabel": "₹269",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25157100.webp",
+      "thumb": "product-images/pdf-extracted/25157100.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25157100.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -20571,10 +20571,10 @@
       "serialNumber": "25156100",
       "price": 249,
       "priceLabel": "₹249",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/25156100.webp",
+      "thumb": "product-images/pdf-extracted/25156100.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/25156100.webp"
       ],
       "badge": "Utilita",
       "featured": false,
@@ -20656,10 +20656,10 @@
       "serialNumber": "24658/100",
       "price": 2895,
       "priceLabel": "₹2,895",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/24658100.webp",
+      "thumb": "product-images/pdf-extracted/24658100.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/24658100.webp"
       ],
       "badge": "Churrasco",
       "featured": false,
@@ -20685,10 +20685,10 @@
       "serialNumber": "26445/100",
       "price": 1495,
       "priceLabel": "₹1,495",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/26445100.webp",
+      "thumb": "product-images/pdf-extracted/26445100.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/26445100.webp"
       ],
       "badge": "Churrasco",
       "featured": false,
@@ -20714,10 +20714,10 @@
       "serialNumber": "26461/100",
       "price": 695,
       "priceLabel": "₹695",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/26445100.webp",
+      "thumb": "product-images/pdf-extracted/26445100.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/26445100.webp"
       ],
       "badge": "Churrasco",
       "featured": false,
@@ -20743,10 +20743,10 @@
       "serialNumber": "26462/101",
       "price": 1095,
       "priceLabel": "₹1,095",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/26462101.webp",
+      "thumb": "product-images/pdf-extracted/26462101.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/26462101.webp"
       ],
       "badge": "Churrasco",
       "featured": false,
@@ -20772,10 +20772,10 @@
       "serialNumber": "21100/495",
       "price": 195,
       "priceLabel": "₹195",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21100495.webp",
+      "thumb": "product-images/pdf-extracted/21100495.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21100495.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -20801,10 +20801,10 @@
       "serialNumber": "21109/094",
       "price": 285,
       "priceLabel": "₹285",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21100495.webp",
+      "thumb": "product-images/pdf-extracted/21100495.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21100495.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -20830,10 +20830,10 @@
       "serialNumber": "21101/474",
       "price": 195,
       "priceLabel": "₹195",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21101474.webp",
+      "thumb": "product-images/pdf-extracted/21101474.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21101474.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -20859,10 +20859,10 @@
       "serialNumber": "21104/473",
       "price": 195,
       "priceLabel": "₹195",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21104473.webp",
+      "thumb": "product-images/pdf-extracted/21104473.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21104473.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -20888,10 +20888,10 @@
       "serialNumber": "21105/470",
       "price": 195,
       "priceLabel": "₹195",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21105470.webp",
+      "thumb": "product-images/pdf-extracted/21105470.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21105470.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -20917,10 +20917,10 @@
       "serialNumber": "21106/470",
       "price": 195,
       "priceLabel": "₹195",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/21106470.webp",
+      "thumb": "product-images/pdf-extracted/21106470.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/21106470.webp"
       ],
       "badge": "Polywood",
       "featured": false,
@@ -20946,10 +20946,10 @@
       "serialNumber": "23199/069",
       "price": 195,
       "priceLabel": "₹195",
-      "image": "assets/images/nofentra-logo.png",
-      "thumb": "assets/images/nofentra-logo.png",
+      "image": "product-images/pdf-extracted/23199069.webp",
+      "thumb": "product-images/pdf-extracted/23199069.webp",
       "gallery": [
-        "assets/images/nofentra-logo.png"
+        "product-images/pdf-extracted/23199069.webp"
       ],
       "badge": "New Kolor",
       "featured": false,

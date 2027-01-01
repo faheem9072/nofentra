@@ -4561,29 +4561,217 @@ html.ny-active .ny-section {
 }
 
 /* ==========================================================================
-   V39 INSTAGRAM SOCIAL PILL (FOOTER)
+   V40 ICON-ONLY SOCIAL BUTTONS + COMPACT MOBILE RESPONSIVE POLISH
    ========================================================================== */
 .social-row {
   flex-wrap: wrap;
   align-items: center;
 }
 
-.social-icon.social-pill {
-  width: auto;
-  height: 40px;
+.social-icon {
+  min-width: 44px;
   min-height: 44px;
-  padding: 0 14px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
+  width: 44px;
+  height: 44px;
 }
 
-.social-icon.social-pill:hover {
+.social-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.social-icon:hover {
   color: var(--primary);
   border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+@media (max-width: 900px) {
+  .hero-slides-track {
+    min-height: 0;
+  }
+  .hero-slide-media {
+    height: 195px;
+  }
+  .hero-nav {
+    top: 96px;
+    width: 44px;
+    height: 44px;
+  }
+  .hero-slide-panel {
+    padding: 16px 16px 42px;
+  }
+  .hero-panel-eyebrow {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  .hero-panel-title {
+    font-size: 22px;
+    line-height: 1.12;
+  }
+  .hero-panel-desc {
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin-top: 6px;
+  }
+  .hero-panel-cta {
+    margin-top: 12px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+  .hero-dots {
+    bottom: 10px;
+    padding: 5px 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .announce-bar {
+    font-size: 10.5px;
+    padding: 5px 10px;
+    line-height: 1.3;
+  }
+
+  .ny-section {
+    padding: 24px 0 20px;
+  }
+  .ny-header {
+    margin-bottom: 14px;
+  }
+  .ny-heading {
+    font-size: 21px;
+  }
+  .ny-card-media {
+    aspect-ratio: 16 / 9;
+    max-height: 145px;
+  }
+  .ny-card-body {
+    padding: 12px 14px 16px;
+    gap: 6px;
+  }
+  .ny-card-body h3 {
+    font-size: 16.5px;
+  }
+  .ny-card-body p {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .ny-card-dots {
+    margin-top: 6px;
+  }
+
+  .cat-tiles-band {
+    padding: 22px 0;
+  }
+  .cat-tiles-grid {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .cat-tile {
+    aspect-ratio: 6 / 5;
+    border-radius: 14px;
+  }
+  .cat-tile.is-contain .cat-tile-media {
+    padding: 8px 8px 30px;
+  }
+  .cat-tile-caption {
+    padding: 20px 8px 8px;
+  }
+  .cat-tile-caption h3 {
+    font-size: 12.5px;
+  }
+
+  /* Compact Proportional Mobile Cards */
+  .band-pad {
+    padding: 26px 0;
+  }
+  .bestsellers-grid .product-card {
+    flex: 0 0 46%;
+    min-width: 154px;
+  }
+  .bestsellers-grid .product-spec,
+  .catalog-grid .product-spec,
+  .bestsellers-grid .card-swatch-label,
+  .catalog-grid .card-swatch-label {
+    display: none;
+  }
+  .bestsellers-grid .product-media.is-studio,
+  .catalog-grid .product-media.is-studio {
+    aspect-ratio: 4 / 3;
+    padding: 6px;
+    border-radius: 14px;
+  }
+  .bestsellers-grid .product-body,
+  .catalog-grid .product-body {
+    padding: 8px 9px 10px;
+    gap: 2px;
+  }
+  .bestsellers-grid .product-title,
+  .catalog-grid .product-title {
+    font-size: 12.5px;
+    line-height: 1.22;
+  }
+  .bestsellers-grid .product-sku-line,
+  .catalog-grid .product-sku-line {
+    font-size: 10px;
+  }
+  .bestsellers-grid .product-price,
+  .catalog-grid .product-price {
+    font-size: 13.5px;
+  }
+  .bestsellers-grid .product-price-row,
+  .catalog-grid .product-price-row {
+    margin-top: 4px;
+  }
+  .bestsellers-grid .product-launch-row,
+  .catalog-grid .product-launch-row {
+    margin-top: 3px;
+  }
+  .bestsellers-grid .btn-quick-view,
+  .catalog-grid .btn-quick-view {
+    min-height: 44px;
+    height: 44px;
+    font-size: 10px;
+    padding: 0 6px;
+  }
+  .bestsellers-grid .wish-trigger,
+  .catalog-grid .wish-trigger {
+    width: 44px;
+    height: 44px;
+    top: 4px;
+    right: 4px;
+  }
+
+  .story-strip-band {
+    padding: 24px 0;
+  }
+  .story-strip {
+    padding: 12px;
+    gap: 14px;
+    border-radius: 16px;
+  }
+  .crafted-video-box {
+    max-height: 175px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .crafted-copy h2 {
+    font-size: 21px;
+  }
+  .crafted-copy p {
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .site-footer {
+    padding: 28px 0 74px;
+  }
+  .footer-logo-badge {
+    padding: 8px 14px;
+  }
+  .footer-logo-badge .brand-logo-img {
+    height: 34px;
+  }
 }
 
