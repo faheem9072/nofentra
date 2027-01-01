@@ -23,7 +23,6 @@ window.PDP_CONFIG = {
   shippingPolicy:
     'Dispatched securely in protective packaging. Complimentary insured delivery on priced orders above ₹2,500. For "Price on request" cookware, commercial HORECA, or bulk orders, submit your cart or contact WhatsApp for an official quote.',
   coupons: {
-    BRAZIL10: { code: 'BRAZIL10', percent: 10, minSubtotal: 0, label: '10% Welcome Offer' },
     LAUNCH10: { code: 'LAUNCH10', percent: 10, minSubtotal: 0, label: '10% Launch Cutlery Offer' },
     CHEF15: { code: 'CHEF15', percent: 15, minSubtotal: 5000, label: '15% Suite Offer' }
   }
@@ -511,7 +510,7 @@ window.NofentraCart = {
       return { ok: true, message: '' };
     }
     const cfg = window.PDP_CONFIG?.coupons?.[code];
-    if (!cfg) return { ok: false, message: 'Invalid code. Try LAUNCH10, BRAZIL10, or CHEF15.' };
+    if (!cfg) return { ok: false, message: 'Invalid code. Try LAUNCH10.' };
     const sub = this.subtotal();
     if (cfg.minSubtotal && sub < cfg.minSubtotal) {
       return { ok: false, message: `${code} applies to priced subtotal of ₹${cfg.minSubtotal.toLocaleString('en-IN')}+.` };

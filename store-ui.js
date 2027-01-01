@@ -226,7 +226,7 @@ window.NofentraUI = (() => {
               </div>
             </header>
             <div class="announce-bar">
-              Offer • Code <strong>LAUNCH10</strong> or <strong>BRAZIL10</strong> for 10% Off Priced Cutlery &nbsp;•&nbsp; Complimentary Insured Delivery Over ₹2,500
+              Launch Offer • Use code <strong>LAUNCH10</strong> for 10% off Cutlery • Free Insured Delivery over ₹2,500
             </div>
           </div>
         </div>
@@ -297,7 +297,7 @@ window.NofentraUI = (() => {
 
               <div class="footer-col">
                 <h4>Nofentra Dispatch</h4>
-                <p style="font-size:13px;">Receive updates on new collections and 10% welcome savings on priced cutlery (<strong>BRAZIL10</strong>).</p>
+                <p style="font-size:13px;">Receive updates on new collections and 10% savings on priced cutlery (<strong>LAUNCH10</strong>).</p>
                 <form class="footer-news" id="newsletterForm">
                   <input type="email" id="newsletterEmail" placeholder="Email address" required>
                   <button type="submit">Join</button>
@@ -407,8 +407,6 @@ window.NofentraUI = (() => {
           <div class="bag-footer">
             <div class="promo-chips" aria-label="Available promo codes">
               <button class="promo-chip" type="button" data-promo-chip="LAUNCH10">LAUNCH10 • 10% Off</button>
-              <button class="promo-chip" type="button" data-promo-chip="BRAZIL10">BRAZIL10 • 10% Off</button>
-              <button class="promo-chip" type="button" data-promo-chip="CHEF15">CHEF15 • 15% Off ₹5k+</button>
             </div>
             <div class="coupon-row">
               <input id="couponInput" type="text" placeholder="Promo code (priced items)">
@@ -829,9 +827,9 @@ window.NofentraUI = (() => {
 
     document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
-      window.NofentraCart.applyCoupon('BRAZIL10');
+      window.NofentraCart.applyCoupon('LAUNCH10');
       const inp = document.getElementById('newsletterEmail');
-      if (inp) { inp.value = ''; inp.placeholder = 'Subscribed • Code BRAZIL10 active'; }
+      if (inp) { inp.value = ''; inp.placeholder = 'Subscribed • Code LAUNCH10 active'; }
       syncBag();
     });
 
